@@ -30,6 +30,7 @@ class CatalogSqliteTests(unittest.TestCase):
             self.assertEqual(digest, self.manifest["sha256"])
             self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 1)
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertIsNone(db.execute("SELECT license FROM datasets").fetchone()[0])
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("INSERT INTO algorithms VALUES (?,?,?,?,?,?)", ("IL-999", "0" * 64, "A", "B", "C", "D"))
 

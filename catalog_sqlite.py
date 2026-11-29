@@ -23,8 +23,8 @@ def build(root, destination):
             db.executescript(MIGRATION.read_text(encoding="utf-8"))
             with db:
                 db.execute("INSERT INTO projects VALUES (?, ?)", ("midas", "MIDAS"))
-                db.execute("INSERT INTO datasets VALUES (?, ?, ?, ?)",
-                           (manifest["dataset_id"], "midas", "Catálogo de cobertura de algoritmos", manifest["canonical_source"]))
+                db.execute("INSERT INTO datasets VALUES (?, ?, ?, ?, ?)",
+                           (manifest["dataset_id"], "midas", "Catálogo de cobertura de algoritmos", manifest["canonical_source"], manifest["license"]))
                 db.execute("INSERT INTO snapshots VALUES (?, ?, ?, ?, ?, ?)",
                            (manifest["sha256"], manifest["dataset_id"], manifest["source_revision"],
                             manifest["source_available_at"], manifest["retrieved_at"], manifest["records"]))

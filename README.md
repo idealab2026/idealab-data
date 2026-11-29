@@ -4,6 +4,8 @@ Piloto en preparación. El productor de cada conjunto conserva su responsabilida
 
 El archivo de origen se contrastó con el blob `6c2b3b15af7edbca152863cc446ab8d4ba90260b` del commit `564ad269a180bef1149786868fe9bccc26ad7d71` de `idealab2026/laboratorio-cuantitativo`. El snapshot conserva sus bytes y SHA-256. La fecha de publicación o disponibilidad del origen no se conoce y figura como `null`.
 
+La licencia de redistribución no se ha identificado y figura explícitamente como `null`; no debe inferirse por el hecho de que el archivo esté disponible en un repositorio público.
+
 ## Validación local
 
 ```sh

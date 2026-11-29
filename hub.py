@@ -119,6 +119,7 @@ def ingest(raw, root, retrieved_at, source_revision=None):
         "schema": "idealab.dataset.snapshot.v1",
         "dataset_id": "midas.algorithms.coverage",
         "owner_project": "MIDAS",
+        "license": None,
         "canonical_source": SOURCE,
         "source_revision": source_revision,
         "source_available_at": None,
@@ -140,6 +141,7 @@ def read_snapshot(root):
     if (not isinstance(m, dict) or m.get("schema") != "idealab.dataset.snapshot.v1"
             or m.get("dataset_id") != "midas.algorithms.coverage" or m.get("owner_project") != "MIDAS"
             or m.get("canonical_source") != SOURCE or m.get("source_schema") != SCHEMA
+            or "license" not in m or m["license"] is not None
             or type(m.get("records")) is not int):
         raise InvalidSource("Identidad o procedencia del manifiesto inválida")
     digest = m.get("sha256", "")

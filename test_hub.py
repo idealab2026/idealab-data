@@ -24,6 +24,7 @@ class PilotTests(unittest.TestCase):
         self.assertTrue(changed)
         self.assertEqual(manifest["records"], 64)
         self.assertIsNone(manifest["source_available_at"])
+        self.assertIsNone(manifest["license"])
         self.assertEqual((self.root / manifest["snapshot"]).read_bytes(), self.raw)
         self.assertEqual(hub.read_snapshot(self.root)[1], json.loads(self.raw))
 

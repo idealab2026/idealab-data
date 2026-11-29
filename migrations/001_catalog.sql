@@ -7,7 +7,8 @@ CREATE TABLE datasets (
     id TEXT PRIMARY KEY,
     owner_project_id TEXT NOT NULL REFERENCES projects(id),
     title TEXT NOT NULL,
-    canonical_source TEXT NOT NULL
+    canonical_source TEXT NOT NULL,
+    license TEXT
 ) STRICT;
 CREATE TABLE snapshots (
     sha256 TEXT PRIMARY KEY CHECK(length(sha256) = 64),

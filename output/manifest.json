@@ -2,6 +2,7 @@
   "schema": "idealab.dataset.snapshot.v1",
   "dataset_id": "midas.algorithms.coverage",
   "owner_project": "MIDAS",
+  "license": null,
   "canonical_source": "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json",
   "source_revision": "564ad269a180bef1149786868fe9bccc26ad7d71",
   "source_available_at": null,
