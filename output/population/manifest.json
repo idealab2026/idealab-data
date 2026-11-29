@@ -1,0 +1,13 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "spain.population.public",
+  "owner_project": "España en Datos",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/dashboard-gobierno/data/public-population.json",
+  "source_available_at": null,
+  "retrieved_at": "2026-11-29T20:45:15Z",
+  "sha256": "d2723ac9491355e4cd1b7579ccf3bb2e306fc02b229e11043bfd32cf431678ed",
+  "snapshot": "snapshots/d2723ac9491355e4cd1b7579ccf3bb2e306fc02b229e11043bfd32cf431678ed.json",
+  "records": 17,
+  "source_schema": "idealab.spain.population.v1"
+}
