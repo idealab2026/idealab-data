@@ -1,0 +1,22 @@
+name: Comprobar población publicada
+on:
+  pull_request:
+    paths:
+      - 'check_public_population.py'
+      - 'population_hub.py'
+      - '.github/workflows/check-public-population.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contrastar HTTP del snapshot, manifiesto y productor
+        run: python check_public_population.py
