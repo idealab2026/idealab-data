@@ -10,7 +10,8 @@ import tempfile
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
+LEGACY_SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
+SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
 HEADER = '/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */'
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
@@ -114,7 +115,7 @@ def snapshot(raw, root, retrieved_at=None, source_raw=None):
     existing = root / 'manifest.json'
     if existing.exists():
         old, _ = read_snapshot(root)
-        if old['sha256'] == digest and old['source_sha256'] == source_sha:
+        if old['sha256'] == digest and old['source_sha256'] == source_sha and old['canonical_source'] == SOURCE:
             return old, False
     atomic_write(existing, (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode())
     return manifest, True
@@ -139,7 +140,7 @@ def read_snapshot(root):
     manifest = json.loads((root / 'manifest.json').read_bytes(), object_pairs_hook=unique, parse_constant=nonfinite)
     digest = manifest.get('sha256', '')
     if (manifest.get('schema') != 'idealab.dataset.snapshot.v1' or manifest.get('dataset_id') != 'telarana.sources.public'
-            or manifest.get('owner_project') != 'La Telaraña' or manifest.get('canonical_source') != SOURCE
+            or manifest.get('owner_project') != 'La Telaraña' or manifest.get('canonical_source') not in {SOURCE, LEGACY_SOURCE}
             or 'license' not in manifest or manifest['license'] is not None
             or not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)
             or manifest.get('snapshot') != 'snapshots/' + digest + '.json'):

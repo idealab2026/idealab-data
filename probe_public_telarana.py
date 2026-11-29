@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Contrasta exclusivamente el catálogo ya público servido por el proyecto."""
 import hashlib
+import argparse
 import json
 import re
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import telarana_hub
 
-SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
+SOURCE = telarana_hub.SOURCE
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
 BASELINE_IDENTITY = '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'
@@ -46,10 +47,16 @@ def fetch(url):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source-only', action='store_true')
+    args = parser.parse_args()
     raw = fetch(SOURCE)
     rows, identity = extract(raw)
     if len(rows) != 74 or identity != BASELINE_IDENTITY:
         raise ValueError('Identidades públicas modificadas: requieren revisión antes de centralizar')
+    if args.source_only:
+        print('Fuente productora de La Telaraña: 74 identidades comprobadas; distribución central pendiente.')
+        return
     manifest = json.loads(fetch(CENTRAL + 'manifest.json'))
     digest, source_sha = manifest.get('sha256', ''), manifest.get('source_sha256', '')
     if (manifest.get('dataset_id') != 'telarana.sources.public' or manifest.get('canonical_source') != SOURCE

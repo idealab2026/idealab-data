@@ -71,6 +71,19 @@ class TelaranaHubTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             hub.validate(json.dumps(self.rows).encode())
 
+    def test_migrates_legacy_source_without_changing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest, _ = hub.snapshot(self.raw, directory, source_raw=self.source)
+            manifest['canonical_source'] = hub.LEGACY_SOURCE
+            Path(directory, 'manifest.json').write_text(json.dumps(manifest), encoding='utf8')
+            self.assertEqual(hub.read_snapshot(directory)[1], self.rows)
+            updated, changed = hub.snapshot(self.raw, directory, source_raw=self.source)
+            self.assertTrue(changed)
+            self.assertEqual(updated['canonical_source'], hub.SOURCE)
+            self.assertEqual(updated['sha256'], manifest['sha256'])
+            self.assertEqual(updated['source_sha256'], manifest['source_sha256'])
+            self.assertFalse(hub.snapshot(self.raw, directory, source_raw=self.source)[1])
+
 
 if __name__ == '__main__':
     unittest.main()
