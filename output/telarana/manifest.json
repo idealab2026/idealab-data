@@ -3,10 +3,10 @@
   "dataset_id": "telarana.sources.public",
   "owner_project": "La Telaraña",
   "license": null,
-  "canonical_source": "https://idealab2026.github.io/la-telarana/source-catalog-public.js",
+  "canonical_source": "https://idealab2026.github.io/la-telarana/source-catalog-producer.js",
   "source_sha256": "679ad3dc3d9c85bfdf5b55c48518c6258cef9ba3ecf7058a2657abfcc85b5ae3",
   "source_available_at": null,
-  "retrieved_at": "2026-11-29T20:25:24Z",
+  "retrieved_at": "2026-11-29T21:29:48Z",
   "sha256": "02f27a6ce06c5c0dced1403c22e57b75e371ffe33af5612c1c65e42657a2983a",
   "snapshot": "snapshots/02f27a6ce06c5c0dced1403c22e57b75e371ffe33af5612c1c65e42657a2983a.json",
   "records": 74
