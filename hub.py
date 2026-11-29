@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Piloto local: snapshot inmutable y manifiesto del catálogo público MIDAS."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -13,6 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SOURCE = "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json"
 MAX_BYTES = 2_000_000
 SCHEMA = "idea_lab_strategy_coverage_v1"
+NOTICE = "Functional slots only. No live ledger, trade, prices, inferred returns or imported private research history."
 ROW_FIELDS = {"slot", "group", "name", "record_status", "activity", "currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "risk", "positions", "pending_orders", "history", "comparison"}
 EMPTY_FIELDS = ("currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "positions", "pending_orders")
 PRIVATE_TEXT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\Users\\|gh[pousr]_[A-Za-z0-9]{20,}", re.IGNORECASE)
@@ -46,12 +48,13 @@ def validate(raw):
             or obj.get("data_class") != "institutional_registry_without_market_results"
             or set(obj) != {"schema", "data_class", "notice", "expected", "entries"}):
         raise InvalidSource("Esquema de origen no admitido")
-    if not isinstance(obj.get("notice"), str) or PRIVATE_TEXT.search(obj["notice"]):
+    if obj.get("notice") != NOTICE or PRIVATE_TEXT.search(obj["notice"]):
         raise InvalidSource("Aviso no válido o con información no admitida")
     rows, expected = obj.get("entries"), obj.get("expected")
-    if not isinstance(rows, list) or type(expected) is not int or expected < 1 or len(rows) != expected:
+    if not isinstance(rows, list) or type(expected) is not int or expected != 64 or len(rows) != 64:
         raise InvalidSource("Número de registros incorrecto")
     ids = set()
+    groups = Counter()
     for row in rows:
         if not isinstance(row, dict) or set(row) != ROW_FIELDS:
             raise InvalidSource("Registro no válido")
@@ -61,6 +64,10 @@ def validate(raw):
         ids.add(slot)
         if any(not isinstance(row.get(k), str) or not row[k].strip() for k in ("name", "group", "record_status", "activity")):
             raise InvalidSource("Faltan campos de catálogo")
+        if (not 2 <= len(row["name"]) <= 100 or not 2 <= len(row["group"]) <= 100
+                or row["record_status"] != "not_migrated" or row["activity"] != "unavailable"):
+            raise InvalidSource("Estado o identidad ajenos al contrato admitido")
+        groups[row["group"]] += 1
         if any(PRIVATE_TEXT.search(row[k]) for k in ("name", "group", "record_status", "activity")):
             raise InvalidSource("Posible dato no publicable")
         comparison = row["comparison"]
@@ -69,6 +76,8 @@ def validate(raw):
                 or not isinstance(comparison, dict) or set(comparison) != {"eligible", "universe_id"}
                 or comparison["eligible"] is not False or comparison["universe_id"] is not None):
             raise InvalidSource("El registro ya no es un catálogo sin resultados; requiere revisión")
+    if sorted(groups.values()) != sorted([9, 9, 9, 9, 1, 1, 1, 2, 2, 1, 4, 16]):
+        raise InvalidSource("Cobertura por familia incompatible con el consumidor")
     return obj
 
 

@@ -51,7 +51,7 @@ class PilotTests(unittest.TestCase):
         _, changed = hub.ingest(self.raw, self.root, "2026-11-29T01:00:00Z")
         self.assertFalse(changed)
         obj = json.loads(self.raw)
-        obj["notice"] += " Actualizado."
+        obj["entries"][0]["name"] += " revisión"
         later = json.dumps(obj, ensure_ascii=False).encode()
         second, changed = hub.ingest(later, self.root, "2026-11-29T02:00:00Z")
         self.assertTrue(changed)
