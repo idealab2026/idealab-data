@@ -1,0 +1,14 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "biblioteca.infographics.index",
+  "owner_project": "Biblioteca de Montecristo",
+  "canonical_source": "https://idealab2026.github.io/biblioteca-montecristo/infografias/index.json",
+  "catalog_source": "https://idealab2026.github.io/biblioteca-montecristo/catalogo.json",
+  "catalog_sha256": "eb7bcf98e7f1dca9ab545fb980353492835ac068d16cf87698fd393ba4e21df8",
+  "license": null,
+  "source_available_at": null,
+  "retrieved_at": "2026-11-29T21:19:31Z",
+  "sha256": "0377caf566c121144406abea775377d1e7bf15b2991345d766b1becf198f12ee",
+  "snapshot": "snapshots/0377caf566c121144406abea775377d1e7bf15b2991345d766b1becf198f12ee.json",
+  "records": 48
+}
