@@ -1,0 +1,55 @@
+name: Validar y publicar datos canónicos derivados
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: idealab-data-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar controles de integridad
+        run: python -m unittest -v test_hub test_catalog_sqlite
+      - name: Consultar fuente y conservar instantánea válida
+        run: python hub.py output
+      - name: Guardar exclusivamente nuevas versiones verificadas
+        run: |
+          git add output/manifest.json output/snapshots
+          if git diff --cached --quiet; then
+            echo "Sin cambios de contenido"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualizar snapshot verificado de MIDAS"
+            git push origin HEAD:main
+          fi
+          remote_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          test "$remote_sha" = "$(git rev-parse HEAD)"
+      - uses: actions/configure-pages@v5
+      - name: Preparar solo datos verificados
+        run: |
+          python -c 'import hub; hub.read_snapshot("output")'
+          mkdir -p dist/v1/midas/coverage
+          cp -R output/. dist/v1/midas/coverage/
+          python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
