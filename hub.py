@@ -15,7 +15,7 @@ MAX_BYTES = 2_000_000
 SCHEMA = "idea_lab_strategy_coverage_v1"
 ROW_FIELDS = {"slot", "group", "name", "record_status", "activity", "currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "risk", "positions", "pending_orders", "history", "comparison"}
 EMPTY_FIELDS = ("currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "positions", "pending_orders")
-PRIVATE_TEXT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\\\Users\\\\|gh[pousr]_[A-Za-z0-9]{20,}")
+PRIVATE_TEXT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\Users\\|gh[pousr]_[A-Za-z0-9]{20,}", re.IGNORECASE)
 
 
 class InvalidSource(ValueError):
@@ -63,9 +63,11 @@ def validate(raw):
             raise InvalidSource("Faltan campos de catálogo")
         if any(PRIVATE_TEXT.search(row[k]) for k in ("name", "group", "record_status", "activity")):
             raise InvalidSource("Posible dato no publicable")
+        comparison = row["comparison"]
         if (any(row.get(k) is not None for k in EMPTY_FIELDS) or row["history"] != []
                 or row["risk"] != {"volatility_pct": None, "max_drawdown_pct": None, "sharpe_0rf": None}
-                or row["comparison"] != {"eligible": False, "universe_id": None}):
+                or not isinstance(comparison, dict) or set(comparison) != {"eligible", "universe_id"}
+                or comparison["eligible"] is not False or comparison["universe_id"] is not None):
             raise InvalidSource("El registro ya no es un catálogo sin resultados; requiere revisión")
     return obj
 
@@ -124,6 +126,11 @@ def read_snapshot(root):
     """Lectura determinista, con comprobación de integridad antes de entregar datos."""
     root = Path(root)
     m = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    if (not isinstance(m, dict) or m.get("schema") != "idealab.dataset.snapshot.v1"
+            or m.get("dataset_id") != "midas.algorithms.coverage" or m.get("owner_project") != "MIDAS"
+            or m.get("canonical_source") != SOURCE or m.get("source_schema") != SCHEMA
+            or type(m.get("records")) is not int):
+        raise InvalidSource("Identidad o procedencia del manifiesto inválida")
     digest = m.get("sha256", "")
     if not re.fullmatch(r"[a-f0-9]{64}", digest) or m.get("snapshot") != f"snapshots/{digest}.json":
         raise InvalidSource("Manifiesto inválido")
