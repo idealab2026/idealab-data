@@ -33,8 +33,12 @@ class PilotTests(unittest.TestCase):
         malformed["entries"][1]["slot"] = malformed["entries"][0]["slot"]
         bad_number = json.loads(self.raw)
         bad_number["entries"][0]["return_pct"] = float("nan")
+        future_results = json.loads(self.raw)
+        future_results["entries"][0]["return_pct"] = 3.1
+        leaked = json.loads(self.raw)
+        leaked["entries"][0]["name"] = "contact@example.com"
         duplicate_key = self.raw.replace(b'"expected": 64', b'"expected": 64, "expected": 64', 1)
-        for invalid in (b"{", json.dumps(malformed).encode(), json.dumps(bad_number).encode(), duplicate_key, b"x" * (hub.MAX_BYTES + 1)):
+        for invalid in (b"{", json.dumps(malformed).encode(), json.dumps(bad_number).encode(), json.dumps(future_results).encode(), json.dumps(leaked).encode(), duplicate_key, b"x" * (hub.MAX_BYTES + 1)):
             with self.assertRaises(hub.InvalidSource):
                 hub.ingest(invalid, self.root, "2026-11-29T01:00:00Z")
             self.assertEqual((self.root / "manifest.json").read_bytes(), original_manifest)

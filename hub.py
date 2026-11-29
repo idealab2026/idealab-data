@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import math
 import os
 import re
 import tempfile
@@ -14,6 +13,9 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SOURCE = "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json"
 MAX_BYTES = 2_000_000
 SCHEMA = "idea_lab_strategy_coverage_v1"
+ROW_FIELDS = {"slot", "group", "name", "record_status", "activity", "currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "risk", "positions", "pending_orders", "history", "comparison"}
+EMPTY_FIELDS = ("currency", "first_session", "last_session", "initial_capital", "last_equity", "return_pct", "day_return_pct", "positions", "pending_orders")
+PRIVATE_TEXT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\\\Users\\\\|gh[pousr]_[A-Za-z0-9]{20,}")
 
 
 class InvalidSource(ValueError):
@@ -40,14 +42,18 @@ def validate(raw):
         obj = json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
     except (ValueError, UnicodeDecodeError) as exc:
         raise InvalidSource("JSON inválido") from exc
-    if not isinstance(obj, dict) or obj.get("schema") != SCHEMA:
+    if (not isinstance(obj, dict) or obj.get("schema") != SCHEMA
+            or obj.get("data_class") != "institutional_registry_without_market_results"
+            or set(obj) != {"schema", "data_class", "notice", "expected", "entries"}):
         raise InvalidSource("Esquema de origen no admitido")
+    if not isinstance(obj.get("notice"), str) or PRIVATE_TEXT.search(obj["notice"]):
+        raise InvalidSource("Aviso no válido o con información no admitida")
     rows, expected = obj.get("entries"), obj.get("expected")
     if not isinstance(rows, list) or type(expected) is not int or expected < 1 or len(rows) != expected:
         raise InvalidSource("Número de registros incorrecto")
     ids = set()
     for row in rows:
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or set(row) != ROW_FIELDS:
             raise InvalidSource("Registro no válido")
         slot = row.get("slot")
         if not isinstance(slot, str) or not re.fullmatch(r"IL-\d{3}", slot) or slot in ids:
@@ -55,12 +61,12 @@ def validate(raw):
         ids.add(slot)
         if any(not isinstance(row.get(k), str) or not row[k].strip() for k in ("name", "group", "record_status", "activity")):
             raise InvalidSource("Faltan campos de catálogo")
-        if any(row.get(k) is not None and not isinstance(row[k], str) for k in ("currency", "last_session")):
-            raise InvalidSource("Campo de texto de resultados inválido")
-        for key in ("return_pct", "day_return_pct"):
-            value = row.get(key)
-            if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
-                raise InvalidSource("Campo numérico de resultados inválido")
+        if any(PRIVATE_TEXT.search(row[k]) for k in ("name", "group", "record_status", "activity")):
+            raise InvalidSource("Posible dato no publicable")
+        if (any(row.get(k) is not None for k in EMPTY_FIELDS) or row["history"] != []
+                or row["risk"] != {"volatility_pct": None, "max_drawdown_pct": None, "sharpe_0rf": None}
+                or row["comparison"] != {"eligible": False, "universe_id": None}):
+            raise InvalidSource("El registro ya no es un catálogo sin resultados; requiere revisión")
     return obj
 
 
@@ -156,6 +162,9 @@ def main():
     # descarga de la fuente; dejarla desconocida salvo descarga directa.
     timestamp = None if args.input else datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     manifest, changed = ingest(raw, args.output, timestamp, args.source_revision)
+    if not args.input:
+        status = {"checked_at": timestamp, "source_status": "verified", "sha256": manifest["sha256"]}
+        atomic_write(args.output / "health.json", (json.dumps(status, ensure_ascii=False, indent=2) + "\n").encode())
     print(json.dumps({"changed": changed, "sha256": manifest["sha256"], "records": manifest["records"]}))
 
 
