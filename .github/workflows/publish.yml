@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract test_timeline_hub
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar catálogo público de La Telaraña
@@ -72,12 +72,27 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable del índice de Biblioteca."
           fi
+      - name: Consultar índice cronológico público
+        id: timeline
+        run: |
+          if python timeline_hub.py output/timeline; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/timeline/manifest.json ]; then
+            python -c 'import timeline_hub as h; h.read_snapshot("output/timeline")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/timeline/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Índice cronológico no disponible o no admitido; se conserva el último verificado."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de Línea de la Historia."
+          fi
       - name: Guardar exclusivamente nuevas versiones verificadas
         run: |
           git add output/manifest.json output/snapshots
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then git add output/biblioteca/manifest.json output/biblioteca/snapshots; fi
+          if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then git add output/timeline/manifest.json output/timeline/snapshots; fi
           if git diff --cached --quiet; then
             echo "Sin cambios de contenido"
           else
@@ -109,6 +124,11 @@ jobs:
             python -c 'import index_contract as h; h.read_snapshot("output/biblioteca")'
             mkdir -p dist/v1/biblioteca/infographics
             cp -R output/biblioteca/. dist/v1/biblioteca/infographics/
+          fi
+          if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then
+            python -c 'import timeline_hub as h; h.read_snapshot("output/timeline")'
+            mkdir -p dist/v1/history/timeline-dates
+            cp -R output/timeline/. dist/v1/history/timeline-dates/
           fi
           python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
       - uses: actions/upload-pages-artifact@v4
