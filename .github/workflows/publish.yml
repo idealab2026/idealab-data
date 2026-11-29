@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract test_timeline_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract test_timeline_hub test_build_catalog
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar catálogo público de La Telaraña
@@ -131,6 +131,7 @@ jobs:
             cp -R output/timeline/. dist/v1/history/timeline-dates/
           fi
           python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
+          python build_catalog.py output dist/v1/catalog.json
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
