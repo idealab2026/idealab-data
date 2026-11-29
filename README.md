@@ -18,7 +18,7 @@ Una descarga desde el origen canónico, si hay conexión, puede validarse así:
 python3 hub.py output
 ```
 
-La lectura válida anterior se conserva si falla la descarga o las comprobaciones. Cada snapshot se identifica mediante SHA-256 y el manifiesto cambia mediante reemplazo atómico. La comprobación con la misma versión es idempotente. Los snapshots antiguos se conservan en el directorio; las copias aún no publicadas no constituyen un sistema de backup. Se rechazan cambios de esquema, resultados financieros, identificadores duplicados, JSON ambiguo y ciertos patrones sensibles; estos controles no sustituyen una revisión de privacidad y permisos.
+La descarga identifica primero el commit del productor y recupera su archivo por esa revisión fija. La lectura válida anterior se conserva si falla la descarga o las comprobaciones. Cada snapshot se identifica mediante SHA-256 y el manifiesto cambia mediante reemplazo atómico. La comprobación con la misma versión es idempotente. Los snapshots antiguos se conservan en el directorio; las copias aún no publicadas no constituyen un sistema de backup. Se rechazan cambios de esquema, resultados financieros, identificadores duplicados, JSON ambiguo y ciertos patrones sensibles; estos controles no sustituyen una revisión de privacidad y permisos.
 
 ## Estado y límites
 

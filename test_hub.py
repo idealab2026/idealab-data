@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import hub
 
@@ -70,6 +71,27 @@ class PilotTests(unittest.TestCase):
         (self.root / "manifest.json").write_text(json.dumps(manifest))
         with self.assertRaises(hub.InvalidSource):
             hub.read_snapshot(self.root)
+
+    def test_download_pins_a_verified_commit_before_reading_content(self):
+        revision = "1" * 40
+        urls = []
+
+        def fixed(url):
+            urls.append(url)
+            if url == hub.COMMIT_SOURCE:
+                return json.dumps({"sha": revision}).encode()
+            if url == hub.PINNED_SOURCE.format(revision=revision):
+                return self.raw
+            raise AssertionError("URL no autorizada")
+
+        with patch.object(hub, "_fetch_fixed", side_effect=fixed):
+            raw, observed = hub.fetch()
+        self.assertEqual(raw, self.raw)
+        self.assertEqual(observed, revision)
+        self.assertEqual(urls, [hub.COMMIT_SOURCE, hub.PINNED_SOURCE.format(revision=revision)])
+        with patch.object(hub, "_fetch_fixed", return_value=b'{"sha":"main"}'):
+            with self.assertRaises(hub.InvalidSource):
+                hub.fetch()
 
 
 if __name__ == "__main__":

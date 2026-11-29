@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SOURCE = "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json"
+COMMIT_SOURCE = "https://api.github.com/repos/idealab2026/laboratorio-cuantitativo/commits/main"
+PINNED_SOURCE = "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/{revision}/data/competition-roster.json"
 MAX_BYTES = 2_000_000
 SCHEMA = "idea_lab_strategy_coverage_v1"
 NOTICE = "Functional slots only. No live ledger, trade, prices, inferred returns or imported private research history."
@@ -157,12 +159,28 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch():
-    request = Request(SOURCE, headers={"User-Agent": "IdeaLabDataHub/1.0", "Accept": "application/json"})
+def _fetch_fixed(url):
+    request = Request(url, headers={"User-Agent": "IdeaLabDataHub/1.0", "Accept": "application/json"})
     with build_opener(NoRedirect()).open(request, timeout=20) as response:
-        if response.status != 200 or response.geturl() != SOURCE:
+        if response.status != 200 or response.geturl() != url:
             raise InvalidSource("Origen HTTP inesperado")
         return response.read(MAX_BYTES + 1)
+
+
+def fetch():
+    """Fija primero el commit y descarga su contenido, sin resolver main dos veces."""
+    raw_commit = _fetch_fixed(COMMIT_SOURCE)
+    if len(raw_commit) > MAX_BYTES:
+        raise InvalidSource("Metadatos de commit demasiado grandes")
+    try:
+        obj = json.loads(raw_commit, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+        revision = obj["sha"]
+    except (KeyError, TypeError, ValueError, UnicodeDecodeError) as exc:
+        raise InvalidSource("Metadatos de commit inválidos") from exc
+    if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
+        raise InvalidSource("Revisión Git no válida")
+    raw = _fetch_fixed(PINNED_SOURCE.format(revision=revision))
+    return raw, revision
 
 
 def main():
@@ -173,11 +191,14 @@ def main():
     args = parser.parse_args()
     if args.source_revision and not args.input:
         parser.error("No se puede afirmar una revisión Git para una descarga de main")
-    raw = args.input.read_bytes() if args.input else fetch()
+    if args.input:
+        raw, revision = args.input.read_bytes(), args.source_revision
+    else:
+        raw, revision = fetch()
     # La hora de lectura de un archivo local no es la hora de disponibilidad o
     # descarga de la fuente; dejarla desconocida salvo descarga directa.
     timestamp = None if args.input else datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    manifest, changed = ingest(raw, args.output, timestamp, args.source_revision)
+    manifest, changed = ingest(raw, args.output, timestamp, revision)
     if not args.input:
         status = {"checked_at": timestamp, "source_status": "verified", "sha256": manifest["sha256"]}
         atomic_write(args.output / "health.json", (json.dumps(status, ensure_ascii=False, indent=2) + "\n").encode())
