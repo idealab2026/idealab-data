@@ -19,8 +19,8 @@ class SnapshotTests(unittest.TestCase):
         self.addCleanup(self.patch.stop)
 
     def additions(self):
-        values = {'year':'2026', 'reference_period':'2026', 'source':hub.AUTO_SOURCE, 'source_url':hub.AUTO_URL, 'notes':hub.AUTO_NOTE}
-        return [dict(self.records[0], **values, value='49245000', status='provisional', indicator_name=hub.AUTO_NAMES['poblacion_residente'], definition=hub.AUTO_DEFINITIONS['poblacion_residente']), dict(self.records[1], **values, value='0.50', indicator_name=hub.AUTO_NAMES['crecimiento_poblacion'], definition=hub.AUTO_DEFINITIONS['crecimiento_poblacion'])]
+        values = {'year':'2026', 'reference_period':'2026', 'source':hub.AUTO_SOURCE, 'source_url':hub.AUTO_URL}
+        return [dict(self.records[0], **values, value='49245000', status='provisional', notes=hub.AUTO_NOTES['poblacion_residente'], indicator_name=hub.AUTO_NAMES['poblacion_residente'], definition=hub.AUTO_DEFINITIONS['poblacion_residente']), dict(self.records[1], **values, value='0.50', notes=hub.AUTO_NOTES['crecimiento_poblacion'], indicator_name=hub.AUTO_NAMES['crecimiento_poblacion'], definition=hub.AUTO_DEFINITIONS['crecimiento_poblacion'])]
 
     def test_initial_roundtrip_and_idempotence(self):
         with tempfile.TemporaryDirectory() as directory:

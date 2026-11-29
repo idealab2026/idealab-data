@@ -19,7 +19,7 @@ SENSITIVE = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:
 MAX_BYTES = 1_000_000
 AUTO_SOURCE = 'INE · ECP320 (serie nacional, 1 de enero)'
 AUTO_URL = 'https://ine.es/jaxiT3/Tabla.htm?t=56934'
-AUTO_NOTE = 'Valor de 1 de enero obtenido automáticamente del INE. Estado de revisión provisional hasta confirmación explícita del INE.'
+AUTO_NOTES = {'poblacion_residente': 'Valor de 1 de enero obtenido automáticamente del INE. Estado de revisión provisional hasta confirmación explícita del INE.', 'crecimiento_poblacion': 'Variación calculada sobre población de 1 de enero obtenida del INE; el dato base es provisional.'}
 AUTO_DEFINITIONS = {'poblacion_residente': 'Población residente total a 1 de enero.', 'crecimiento_poblacion': 'Variación porcentual interanual de población residente a 1 de enero.'}
 AUTO_NAMES = {'poblacion_residente': 'Población residente', 'crecimiento_poblacion': 'Crecimiento población'}
 
@@ -117,7 +117,7 @@ def ingest(raw, root, retrieved_at):
             raise ValueError('Nuevos años discontinuos requieren revisión')
         for row in additions:
             indicator = row['indicator_id']
-            if (row['source'] != AUTO_SOURCE or row['source_url'] != AUTO_URL or row['notes'] != AUTO_NOTE
+            if (row['source'] != AUTO_SOURCE or row['source_url'] != AUTO_URL or row['notes'] != AUTO_NOTES[indicator]
                     or row['definition'] != AUTO_DEFINITIONS[indicator] or row['indicator_name'] != AUTO_NAMES[indicator]
                     or (indicator == 'poblacion_residente' and row['status'] != 'provisional')):
                 raise ValueError('Metadatos nuevos requieren revisión')
