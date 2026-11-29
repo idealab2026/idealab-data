@@ -1,0 +1,13 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "telarana.sources.public",
+  "owner_project": "La Telaraña",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/la-telarana/source-catalog-public.js",
+  "source_sha256": "b208a316e47bf96769e81fc61a2aed160c9bf1f542d2b400d4062d26c6b5f54f",
+  "source_available_at": null,
+  "retrieved_at": "2026-11-29T16:01:54Z",
+  "sha256": "3f39fec62f0a2d92e0a3cc6968fad7a294e1fc78c4f6c141c1a7aec3a6e93d6d",
+  "snapshot": "snapshots/3f39fec62f0a2d92e0a3cc6968fad7a294e1fc78c4f6c141c1a7aec3a6e93d6d.json",
+  "records": 74
+}
