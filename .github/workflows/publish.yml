@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Guardar exclusivamente nuevas versiones verificadas
@@ -47,6 +47,7 @@ jobs:
           python -c 'import hub; hub.read_snapshot("output")'
           mkdir -p dist/v1/midas/coverage
           cp -R output/. dist/v1/midas/coverage/
+          python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

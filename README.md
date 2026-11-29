@@ -7,8 +7,9 @@ El archivo de origen se contrastó con el blob `6c2b3b15af7edbca152863cc446ab8d4
 ## Validación local
 
 ```sh
-python3 -m unittest -v test_hub
+python3 -m unittest -v test_hub test_catalog_sqlite
 python3 -c 'import hub; m, d = hub.read_snapshot("output"); print(m["sha256"], len(d["entries"]))'
+python3 catalog_sqlite.py output /tmp/idealab-catalog.sqlite
 ```
 
 Una descarga desde el origen canónico, si hay conexión, puede validarse así:
@@ -24,6 +25,7 @@ La lectura válida anterior se conserva si falla la descarga o las comprobacione
 - Inventario general de fuentes y permisos: en curso; ningún dataset adicional se incorpora automáticamente.
 - Hay workflows preparados para validar, actualizar y publicar mediante GitHub Actions y Pages **solo cuando el repositorio sea público**; no se han ejecutado ni desplegado. Si falla la fuente, el workflow debe fallar antes de publicar y conservar la última versión desplegada. La configuración de Pages y el funcionamiento de los runners siguen pendientes de comprobación.
 - El consumo por proyectos aún no está implementado.
-- API REST dinámica, SQL, controles de acceso de escritura, monitorización y recuperación independiente: pendientes de diseño y verificación.
+- El índice SQLite se reconstruye localmente desde el snapshot: usa tablas relacionales, claves, restricciones e índices. Es un artefacto derivado, no una base central en línea ni un sistema de escritura compartido.
+- API REST dinámica, base de datos SQL en línea, controles de acceso de escritura, monitorización y recuperación independiente: pendientes de diseño y verificación.
 - Los valores recuperados de un archivo local no reciben una fecha de recuperación inventada. La opción `--source-revision` documenta una revisión facilitada por quien ejecuta el comando; debe respaldarse por una comparación real del blob con esa revisión.
 - Se mantendrán el coste cero, las restricciones institucionales y la integridad científica. Ningún proceso altera la fuente original.
