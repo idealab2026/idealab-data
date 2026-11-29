@@ -1,0 +1,202 @@
+"""Snapshot verificable del catálogo público, sin acceso al registro interno."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
+MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
+HEADER = '/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */'
+IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
+BASELINE_IDENTITY = '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'
+FIELDS = {'order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'percent', 'percentInherited', 'creator', 'participants', 'progressV2'}
+PROGRESS = {'version', 'targetEntities', 'targetStatements', 'targetReferences', 'textCoverage', 'textBasis', 'anchorRecovery', 'closed', 'audioVerified', 'recordedStatements', 'recordedChecks', 'originalUnavailable'}
+HOSTS = {'www.youtube.com', 'latramapsoe.es', 'www.whitehouse.gov'}
+SENSITIVE = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\Users\\|gh[pousr]_[A-Za-z0-9]{20,}', re.I)
+MAX_BYTES = 2_000_000
+
+
+def unique(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError('Clave duplicada')
+        obj[key] = value
+    return obj
+
+
+def nonfinite(_):
+    raise ValueError('Número no finito')
+
+
+def validate(raw):
+    if len(raw) > MAX_BYTES:
+        raise ValueError('Catálogo demasiado grande')
+    rows = json.loads(raw, object_pairs_hook=unique, parse_constant=nonfinite)
+    if not isinstance(rows, list) or len(rows) != 74:
+        raise ValueError('Número de fuentes requiere revisión')
+    ids = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != FIELDS:
+            raise ValueError('Cambio de contrato de fuente')
+        progress = row['progressV2']
+        if not isinstance(progress, dict) or set(progress) != PROGRESS or progress['version'] != 2:
+            raise ValueError('Cambio de contrato de progreso')
+        order = row['order']
+        if type(order) is not int or order < 1 or order in ids:
+            raise ValueError('Identificador duplicado o inválido')
+        ids.add(order)
+        if any(not isinstance(row[k], str) or not row[k] for k in ('title', 'type')):
+            raise ValueError('Texto inválido')
+        if row['creator'] is not None and not isinstance(row['creator'], str):
+            raise ValueError('Creador inválido')
+        if not isinstance(row['participants'], list) or any(not isinstance(p, str) for p in row['participants']):
+            raise ValueError('Participantes inválidos')
+        strings = [row['title'], row['type'], row['creator'] or '', *row['participants']]
+        if any(SENSITIVE.search(s) for s in strings):
+            raise ValueError('Posible información privada')
+        if row['sourceUrl'] is not None:
+            url = urlsplit(row['sourceUrl'])
+            if url.scheme != 'https' or url.hostname not in HOSTS or url.username or url.password or url.port:
+                raise ValueError('URL de fuente no admitida')
+        if type(row['percent']) not in (int, float) or not 0 <= row['percent'] <= 100 or type(row['percentInherited']) is not bool:
+            raise ValueError('Avance inválido')
+        if row['duplicateOf'] is not None and (type(row['duplicateOf']) is not int or row['duplicateOf'] < 1):
+            raise ValueError('Duplicado inválido')
+        for name in ('targetEntities', 'targetStatements', 'targetReferences', 'recordedStatements', 'recordedChecks'):
+            if type(progress[name]) is not int or progress[name] < 0:
+                raise ValueError('Conteo inválido')
+        for name in ('closed', 'audioVerified', 'originalUnavailable'):
+            if type(progress[name]) is not bool:
+                raise ValueError('Estado inválido')
+        if progress['textBasis'] not in (None, 'caption_segments', 'characters'):
+            raise ValueError('Procedencia textual no admitida')
+        if progress['textCoverage'] is not None and (type(progress['textCoverage']) not in (int, float) or not 0 <= progress['textCoverage'] <= 100):
+            raise ValueError('Cobertura inválida')
+        anchor = progress['anchorRecovery']
+        if anchor is not None and (not isinstance(anchor, dict) or set(anchor) != {'total', 'unique', 'ambiguous', 'missing'} or any(type(v) is not int or v < 0 for v in anchor.values())):
+            raise ValueError('Anclas inválidas')
+    if any(row['duplicateOf'] is not None and (row['duplicateOf'] not in ids or row['duplicateOf'] == row['order']) for row in rows):
+        raise ValueError('Referencia duplicada inválida')
+    identity = [{key: row[key] for key in IDENTITY_FIELDS} for row in rows]
+    encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+    if hashlib.sha256(encoded).hexdigest() != BASELINE_IDENTITY:
+        raise ValueError('Las identidades públicas requieren revisión')
+    return rows
+
+
+def snapshot(raw, root, retrieved_at=None, source_raw=None):
+    rows = validate(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    root = Path(root)
+    target = root / 'snapshots' / (digest + '.json')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() and target.read_bytes() != raw:
+        raise ValueError('Snapshot existente alterado')
+    if not target.exists():
+        atomic_write(target, raw)
+    source_sha = hashlib.sha256(source_raw).hexdigest() if source_raw is not None else None
+    if source_raw is not None:
+        if extract_source(source_raw) != raw:
+            raise ValueError('La transformación no corresponde al origen')
+        source_path = root / 'source-snapshots' / (source_sha + '.js')
+        if source_path.exists() and source_path.read_bytes() != source_raw:
+            raise ValueError('Fuente histórica alterada')
+        if not source_path.exists():
+            atomic_write(source_path, source_raw)
+    manifest = {'schema': 'idealab.dataset.snapshot.v1', 'dataset_id': 'telarana.sources.public', 'owner_project': 'La Telaraña', 'license': None, 'canonical_source': SOURCE, 'source_sha256': source_sha, 'source_available_at': None, 'retrieved_at': retrieved_at, 'sha256': digest, 'snapshot': 'snapshots/' + digest + '.json', 'records': len(rows)}
+    existing = root / 'manifest.json'
+    if existing.exists():
+        old, _ = read_snapshot(root)
+        if old['sha256'] == digest and old['source_sha256'] == source_sha:
+            return old, False
+    atomic_write(existing, (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode())
+    return manifest, True
+
+
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.pending-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def read_snapshot(root):
+    root = Path(root)
+    manifest = json.loads((root / 'manifest.json').read_bytes(), object_pairs_hook=unique, parse_constant=nonfinite)
+    digest = manifest.get('sha256', '')
+    if (manifest.get('schema') != 'idealab.dataset.snapshot.v1' or manifest.get('dataset_id') != 'telarana.sources.public'
+            or manifest.get('owner_project') != 'La Telaraña' or manifest.get('canonical_source') != SOURCE
+            or 'license' not in manifest or manifest['license'] is not None
+            or not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)
+            or manifest.get('snapshot') != 'snapshots/' + digest + '.json'):
+        raise ValueError('Manifiesto no válido')
+    raw = (root / manifest['snapshot']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError('Snapshot alterado')
+    rows = validate(raw)
+    source_sha = manifest.get('source_sha256')
+    if source_sha is not None:
+        if not isinstance(source_sha, str) or not re.fullmatch(r'[a-f0-9]{64}', source_sha):
+            raise ValueError('Huella de origen no válida')
+        source_raw = (root / 'source-snapshots' / (source_sha + '.js')).read_bytes()
+        if hashlib.sha256(source_raw).hexdigest() != source_sha or extract_source(source_raw) != raw:
+            raise ValueError('Origen histórico alterado')
+    if type(manifest.get('records')) is not int or manifest['records'] != len(rows):
+        raise ValueError('Conteo no válido')
+    return manifest, rows
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def extract_source(raw):
+    if len(raw) > MAX_BYTES:
+        raise ValueError('Origen demasiado grande')
+    text = raw.decode('utf8')
+    if text.count(MARKER) != 1:
+        raise ValueError('Asignación ambigua')
+    before, data = text.split(MARKER, 1)
+    if before.strip() != HEADER:
+        raise ValueError('Cabecera de origen no admitida')
+    data = data.strip()
+    if not data.endswith(';'):
+        raise ValueError('Asignación incompleta')
+    extracted = (data[:-1].rstrip() + '\n').encode()
+    validate(extracted)
+    return extracted
+
+
+def fetch():
+    request = Request(SOURCE, headers={'User-Agent': 'IdeaLabDataHub/1.0', 'Accept': 'application/json'})
+    with build_opener(NoRedirect()).open(request, timeout=20) as response:
+        if response.status != 200 or response.geturl() != SOURCE:
+            raise ValueError('Respuesta inesperada')
+        return response.read(MAX_BYTES + 1)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--input', type=Path)
+    args = parser.parse_args()
+    source_raw = args.input.read_bytes() if args.input else fetch()
+    raw = extract_source(source_raw)
+    retrieved_at = None if args.input else datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+    manifest, changed = snapshot(raw, args.output, retrieved_at, source_raw)
+    print(json.dumps({'changed': changed, 'sha256': manifest['sha256'], 'records': manifest['records']}))
