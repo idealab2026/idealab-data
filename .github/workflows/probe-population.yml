@@ -1,0 +1,27 @@
+name: Verificar observaciones públicas de población
+on:
+  pull_request:
+    paths:
+      - 'population_hub.py'
+      - 'test_population_hub.py'
+      - '.github/workflows/probe-population.yml'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar conservación y rechazo de alteraciones
+        run: python -m unittest -v test_population_hub
+      - name: Descargar la fuente pública y comprobar su huella revisada
+        run: |
+          python population_hub.py "$RUNNER_TEMP/population"
+          python -c 'import os,pathlib,population_hub as h; m,d=h.read_snapshot(pathlib.Path(os.environ["RUNNER_TEMP"])/"population"); assert m["sha256"] == h.INITIAL_SHA256 and len(d["records"]) == 17'

@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar catálogo público de La Telaraña
@@ -42,10 +42,25 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable de La Telaraña."
           fi
+      - name: Consultar datos públicos de población
+        id: population
+        run: |
+          if python population_hub.py output/population; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/population/manifest.json ]; then
+            python -c 'import population_hub as h; h.read_snapshot("output/population")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/population/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Fuente de población no disponible o no admitida; se conserva la última versión verificada."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de población."
+          fi
       - name: Guardar exclusivamente nuevas versiones verificadas
         run: |
           git add output/manifest.json output/snapshots
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
+          if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if git diff --cached --quiet; then
             echo "Sin cambios de contenido"
           else
@@ -67,6 +82,11 @@ jobs:
             python -c 'import telarana_hub as h; m, _ = h.read_snapshot("output/telarana"); assert m["source_sha256"]'
             mkdir -p dist/v1/telarana/sources
             cp -R output/telarana/. dist/v1/telarana/sources/
+          fi
+          if [ "${{ steps.population.outputs.available }}" = "true" ]; then
+            python -c 'import population_hub as h; h.read_snapshot("output/population")'
+            mkdir -p dist/v1/spain/population
+            cp -R output/population/. dist/v1/spain/population/
           fi
           python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
       - uses: actions/upload-pages-artifact@v4
