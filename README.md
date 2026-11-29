@@ -1,6 +1,6 @@
 # IDEA LAB · infraestructura de datos
 
-Piloto en preparación. El productor de cada conjunto conserva su responsabilidad y la fuente canónica; los snapshots de este repositorio son copias verificables, no fuentes autónomas. El único conjunto incorporado en esta etapa es el catálogo público de cobertura de algoritmos de MIDAS: no contiene el ranking operativo ni sirve como base para operaciones o predicciones.
+Piloto en preparación en un repositorio institucional público. El productor de cada conjunto conserva su responsabilidad y la fuente canónica; los snapshots de este repositorio son copias verificables, no fuentes autónomas. El único conjunto incorporado en esta etapa es el catálogo público de cobertura de algoritmos de MIDAS: no contiene el ranking operativo ni sirve como base para operaciones o predicciones.
 
 El archivo de origen se contrastó con el blob `6c2b3b15af7edbca152863cc446ab8d4ba90260b` del commit `564ad269a180bef1149786868fe9bccc26ad7d71` de `idealab2026/laboratorio-cuantitativo`. El snapshot conserva sus bytes y SHA-256. La fecha de publicación o disponibilidad del origen no se conoce y figura como `null`.
 
