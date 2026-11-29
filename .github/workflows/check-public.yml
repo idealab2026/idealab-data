@@ -1,0 +1,18 @@
+name: Comprobar distribución pública
+on:
+  pull_request:
+    paths:
+      - 'check_public.py'
+      - '.github/workflows/check-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Contrastar HTTP, origen fijado, huella y SQLite
+        run: python3 check_public.py
