@@ -1,33 +1,23 @@
 # IDEA LAB · infraestructura de datos
 
-Piloto en preparación en un repositorio institucional público. El productor de cada conjunto conserva su responsabilidad y la fuente canónica; los snapshots de este repositorio son copias verificables, no fuentes autónomas. El único conjunto incorporado en esta etapa es el catálogo público de cobertura de algoritmos de MIDAS: no contiene el ranking operativo ni sirve como base para operaciones o predicciones.
+El productor de cada conjunto conserva su fuente canónica y su responsabilidad. Este repositorio mantiene copias trazables y verificables; no altera los datos de origen.
 
-El archivo de origen se contrastó con el blob `6c2b3b15af7edbca152863cc446ab8d4ba90260b` del commit `564ad269a180bef1149786868fe9bccc26ad7d71` de `idealab2026/laboratorio-cuantitativo`. El snapshot conserva sus bytes y SHA-256. La fecha de publicación o disponibilidad del origen no se conoce y figura como `null`.
+## Conjuntos
 
-La licencia de redistribución no se ha identificado y figura explícitamente como `null`; no debe inferirse por el hecho de que el archivo esté disponible en un repositorio público.
+- **MIDAS · cobertura de algoritmos:** catálogo público de 64 fichas, sin ranking operativo ni resultados financieros. La aplicación contrasta la copia central con su archivo publicado antes de usarla. El manifiesto y el índice SQLite están en `v1/midas/coverage/` de GitHub Pages.
+- **La Telaraña · catálogo de fuentes:** se prepara la distribución de metadatos ya públicos; no se copian transcripciones ni el registro interno. La ingesta conserva tanto el JavaScript servido por el productor como su extracción JSON, cada uno con SHA-256. Se admiten las 74 identidades capturadas: cambios de título, identidad, participantes o enlaces requieren revisión previa. Si la fuente falla, se conserva la última versión válida.
 
-## Validación local
+La licencia de redistribución de los conjuntos no se ha identificado y se registra como `null`; no se deduce de la visibilidad pública. La fecha de disponibilidad original también se deja desconocida cuando no existe evidencia.
+
+## Comprobación
 
 ```sh
-python3 -m unittest -v test_hub test_catalog_sqlite
+python3 -m unittest -v test_hub test_catalog_sqlite test_telarana_hub
 python3 -c 'import hub; m, d = hub.read_snapshot("output"); print(m["sha256"], len(d["entries"]))'
 python3 catalog_sqlite.py output /tmp/idealab-catalog.sqlite
+python3 check_public.py
 ```
 
-Una descarga desde el origen canónico, si hay conexión, puede validarse así:
+GitHub Actions valida los contratos y actualiza las instantáneas; GitHub Pages sirve archivos estáticos. La última consulta de origen se refleja en `health.json`, sin inventar la fecha de publicación. Los snapshots anteriores permanecen versionados, pero eso no constituye por sí solo un respaldo independiente.
 
-```sh
-python3 hub.py output
-```
-
-La descarga identifica primero el commit del productor y recupera su archivo por esa revisión fija. La lectura válida anterior se conserva si falla la descarga o las comprobaciones. Cada snapshot se identifica mediante SHA-256 y el manifiesto cambia mediante reemplazo atómico. La comprobación con la misma versión es idempotente. Los snapshots antiguos se conservan en el directorio; las copias aún no publicadas no constituyen un sistema de backup. Se rechazan cambios de esquema, resultados financieros, identificadores duplicados, JSON ambiguo y ciertos patrones sensibles; estos controles no sustituyen una revisión de privacidad y permisos.
-
-## Estado y límites
-
-- Inventario general de fuentes y permisos: en curso; ningún dataset adicional se incorpora automáticamente.
-- Hay workflows preparados para validar, actualizar y publicar mediante GitHub Actions y Pages **solo cuando el repositorio sea público**; no se han ejecutado ni desplegado. Si falla la fuente, el workflow debe fallar antes de publicar y conservar la última versión desplegada. La configuración de Pages y el funcionamiento de los runners siguen pendientes de comprobación.
-- El consumo por proyectos aún no está implementado.
-- El índice SQLite se reconstruye localmente desde el snapshot: usa tablas relacionales, claves, restricciones e índices. Es un artefacto derivado, no una base central en línea ni un sistema de escritura compartido.
-- API REST dinámica, base de datos SQL en línea, controles de acceso de escritura, monitorización y recuperación independiente: pendientes de diseño y verificación.
-- Los valores recuperados de un archivo local no reciben una fecha de recuperación inventada. La opción `--source-revision` documenta una revisión facilitada por quien ejecuta el comando; debe respaldarse por una comparación real del blob con esa revisión.
-- Se mantendrán el coste cero, las restricciones institucionales y la integridad científica. Ningún proceso altera la fuente original.
+El inventario general, la revisión de derechos, la monitorización y la recuperación independiente siguen abiertos. El índice SQLite es descargable y de lectura local: no es una base de datos central en línea. Una API REST dinámica y controles de escritura autenticada no están implementados. Las copias locales del navegador solo funcionan cuando el propio sitio y su código están disponibles; la navegación completamente offline aún no se ha comprobado.

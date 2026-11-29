@@ -199,4 +199,7 @@ if __name__ == '__main__':
     raw = extract_source(source_raw)
     retrieved_at = None if args.input else datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
     manifest, changed = snapshot(raw, args.output, retrieved_at, source_raw)
+    if not args.input:
+        status = {'checked_at': retrieved_at, 'source_status': 'verified', 'sha256': manifest['sha256']}
+        atomic_write(args.output / 'health.json', (json.dumps(status, ensure_ascii=False, indent=2) + '\n').encode())
     print(json.dumps({'changed': changed, 'sha256': manifest['sha256'], 'records': manifest['records']}))
