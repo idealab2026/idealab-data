@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: '17 5 * * *'
+    - cron: '37 7 * * 1' # Tras la actualización semanal del observatorio.
   workflow_dispatch:
 permissions:
   contents: write
