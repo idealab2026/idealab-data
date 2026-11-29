@@ -7,6 +7,8 @@ El productor de cada conjunto conserva su fuente canónica y su responsabilidad.
 - **MIDAS · cobertura de algoritmos:** catálogo público de 64 fichas, sin ranking operativo ni resultados financieros. La aplicación contrasta la copia central con su archivo publicado antes de usarla. El manifiesto y el índice SQLite están en `v1/midas/coverage/` de GitHub Pages.
 - **La Telaraña · catálogo de fuentes:** distribuye metadatos ya públicos; no se copian transcripciones ni el registro interno. La Telaraña selecciona el catálogo central al construir la web cuando coincide con su productor; de otro modo conserva el catálogo del proyecto. La ingesta conserva tanto el JavaScript servido por el productor como su extracción JSON, cada uno con SHA-256. Se admiten las 74 identidades capturadas: cambios de título, identidad, participantes o enlaces requieren revisión previa. Si la fuente falla, se conserva la última versión válida.
 
+- **España en Datos · población y crecimiento:** 17 observaciones públicas de la serie de población y el cálculo interanual. El observatorio usa la copia central en la compilación si coincide con su productor y mantiene la alternativa de origen. Las revisiones históricas se ponen en cuarentena; los años nuevos se concilian antes de publicarse. El Drive privado sigue separado.
+
 La licencia de redistribución de los conjuntos no se ha identificado y se registra como `null`; no se deduce de la visibilidad pública. La fecha de disponibilidad original también se deja desconocida cuando no existe evidencia.
 
 ## Comprobación
