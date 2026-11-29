@@ -14,6 +14,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar conservación y validación
-        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_index_contract
       - name: Verificar snapshot inicial
         run: python -c 'import hub; m,d=hub.read_snapshot("output"); assert len(d["entries"]) == m["records"]'
+      - name: Contrastar origen público real de Biblioteca
+        run: python index_contract.py "$RUNNER_TEMP/biblioteca-probe"
