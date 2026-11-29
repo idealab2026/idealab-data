@@ -1,0 +1,13 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "history.timeline.dates",
+  "owner_project": "Línea de la Historia",
+  "canonical_source": "https://idealab2026.github.io/linea-historia/date-index.json",
+  "license": null,
+  "source_available_at": null,
+  "retrieved_at": "2026-11-29T21:41:12Z",
+  "sha256": "4603929a7d8bb13b5d59ea9ba6af0b0e637577481f793ccd72a9e79449c83aac",
+  "snapshot": "snapshots/4603929a7d8bb13b5d59ea9ba6af0b0e637577481f793ccd72a9e79449c83aac.json",
+  "records": 1488,
+  "quality": "imported_not_generally_verified"
+}
