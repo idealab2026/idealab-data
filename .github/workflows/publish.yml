@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -112,6 +113,25 @@ jobs:
           python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
+      - name: Esperar disponibilidad del paquete de Pages
+        uses: actions/github-script@v7
+        env:
+          PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+        with:
+          script: |
+            for (let attempt = 0; attempt < 12; attempt++) {
+              const response = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: context.runId, per_page: 100
+              });
+              const matches = response.data.artifacts.filter(a => a.name === process.env.PAGES_ARTIFACT && !a.expired);
+              if (matches.length === 1) return;
+              if (matches.length > 1) throw new Error("Several matching Pages artifacts found");
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error("Pages artifact is not yet visible");
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
