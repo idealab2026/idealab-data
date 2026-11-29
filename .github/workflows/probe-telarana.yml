@@ -1,0 +1,26 @@
+name: Verificar catálogo público de La Telaraña
+on:
+  pull_request:
+    paths:
+      - 'probe_public_telarana.py'
+      - 'telarana_hub.py'
+      - 'test_telarana_hub.py'
+      - '.github/workflows/probe-telarana.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Contrastar identidades de la referencia capturada
+        run: python3 probe_public_telarana.py
+      - name: Validar contratos y conservación de versiones
+        run: python3 -m unittest -v test_telarana_hub
+      - name: Ensayar snapshot desde HTTP sin publicar
+        run: |
+          python3 telarana_hub.py "$RUNNER_TEMP/telarana"
+          python3 -c 'import os, pathlib, telarana_hub as h; m, rows = h.read_snapshot(pathlib.Path(os.environ["RUNNER_TEMP"])/"telarana"); assert len(rows)==74 and m["source_sha256"]'

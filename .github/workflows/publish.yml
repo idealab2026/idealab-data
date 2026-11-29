@@ -25,18 +25,33 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
+      - name: Consultar catálogo público de La Telaraña
+        id: telarana
+        run: |
+          if python telarana_hub.py output/telarana; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/telarana/manifest.json ]; then
+            python -c 'import telarana_hub as h; m, _ = h.read_snapshot("output/telarana"); assert m["source_sha256"]'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/telarana/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Fuente de La Telaraña no disponible o no admitida; se conserva la última versión verificada."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de La Telaraña."
+          fi
       - name: Guardar exclusivamente nuevas versiones verificadas
         run: |
           git add output/manifest.json output/snapshots
+          if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
           if git diff --cached --quiet; then
             echo "Sin cambios de contenido"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Actualizar snapshot verificado de MIDAS"
+            git commit -m "Actualizar snapshots verificados de IDEA LAB"
             git push origin HEAD:main
           fi
           remote_sha=$(git ls-remote origin refs/heads/main | cut -f1)
@@ -46,7 +61,13 @@ jobs:
         run: |
           python -c 'import hub; hub.read_snapshot("output")'
           mkdir -p dist/v1/midas/coverage
-          cp -R output/. dist/v1/midas/coverage/
+          cp output/manifest.json output/health.json dist/v1/midas/coverage/
+          cp -R output/snapshots dist/v1/midas/coverage/
+          if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then
+            python -c 'import telarana_hub as h; m, _ = h.read_snapshot("output/telarana"); assert m["source_sha256"]'
+            mkdir -p dist/v1/telarana/sources
+            cp -R output/telarana/. dist/v1/telarana/sources/
+          fi
           python catalog_sqlite.py output dist/v1/midas/coverage/catalog.sqlite
       - uses: actions/upload-pages-artifact@v4
         with:
