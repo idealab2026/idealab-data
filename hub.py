@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Piloto local: snapshot inmutable y manifiesto del catálogo público MIDAS."""
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+SOURCE = "https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json"
+MAX_BYTES = 2_000_000
+SCHEMA = "idea_lab_strategy_coverage_v1"
+
+
+class InvalidSource(ValueError):
+    pass
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise InvalidSource("Clave JSON duplicada")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(value):
+    raise InvalidSource("Número JSON no finito: " + value)
+
+
+def validate(raw):
+    if len(raw) > MAX_BYTES:
+        raise InvalidSource("El catálogo supera el tamaño permitido")
+    try:
+        obj = json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise InvalidSource("JSON inválido") from exc
+    if not isinstance(obj, dict) or obj.get("schema") != SCHEMA:
+        raise InvalidSource("Esquema de origen no admitido")
+    rows, expected = obj.get("entries"), obj.get("expected")
+    if not isinstance(rows, list) or type(expected) is not int or expected < 1 or len(rows) != expected:
+        raise InvalidSource("Número de registros incorrecto")
+    ids = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise InvalidSource("Registro no válido")
+        slot = row.get("slot")
+        if not isinstance(slot, str) or not re.fullmatch(r"IL-\d{3}", slot) or slot in ids:
+            raise InvalidSource("Identificador ausente, inválido o duplicado")
+        ids.add(slot)
+        if any(not isinstance(row.get(k), str) or not row[k].strip() for k in ("name", "group", "record_status", "activity")):
+            raise InvalidSource("Faltan campos de catálogo")
+        if any(row.get(k) is not None and not isinstance(row[k], str) for k in ("currency", "last_session")):
+            raise InvalidSource("Campo de texto de resultados inválido")
+        for key in ("return_pct", "day_return_pct"):
+            value = row.get(key)
+            if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
+                raise InvalidSource("Campo numérico de resultados inválido")
+    return obj
+
+
+def atomic_write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=".pending-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def ingest(raw, root, retrieved_at, source_revision=None):
+    """Valida antes de publicar; jamás modifica un snapshot existente."""
+    obj = validate(raw)
+    if source_revision is not None and not re.fullmatch(r"[a-f0-9]{40}", source_revision):
+        raise InvalidSource("Revisión Git no válida")
+    digest = hashlib.sha256(raw).hexdigest()
+    root = Path(root)
+    snapshot = root / "snapshots" / f"{digest}.json"
+    if snapshot.exists():
+        if snapshot.read_bytes() != raw:
+            raise InvalidSource("El snapshot existente no coincide con su huella")
+    else:
+        atomic_write(snapshot, raw)
+    manifest_path = root / "manifest.json"
+    if manifest_path.exists():
+        old, _ = read_snapshot(root)
+        if old.get("sha256") == digest:
+            return old, False
+    manifest = {
+        "schema": "idealab.dataset.snapshot.v1",
+        "dataset_id": "midas.algorithms.coverage",
+        "owner_project": "MIDAS",
+        "canonical_source": SOURCE,
+        "source_revision": source_revision,
+        "source_available_at": None,
+        "retrieved_at": retrieved_at,
+        "sha256": digest,
+        "snapshot": f"snapshots/{digest}.json",
+        "records": len(obj["entries"]),
+        "source_schema": SCHEMA,
+        "scope": "Catálogo de cobertura; no es una clasificación de rentabilidad ni un diario de operaciones.",
+    }
+    atomic_write(manifest_path, (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode())
+    return manifest, True
+
+
+def read_snapshot(root):
+    """Lectura determinista, con comprobación de integridad antes de entregar datos."""
+    root = Path(root)
+    m = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    digest = m.get("sha256", "")
+    if not re.fullmatch(r"[a-f0-9]{64}", digest) or m.get("snapshot") != f"snapshots/{digest}.json":
+        raise InvalidSource("Manifiesto inválido")
+    raw = (root / m["snapshot"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise InvalidSource("Snapshot alterado")
+    data = validate(raw)
+    if m.get("records") != len(data["entries"]):
+        raise InvalidSource("Conteo del manifiesto inválido")
+    return m, data
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch():
+    request = Request(SOURCE, headers={"User-Agent": "IdeaLabDataHub/1.0", "Accept": "application/json"})
+    with build_opener(NoRedirect()).open(request, timeout=20) as response:
+        if response.status != 200 or response.geturl() != SOURCE:
+            raise InvalidSource("Origen HTTP inesperado")
+        return response.read(MAX_BYTES + 1)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--input", type=Path, help="Fuente local para comparación o ensayo")
+    parser.add_argument("--source-revision", help="Commit comprobado de la fuente local")
+    args = parser.parse_args()
+    if args.source_revision and not args.input:
+        parser.error("No se puede afirmar una revisión Git para una descarga de main")
+    raw = args.input.read_bytes() if args.input else fetch()
+    # La hora de lectura de un archivo local no es la hora de disponibilidad o
+    # descarga de la fuente; dejarla desconocida salvo descarga directa.
+    timestamp = None if args.input else datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    manifest, changed = ingest(raw, args.output, timestamp, args.source_revision)
+    print(json.dumps({"changed": changed, "sha256": manifest["sha256"], "records": manifest["records"]}))
+
+
+if __name__ == "__main__":
+    main()
