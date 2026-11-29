@@ -14,10 +14,15 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar conservación y validación
-        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_index_contract test_timeline_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_index_contract test_timeline_hub test_build_catalog
       - name: Verificar snapshot inicial
         run: python -c 'import hub; m,d=hub.read_snapshot("output"); assert len(d["entries"]) == m["records"]'
       - name: Contrastar origen público real de Biblioteca
         run: python index_contract.py "$RUNNER_TEMP/biblioteca-probe"
       - name: Contrastar origen público real de Línea de la Historia
         run: python timeline_hub.py "$RUNNER_TEMP/timeline-probe"
+      - name: Construir catálogo con instantáneas existentes
+        run: |
+          python -c 'import json,pathlib; [ (pathlib.Path("output")/p/"health.json").write_text(json.dumps({"checked_at":"2026-01-01T00:00:00Z","source_status":"test_fixture"})) for p in ("","telarana","population","biblioteca","timeline") ]'
+          python build_catalog.py output "$RUNNER_TEMP/catalog.json"
+          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog.json").read_text()); assert len(c["datasets"]) == 5 and all(x["available"] for x in c["datasets"])'

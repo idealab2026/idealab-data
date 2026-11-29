@@ -9,14 +9,18 @@ El productor de cada conjunto conserva su fuente canónica y su responsabilidad.
 
 - **Biblioteca de Montecristo · índice de infografías:** 48 referencias a imágenes del libro El conde de Montecristo. El navegador selecciona el índice central si coincide byte a byte con el índice publicado por Biblioteca; si falla, tarda o difiere, usa el del productor. El catálogo de libros, las descripciones y las imágenes no se duplican en este conjunto. La admisión de otros libros requiere revisión.
 
+- **Línea de la Historia · índice cronológico:** 1.488 identificadores y fechas del archivo principal, sin textos; la aplicación contrasta cada fecha con su origen. La importación no está verificada en general y los cambios históricos requieren revisión.
+
 - **España en Datos · población y crecimiento:** 17 observaciones públicas de la serie de población y el cálculo interanual. El observatorio usa la copia central en la compilación si coincide con su productor y mantiene la alternativa de origen. Las revisiones históricas se ponen en cuarentena; los años nuevos se concilian antes de publicarse. El Drive privado sigue separado.
 
 La licencia de redistribución de los conjuntos no se ha identificado y se registra como `null`; no se deduce de la visibilidad pública. La fecha de disponibilidad original también se deja desconocida cuando no existe evidencia.
 
+El catálogo estructurado `v1/catalog.json` reúne los manifiestos disponibles, recuentos, huellas, estado de la fuente y fechas conocidas; la actualización indica una consulta técnica y no certifica la validez histórica.
+
 ## Comprobación
 
 ```sh
-python3 -m unittest -v test_hub test_catalog_sqlite test_telarana_hub
+python3 -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract test_timeline_hub test_build_catalog
 python3 -c 'import hub; m, d = hub.read_snapshot("output"); print(m["sha256"], len(d["entries"]))'
 python3 catalog_sqlite.py output /tmp/idealab-catalog.sqlite
 python3 check_public.py
