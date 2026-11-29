@@ -18,6 +18,10 @@ class SnapshotTests(unittest.TestCase):
         self.patch.start()
         self.addCleanup(self.patch.stop)
 
+    def additions(self):
+        values = {'year':'2026', 'reference_period':'2026', 'source':hub.AUTO_SOURCE, 'source_url':hub.AUTO_URL, 'notes':hub.AUTO_NOTE}
+        return [dict(self.records[0], **values, value='49245000', status='provisional', indicator_name=hub.AUTO_NAMES['poblacion_residente'], definition=hub.AUTO_DEFINITIONS['poblacion_residente']), dict(self.records[1], **values, value='0.50', indicator_name=hub.AUTO_NAMES['crecimiento_poblacion'], definition=hub.AUTO_DEFINITIONS['crecimiento_poblacion'])]
+
     def test_initial_roundtrip_and_idempotence(self):
         with tempfile.TemporaryDirectory() as directory:
             manifest, changed = hub.ingest(self.raw, directory, '2026-11-29T00:00:00Z')
@@ -33,7 +37,7 @@ class SnapshotTests(unittest.TestCase):
             changed[0]['value'] = '49000001'
             with self.assertRaisesRegex(ValueError, 'Revisión'):
                 hub.ingest(encode(changed), directory, '2026-11-30T00:00:00Z')
-            removed = self.records + [dict(self.records[1], year='2026', reference_period='2026')]
+            removed = self.records + self.additions()
             hub.ingest(encode(removed), directory, '2026-11-30T00:00:00Z')
             with self.assertRaisesRegex(ValueError, 'Revisión'):
                 hub.ingest(self.raw, directory, '2026-12-01T00:00:00Z')
@@ -42,12 +46,26 @@ class SnapshotTests(unittest.TestCase):
     def test_new_observation_preserves_existing(self):
         with tempfile.TemporaryDirectory() as directory:
             hub.ingest(self.raw, directory, '2026-11-29T00:00:00Z')
-            row = dict(self.records[-1], year='2027', reference_period='2027')
-            latest = encode(self.records + [row])
+            rows = self.additions()
+            latest = encode(self.records + rows)
             manifest, changed = hub.ingest(latest, directory, '2026-11-30T00:00:00Z')
             self.assertTrue(changed)
-            self.assertEqual(manifest['records'], len(self.records) + 1)
-            self.assertEqual(hub.read_snapshot(directory)[1]['records'][:-1], self.records)
+            self.assertEqual(manifest['records'], len(self.records) + 2)
+            self.assertEqual(hub.read_snapshot(directory)[1]['records'][:-2], self.records)
+
+    def test_unpaired_or_inconsistent_new_values_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            hub.ingest(self.raw, directory, '2026-11-29T00:00:00Z')
+            rows = self.additions()
+            with self.assertRaisesRegex(ValueError, 'pareja'):
+                hub.ingest(encode(self.records + rows[:1]), directory, '2026-11-30T00:00:00Z')
+            rows[1]['value'] = '3.00'
+            with self.assertRaisesRegex(ValueError, 'concilia'):
+                hub.ingest(encode(self.records + rows), directory, '2026-11-30T00:00:00Z')
+            rows[1]['value'] = '0.50'
+            rows[1]['definition'] = rows[0]['definition']
+            with self.assertRaisesRegex(ValueError, 'Metadatos'):
+                hub.ingest(encode(self.records + rows), directory, '2026-11-30T00:00:00Z')
 
     def test_initial_gate_and_malicious_data(self):
         modified = [dict(r) for r in self.records]

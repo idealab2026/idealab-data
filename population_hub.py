@@ -17,6 +17,11 @@ SCHEMA = 'idealab.spain.population.v1'
 FIELDS = {'year', 'category', 'subcategory', 'indicator_id', 'indicator_name', 'source', 'value', 'source_url', 'unit', 'reference_period', 'frequency', 'period_type', 'status', 'geo_level', 'geo_name', 'definition', 'source_revision_date', 'notes'}
 SENSITIVE = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|/Users/|/home/|[A-Za-z]:\\Users\\|gh[pousr]_[A-Za-z0-9]{20,}', re.I)
 MAX_BYTES = 1_000_000
+AUTO_SOURCE = 'INE · ECP320 (serie nacional, 1 de enero)'
+AUTO_URL = 'https://ine.es/jaxiT3/Tabla.htm?t=56934'
+AUTO_NOTE = 'Valor de 1 de enero obtenido automáticamente del INE. Estado de revisión provisional hasta confirmación explícita del INE.'
+AUTO_DEFINITIONS = {'poblacion_residente': 'Población residente total a 1 de enero.', 'crecimiento_poblacion': 'Variación porcentual interanual de población residente a 1 de enero.'}
+AUTO_NAMES = {'poblacion_residente': 'Población residente', 'crecimiento_poblacion': 'Crecimiento población'}
 
 def unique(pairs):
     result = {}
@@ -102,8 +107,29 @@ def ingest(raw, root, retrieved_at):
         if previous['sha256'] == digest:
             return previous, False
         fresh = {(r['indicator_id'], r['year'], r['geo_name']): r for r in obj['records']}
-        if any(fresh.get((r['indicator_id'], r['year'], r['geo_name'])) != r for r in old['records']):
+        prior = {(r['indicator_id'], r['year'], r['geo_name']): r for r in old['records']}
+        if any(fresh.get(key) != row for key, row in prior.items()):
             raise ValueError('Revisión o retirada de una observación histórica: requiere revisión')
+        additions = [row for key, row in fresh.items() if key not in prior]
+        years = {int(row['year']) for row in additions}
+        last_year = max(int(row['year']) for row in old['records'])
+        if years and (len(years) > 3 or sorted(years) != list(range(last_year + 1, max(years) + 1))):
+            raise ValueError('Nuevos años discontinuos requieren revisión')
+        for row in additions:
+            indicator = row['indicator_id']
+            if (row['source'] != AUTO_SOURCE or row['source_url'] != AUTO_URL or row['notes'] != AUTO_NOTE
+                    or row['definition'] != AUTO_DEFINITIONS[indicator] or row['indicator_name'] != AUTO_NAMES[indicator]
+                    or (indicator == 'poblacion_residente' and row['status'] != 'provisional')):
+                raise ValueError('Metadatos nuevos requieren revisión')
+        for year in years:
+            new_pop = fresh.get(('poblacion_residente', str(year), 'España'))
+            growth = fresh.get(('crecimiento_poblacion', str(year), 'España'))
+            prior_pop = fresh.get(('poblacion_residente', str(year - 1), 'España'))
+            if not new_pop or not growth or not prior_pop:
+                raise ValueError('Falta pareja anual o población precedente')
+            calculated = (Decimal(new_pop['value']) / Decimal(prior_pop['value']) - 1) * 100
+            if abs(Decimal(growth['value']) - calculated) > Decimal('0.011'):
+                raise ValueError('El crecimiento no concilia con la población')
     elif digest != INITIAL_SHA256:
         raise ValueError('La instantánea inicial requiere revisión')
     target = root / 'snapshots' / (digest + '.json')
