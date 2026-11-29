@@ -141,14 +141,16 @@ jobs:
           PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
         with:
           script: |
-            for (let attempt = 0; attempt < 12; attempt++) {
+            let stable = 0;
+            for (let attempt = 0; attempt < 20; attempt++) {
               const response = await github.rest.actions.listWorkflowRunArtifacts({
                 ...context.repo, run_id: context.runId, per_page: 100
               });
               const matches = response.data.artifacts.filter(a => a.name === process.env.PAGES_ARTIFACT && !a.expired);
-              if (matches.length === 1) return;
               if (matches.length > 1) throw new Error("Several matching Pages artifacts found");
-              await new Promise(resolve => setTimeout(resolve, 3000));
+              stable = matches.length === 1 ? stable + 1 : 0;
+              if (stable >= 4) return;
+              await new Promise(resolve => setTimeout(resolve, 5000));
             }
             throw new Error("Pages artifact is not yet visible");
       - id: deployment
