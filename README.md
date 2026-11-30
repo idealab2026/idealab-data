@@ -13,6 +13,8 @@ El productor de cada conjunto conserva su fuente canónica y su responsabilidad.
 
 - **España en Datos · población y crecimiento:** 17 observaciones públicas de la serie de población y el cálculo interanual. El observatorio usa la copia central en la compilación si coincide con su productor y mantiene la alternativa de origen. Las revisiones históricas se ponen en cuarentena; los años nuevos se concilian antes de publicarse. El Drive privado sigue separado.
 
+- **España en Datos · IPC histórico base 2021:** 24 observaciones anuales de 2018–2025 de inflación general, alimentos e índice general, con campos y procedencia conservados desde el observatorio. La tabla del INE es histórica; esta copia no incluye la base posterior y no constituye una verificación independiente de cada cifra. Los cambios necesitan revisión.
+
 La licencia de redistribución de los conjuntos no se ha identificado y se registra como `null`; no se deduce de la visibilidad pública. La fecha de disponibilidad original también se deja desconocida cuando no existe evidencia.
 
 El catálogo estructurado `v1/catalog.json` reúne los manifiestos disponibles, recuentos, huellas, estado de la fuente y fechas conocidas; la actualización indica una consulta técnica y no certifica la validez histórica.
