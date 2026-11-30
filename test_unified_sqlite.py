@@ -4,6 +4,7 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 import build_catalog
+import check_public_unified
 import unified_sqlite as u
 
 class UnifiedSQLiteTests(unittest.TestCase):
@@ -17,7 +18,11 @@ class UnifiedSQLiteTests(unittest.TestCase):
                 'telarana':[{'order':1,'title':'Fuente','progress':{'n':2}}],
                 'population':{'records':[{'indicator_id':'poblacion_residente','year':'2025','value':'123','unit':'personas'}]},
                 'prices':{'records':[{'indicator_id':'inflacion_ipc_media_anual','year':'2025','value':'2.7','unit':'%'}]},
-                'finance':{'hechos':[{'codigo':'X','valor':'7','estado_dato':'ajuste_tecnico'}], 'fuentes':[{'source_id':'S'}], 'figuras':[{'figura':'F','es_sumable_en_sankey':'no'}]},
+                'finance':{'hechos':[
+                  {'codigo':'X','indicador_id':'x','parent_codigo':'P','source_id':'S','año':'2024','valor':'7.00','unidad':'M€','estado_dato':'ajuste_tecnico','vintage':'v1','es_ajuste_vintage':'sí','es_corte_analitico':'no'},
+                  {'codigo':'P','indicador_id':'p','parent_codigo':'','source_id':'S','año':'2024','valor':'10','unidad':'M€','estado_dato':'oficial','vintage':'v1','es_ajuste_vintage':'no','es_corte_analitico':'no'}],
+                  'fuentes':[{'source_id':'S','titulo':'Fuente'}],
+                  'figuras':[{'año':'2024','grupo_sec':'D.2','subsector':'Estado','figura':'F','valor_mill_eur':'2','es_exhaustivo':'no','es_sumable_en_sankey':'no'}]},
                 'timeline':{'items':[{'id':'e1','date':-20.5}]},
                 'library_metadata':{'books':[{'slug':'libro','title':'Libro','chapters':[{'id':'v1'}]}]},
                 'biblioteca':json.dumps({'books':{'un-libro':{'book':'libro.png','chapters':{'v1':'v1.png'},'volumes':[{'id':'tomo-1','image':'tomo.png'}]}}}).encode(),
@@ -26,21 +31,34 @@ class UnifiedSQLiteTests(unittest.TestCase):
             for dataset,owner,relative,route,reader in build_catalog.DATASETS:
                 folder=root/relative;folder.mkdir(parents=True,exist_ok=True)
                 (folder/'manifest.json').write_text('{}')
-                count=3 if reader in ('biblioteca','finance') else 2 if reader=='library_metadata' else 1
+                count=4 if reader=='finance' else 3 if reader=='biblioteca' else 2 if reader=='library_metadata' else 1
                 manifest={'dataset_id':dataset,'owner_project':owner,'canonical_source':'https://example.org',
                           'sha256':'a'*64,'records':count,'quality':None}
                 readers[reader]=lambda _, m=manifest, v=samples[reader]:(m,v)
-            self.assertEqual((9,14),u.build(root,path,readers))
+            self.assertEqual((9,15),u.build(root,path,readers))
             with sqlite3.connect(path) as db:
                 self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
                 self.assertEqual(('ok',),db.execute('PRAGMA integrity_check').fetchone())
+                self.assertEqual((1,),db.execute('PRAGMA user_version').fetchone())
                 self.assertEqual([('2025','2.7')],db.execute("SELECT year,value FROM spain_observations WHERE indicator_id='inflacion_ipc_media_anual'").fetchall())
                 self.assertEqual(3,db.execute("SELECT count(*) FROM records WHERE dataset_id='biblioteca.infographics.index'").fetchone()[0])
                 item=db.execute("SELECT payload FROM records WHERE dataset_id='spain.public-finance.2024' ORDER BY ordinal").fetchone()[0]
-                self.assertEqual({'record_type':'hechos','data':{'codigo':'X','valor':'7','estado_dato':'ajuste_tecnico'}},json.loads(item))
+                self.assertEqual({'record_type':'hechos','data':samples['finance']['hechos'][0]},json.loads(item))
+                result=db.execute("SELECT f.value_text, f.status, s.source_id, p.indicator_id FROM finance_facts f JOIN finance_sources s USING(dataset_id,source_id) JOIN finance_facts p ON p.dataset_id=f.dataset_id AND p.code=f.parent_code WHERE f.code='X'").fetchone()
+                self.assertEqual(('7.00','ajuste_tecnico','S','p'),result)
+                self.assertEqual(('no','no'),db.execute('SELECT is_exhaustive,is_summable FROM finance_tax_figures').fetchone())
+                self.assertEqual((1,2,1),check_public_unified.verify_finance(db,'spain.public-finance.2024',samples['finance']))
+                db.execute("UPDATE finance_facts SET value_text='999' WHERE code='X'")
+                with self.assertRaises(ValueError):
+                    check_public_unified.verify_finance(db,'spain.public-finance.2024',samples['finance'])
+                db.rollback()
                 item=db.execute("SELECT payload FROM records WHERE dataset_id='history.timeline.dates'").fetchone()[0]
                 self.assertEqual({'id':'e1','date':-20.5},json.loads(item))
             before=path.read_bytes()
+            samples['finance']['hechos'][0]['source_id']='missing'
+            with self.assertRaises((ValueError,sqlite3.IntegrityError)): u.build(root,path,readers)
+            self.assertEqual(before,path.read_bytes())
+            samples['finance']['hechos'][0]['source_id']='S'
             readers['prices']=lambda _: ({'dataset_id':'otro','owner_project':'España en Datos'}, {})
             with self.assertRaises(ValueError): u.build(root,path,readers)
             self.assertEqual(before,path.read_bytes())
