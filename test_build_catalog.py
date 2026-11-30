@@ -8,7 +8,7 @@ class CatalogTests(unittest.TestCase):
     def test_missing_sets_are_explicit(self):
         with TemporaryDirectory() as d:
             result=c.build(d,{})
-            self.assertEqual(len(result['datasets']),6)
+            self.assertEqual(len(result['datasets']),7)
             self.assertTrue(all(not x['available'] for x in result['datasets']))
     def test_verified_set_preserves_status_and_unknown_dates(self):
         with TemporaryDirectory() as d:
