@@ -27,6 +27,12 @@ def fetch(path):
     return raw
 
 def verify(read=fetch):
+    catalog=json.loads(read('v1/catalog.json'))
+    if catalog.get('schema')!='idealab.catalog.v1' or not isinstance(catalog.get('datasets'),list):
+        raise ValueError('Catálogo público inválido')
+    published={entry['dataset_id']:entry for entry in catalog['datasets']}
+    if len(published)!=len(catalog['datasets']) or not set(published).issubset({entry[0] for entry in build_catalog.DATASETS}):
+        raise ValueError('Identidad de conjuntos inválida')
     raw_db=read('v1/catalog.sqlite')
     fd,name=tempfile.mkstemp(prefix='idealab-verify-',suffix='.sqlite')
     try:
@@ -35,10 +41,20 @@ def verify(read=fetch):
         try:
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok' or db.execute('PRAGMA foreign_key_check').fetchall():
                 raise ValueError('Integridad SQLite inválida')
-            if db.execute('SELECT count(*) FROM datasets').fetchone()[0] != len(build_catalog.DATASETS):
+            db_ids={row[0] for row in db.execute('SELECT dataset_id FROM datasets')}
+            if db_ids != set(published):
                 raise ValueError('Catálogo incompleto')
             total=0
+            available=0
             for dataset,owner,_,route,reader in build_catalog.DATASETS:
+                if dataset not in published: continue
+                entry=published[dataset]
+                if entry.get('owner_project')!=owner or type(entry.get('available')) is not bool:
+                    raise ValueError('Conjunto anunciado incorrectamente')
+                if not entry['available']:
+                    missing=db.execute('SELECT project,available,source,sha256,records FROM datasets WHERE dataset_id=?',(dataset,)).fetchone()
+                    if missing!=(owner,0,None,None,None): raise ValueError('Conjunto ausente incompatible')
+                    continue
                 manifest=json.loads(read(route+'/manifest.json'))
                 digest=manifest.get('sha256')
                 if (manifest.get('dataset_id')!=dataset or manifest.get('owner_project')!=owner
@@ -51,15 +67,17 @@ def verify(read=fetch):
                 expected=unified_sqlite.rows_for(reader,data)
                 row=db.execute('SELECT project,available,source,sha256,records,quality FROM datasets WHERE dataset_id=?',(dataset,)).fetchone()
                 want=(owner,1,manifest['canonical_source'],digest,len(expected),manifest.get('quality'))
-                if row!=want or type(manifest.get('records')) is not int or manifest['records']!=len(expected):
+                if (row!=want or entry.get('sha256')!=digest or entry.get('records')!=len(expected) or entry.get('quality')!=manifest.get('quality')
+                    or type(manifest.get('records')) is not int or manifest['records']!=len(expected)):
                     raise ValueError('Procedencia o recuento incompatibles')
                 actual=db.execute('SELECT ordinal,payload FROM records WHERE dataset_id=? ORDER BY ordinal',(dataset,)).fetchall()
                 if len(actual)!=len(expected) or any(i!=ordinal or json.loads(payload)!=expected[i] for i,(ordinal,payload) in enumerate(actual)):
                     raise ValueError('Registros SQL distintos de la instantánea')
                 total+=len(actual)
+                available+=1
             if db.execute('SELECT count(*) FROM records').fetchone()[0]!=total:
                 raise ValueError('Hay registros adicionales')
-            return len(build_catalog.DATASETS),total
+            return available,total
         finally:
             db.close()
     finally:

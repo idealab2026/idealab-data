@@ -45,6 +45,7 @@ def library_records(raw):
 
 def rows_for(reader, data):
     if reader == 'midas': return data['entries']
+    if reader == 'candidates': return data['candidates']
     if reader == 'telarana': return data
     if reader in ('population','prices'): return data['records']
     if reader == 'timeline': return data['items']
@@ -92,10 +93,10 @@ def build(root, destination, readers):
     return available,count
 
 def main():
-    import hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,
              'population':population_hub.read_snapshot,'prices':prices_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot}
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
     parser.add_argument('destination',type=Path)

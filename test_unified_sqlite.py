@@ -13,6 +13,7 @@ class UnifiedSQLiteTests(unittest.TestCase):
             path=Path(d)/'index.sqlite'
             samples={
                 'midas':{'entries':[{'slot':2,'name':'Modelo'}]},
+                'candidates':{'candidates':[{'id':'IL-R001','return_pct':None}]},
                 'telarana':[{'order':1,'title':'Fuente','progress':{'n':2}}],
                 'population':{'records':[{'indicator_id':'poblacion_residente','year':'2025','value':'123','unit':'personas'}]},
                 'prices':{'records':[{'indicator_id':'inflacion_ipc_media_anual','year':'2025','value':'2.7','unit':'%'}]},
@@ -27,7 +28,7 @@ class UnifiedSQLiteTests(unittest.TestCase):
                 manifest={'dataset_id':dataset,'owner_project':owner,'canonical_source':'https://example.org',
                           'sha256':'a'*64,'records':count,'quality':None}
                 readers[reader]=lambda _, m=manifest, v=samples[reader]:(m,v)
-            self.assertEqual((6,8),u.build(root,path,readers))
+            self.assertEqual((7,9),u.build(root,path,readers))
             with sqlite3.connect(path) as db:
                 self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
                 self.assertEqual(('ok',),db.execute('PRAGMA integrity_check').fetchone())

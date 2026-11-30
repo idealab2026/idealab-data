@@ -27,9 +27,23 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
+      - name: Consultar propuestas públicas de MIDAS
+        id: candidates
+        run: |
+          if python candidates_hub.py output/candidates; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/candidates/manifest.json ]; then
+            python -c 'import candidates_hub as h; h.read_snapshot("output/candidates")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/candidates/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Registro de propuestas no disponible o modificado; se conserva el último verificado."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de propuestas."
+          fi
       - name: Consultar catálogo público de La Telaraña
         id: telarana
         run: |
@@ -103,6 +117,7 @@ jobs:
       - name: Guardar exclusivamente nuevas versiones verificadas
         run: |
           git add output/manifest.json output/snapshots
+          if [ "${{ steps.candidates.outputs.available }}" = "true" ]; then git add output/candidates/manifest.json output/candidates/snapshots; fi
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if [ "${{ steps.prices.outputs.available }}" = "true" ]; then git add output/prices/manifest.json output/prices/snapshots; fi
@@ -125,6 +140,11 @@ jobs:
           mkdir -p dist/v1/midas/coverage
           cp output/manifest.json output/health.json dist/v1/midas/coverage/
           cp -R output/snapshots dist/v1/midas/coverage/
+          if [ "${{ steps.candidates.outputs.available }}" = "true" ]; then
+            python -c 'import candidates_hub as h; h.read_snapshot("output/candidates")'
+            mkdir -p dist/v1/midas/candidates
+            cp -R output/candidates/. dist/v1/midas/candidates/
+          fi
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then
             python -c 'import telarana_hub as h; m, _ = h.read_snapshot("output/telarana"); assert m["source_sha256"]'
             mkdir -p dist/v1/telarana/sources
