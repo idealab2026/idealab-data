@@ -48,6 +48,8 @@ def rows_for(reader, data):
     if reader == 'candidates': return data['candidates']
     if reader == 'telarana': return data
     if reader in ('population','prices'): return data['records']
+    if reader == 'finance':
+        return [{'record_type':kind,'data':row} for kind in ('hechos','fuentes','figuras') for row in data[kind]]
     if reader == 'timeline': return data['items']
     if reader == 'biblioteca': return library_records(data)
     if reader == 'library_metadata':
@@ -99,10 +101,10 @@ def build(root, destination, readers):
     return available,count
 
 def main():
-    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,
              'population':population_hub.read_snapshot,'prices':prices_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot}
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
     parser.add_argument('destination',type=Path)
