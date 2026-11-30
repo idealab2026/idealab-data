@@ -1,0 +1,14 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "spain.prices.base2021.public",
+  "owner_project": "España en Datos",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/dashboard-gobierno/data/public-prices-base2021.json",
+  "source_available_at": null,
+  "retrieved_at": "2026-11-30T08:54:57Z",
+  "sha256": "2bf6f453289c2a3a3b4968c61cad9761fdd7f888aa281701884bc4b392f9fe25",
+  "snapshot": "snapshots/2bf6f453289c2a3a3b4968c61cad9761fdd7f888aa281701884bc4b392f9fe25.json",
+  "records": 24,
+  "source_schema": "idealab.spain.prices.base2021.v1",
+  "quality": "source_import_not_independently_verified"
+}
