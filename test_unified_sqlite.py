@@ -18,17 +18,18 @@ class UnifiedSQLiteTests(unittest.TestCase):
                 'population':{'records':[{'indicator_id':'poblacion_residente','year':'2025','value':'123','unit':'personas'}]},
                 'prices':{'records':[{'indicator_id':'inflacion_ipc_media_anual','year':'2025','value':'2.7','unit':'%'}]},
                 'timeline':{'items':[{'id':'e1','date':-20.5}]},
+                'library_metadata':{'books':[{'slug':'libro','title':'Libro','chapters':[{'id':'v1'}]}]},
                 'biblioteca':json.dumps({'books':{'un-libro':{'book':'libro.png','chapters':{'v1':'v1.png'},'volumes':[{'id':'tomo-1','image':'tomo.png'}]}}}).encode(),
             }
             readers={}
             for dataset,owner,relative,route,reader in build_catalog.DATASETS:
                 folder=root/relative;folder.mkdir(parents=True,exist_ok=True)
                 (folder/'manifest.json').write_text('{}')
-                count=3 if reader=='biblioteca' else 1
+                count=3 if reader=='biblioteca' else 2 if reader=='library_metadata' else 1
                 manifest={'dataset_id':dataset,'owner_project':owner,'canonical_source':'https://example.org',
                           'sha256':'a'*64,'records':count,'quality':None}
                 readers[reader]=lambda _, m=manifest, v=samples[reader]:(m,v)
-            self.assertEqual((7,9),u.build(root,path,readers))
+            self.assertEqual((8,11),u.build(root,path,readers))
             with sqlite3.connect(path) as db:
                 self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
                 self.assertEqual(('ok',),db.execute('PRAGMA integrity_check').fetchone())

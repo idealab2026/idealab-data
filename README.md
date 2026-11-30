@@ -10,6 +10,8 @@ El productor de cada conjunto conserva su fuente canónica y su responsabilidad.
 
 - **Biblioteca de Montecristo · índice de infografías:** 48 referencias a imágenes del libro El conde de Montecristo. El navegador selecciona el índice central si coincide byte a byte con el índice publicado por Biblioteca; si falla, tarda o difiere, usa el del productor. El catálogo de libros, las descripciones y las imágenes no se duplican en este conjunto. La admisión de otros libros requiere revisión.
 
+- **Biblioteca · metadatos de libros y vídeos:** nueve libros y 173 vídeos, con títulos y datos descriptivos básicos; las descripciones extensas, imágenes, enlaces comerciales y datos de canal no se copian. La captura de origen y la proyección están fijadas por huella; cualquier cambio requiere revisión.
+
 - **Línea de la Historia · índice cronológico:** 1.488 identificadores y fechas del archivo principal, sin textos; la aplicación contrasta cada fecha con su origen. La importación no está verificada en general y los cambios históricos requieren revisión.
 
 - **España en Datos · población y crecimiento:** 17 observaciones públicas de la serie de población y el cálculo interanual. El observatorio usa la copia central en la compilación si coincide con su productor y mantiene la alternativa de origen. Las revisiones históricas se ponen en cuarentena; los años nuevos se concilian antes de publicarse. El Drive privado sigue separado.
