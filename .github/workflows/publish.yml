@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_index_contract test_timeline_hub test_build_catalog
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_index_contract test_timeline_hub test_build_catalog
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar catálogo público de La Telaraña
@@ -57,6 +57,20 @@ jobs:
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable de población."
+          fi
+      - name: Consultar IPC histórico base 2021
+        id: prices
+        run: |
+          if python prices_hub.py output/prices; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/prices/manifest.json ]; then
+            python -c 'import prices_hub as h; h.read_snapshot("output/prices")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/prices/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::IPC histórico no disponible o modificado; se conserva la última instantánea verificada."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de IPC histórico."
           fi
       - name: Consultar índice público de infografías de Biblioteca
         id: biblioteca
@@ -91,6 +105,7 @@ jobs:
           git add output/manifest.json output/snapshots
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
+          if [ "${{ steps.prices.outputs.available }}" = "true" ]; then git add output/prices/manifest.json output/prices/snapshots; fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then git add output/biblioteca/manifest.json output/biblioteca/snapshots; fi
           if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then git add output/timeline/manifest.json output/timeline/snapshots; fi
           if git diff --cached --quiet; then
@@ -119,6 +134,11 @@ jobs:
             python -c 'import population_hub as h; h.read_snapshot("output/population")'
             mkdir -p dist/v1/spain/population
             cp -R output/population/. dist/v1/spain/population/
+          fi
+          if [ "${{ steps.prices.outputs.available }}" = "true" ]; then
+            python -c 'import prices_hub as h; h.read_snapshot("output/prices")'
+            mkdir -p dist/v1/spain/prices-base2021
+            cp -R output/prices/. dist/v1/spain/prices-base2021/
           fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then
             python -c 'import index_contract as h; h.read_snapshot("output/biblioteca")'

@@ -8,6 +8,7 @@ DATASETS = (
     ('midas.algorithms.coverage','MIDAS','', 'v1/midas/coverage','midas'),
     ('telarana.sources.public','La Telaraña','telarana','v1/telarana/sources','telarana'),
     ('spain.population.public','España en Datos','population','v1/spain/population','population'),
+    ('spain.prices.base2021.public','España en Datos','prices','v1/spain/prices-base2021','prices'),
     ('biblioteca.infographics.index','Biblioteca de Montecristo','biblioteca','v1/biblioteca/infographics','biblioteca'),
     ('history.timeline.dates','Línea de la Historia','timeline','v1/history/timeline-dates','timeline'),
 )
@@ -35,7 +36,7 @@ def build(root, readers):
         health=json.loads((folder/'health.json').read_text(encoding='utf8'))
         status=health.get('source_status')
         if not isinstance(status,str) or not re.fullmatch(r'[a-z_]{1,40}',status): raise ValueError('Estado desconocido')
-        quality='imported_not_generally_verified' if dataset=='history.timeline.dates' else None
+        quality={'history.timeline.dates':'imported_not_generally_verified','spain.prices.base2021.public':'source_import_not_independently_verified'}.get(dataset)
         if quality and m.get('quality') != quality: raise ValueError('Calidad omitida')
         entries.append({'dataset_id':dataset,'owner_project':owner,'available':True,'records':m['records'],
                         'manifest':'../'+route+'/manifest.json','sha256':m['sha256'],'license':None,'canonical_source':m['canonical_source'],
@@ -44,11 +45,11 @@ def build(root, readers):
     return {'schema':'idealab.catalog.v1','datasets':entries}
 
 def main():
-    import hub, telarana_hub, population_hub, index_contract, timeline_hub
+    import hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub
     import argparse
     p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('destination',type=Path);a=p.parse_args()
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,'population':population_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'prices':prices_hub.read_snapshot}
     result=build(a.output,readers)
     a.destination.parent.mkdir(parents=True,exist_ok=True)
     a.destination.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
