@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar propuestas públicas de MIDAS
@@ -100,6 +100,20 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable del índice de Biblioteca."
           fi
+      - name: Consultar metadatos públicos de Biblioteca
+        id: library_metadata
+        run: |
+          if python metadata_hub.py output/library_metadata; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/library_metadata/manifest.json ]; then
+            python -c 'import metadata_hub as h; h.read_snapshot("output/library_metadata")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/library_metadata/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Metadatos de Biblioteca no disponibles o modificados; se conserva la última copia."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de metadatos."
+          fi
       - name: Consultar índice cronológico público
         id: timeline
         run: |
@@ -122,6 +136,7 @@ jobs:
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if [ "${{ steps.prices.outputs.available }}" = "true" ]; then git add output/prices/manifest.json output/prices/snapshots; fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then git add output/biblioteca/manifest.json output/biblioteca/snapshots; fi
+          if [ "${{ steps.library_metadata.outputs.available }}" = "true" ]; then git add output/library_metadata/manifest.json output/library_metadata/snapshots; fi
           if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then git add output/timeline/manifest.json output/timeline/snapshots; fi
           if git diff --cached --quiet; then
             echo "Sin cambios de contenido"
@@ -164,6 +179,11 @@ jobs:
             python -c 'import index_contract as h; h.read_snapshot("output/biblioteca")'
             mkdir -p dist/v1/biblioteca/infographics
             cp -R output/biblioteca/. dist/v1/biblioteca/infographics/
+          fi
+          if [ "${{ steps.library_metadata.outputs.available }}" = "true" ]; then
+            python -c 'import metadata_hub as h; h.read_snapshot("output/library_metadata")'
+            mkdir -p dist/v1/biblioteca/catalog-metadata
+            cp -R output/library_metadata/. dist/v1/biblioteca/catalog-metadata/
           fi
           if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then
             python -c 'import timeline_hub as h; h.read_snapshot("output/timeline")'

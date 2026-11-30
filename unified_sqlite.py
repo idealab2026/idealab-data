@@ -50,6 +50,12 @@ def rows_for(reader, data):
     if reader in ('population','prices'): return data['records']
     if reader == 'timeline': return data['items']
     if reader == 'biblioteca': return library_records(data)
+    if reader == 'library_metadata':
+        rows=[]
+        for book in data['books']:
+            rows.append({'kind':'book',**{k:v for k,v in book.items() if k!='chapters'}})
+            rows.extend({'kind':'chapter','book':book['slug'],**chapter} for chapter in book['chapters'])
+        return rows
     raise ValueError('Conjunto desconocido')
 
 def build(root, destination, readers):
@@ -93,10 +99,10 @@ def build(root, destination, readers):
     return available,count
 
 def main():
-    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,
              'population':population_hub.read_snapshot,'prices':prices_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot}
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
     parser.add_argument('destination',type=Path)
