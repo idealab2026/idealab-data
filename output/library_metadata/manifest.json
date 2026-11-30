@@ -1,0 +1,15 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "biblioteca.catalog.metadata",
+  "owner_project": "Biblioteca de Montecristo",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/biblioteca-montecristo/catalogo.json",
+  "source_sha256": "eb7bcf98e7f1dca9ab545fb980353492835ac068d16cf87698fd393ba4e21df8",
+  "source_available_at": null,
+  "retrieved_at": "2026-11-30T09:44:51Z",
+  "sha256": "1987de6cfaa51ab5005c95125e2ea106b246a57ee2e8e6632b3402c6ec9e5f34",
+  "snapshot": "snapshots/1987de6cfaa51ab5005c95125e2ea106b246a57ee2e8e6632b3402c6ec9e5f34.json",
+  "records": 182,
+  "source_schema": "idealab.biblioteca.metadata.v1",
+  "quality": "metadata_only_without_descriptions"
+}
