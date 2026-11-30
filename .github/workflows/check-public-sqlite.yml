@@ -6,6 +6,10 @@ on:
       - 'unified_sqlite.py'
       - 'build_catalog.py'
       - '.github/workflows/check-public-sqlite.yml'
+  workflow_run:
+    workflows: ['Validar y publicar datos canónicos derivados']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '37 8 * * *'
   workflow_dispatch:
@@ -13,6 +17,7 @@ permissions:
   contents: read
 jobs:
   verify:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,5 +27,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Contrastar SQLite publicado con las seis instantáneas
+      - name: Contrastar SQLite publicado con las instantáneas disponibles
         run: python check_public_unified.py
