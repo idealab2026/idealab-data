@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar propuestas públicas de MIDAS
@@ -86,6 +86,20 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable de IPC histórico."
           fi
+      - name: Consultar finanzas públicas
+        id: finance
+        run: |
+          if python finance_hub.py output/finance; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/finance/manifest.json ]; then
+            python -c 'import finance_hub as h; h.read_snapshot("output/finance")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/finance/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Finanzas no disponibles o modificadas; se conserva la última versión verificada."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay snapshot verificable de finanzas."
+          fi
       - name: Consultar índice público de infografías de Biblioteca
         id: biblioteca
         run: |
@@ -135,6 +149,7 @@ jobs:
           if [ "${{ steps.telarana.outputs.available }}" = "true" ]; then git add output/telarana/manifest.json output/telarana/snapshots output/telarana/source-snapshots; fi
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if [ "${{ steps.prices.outputs.available }}" = "true" ]; then git add output/prices/manifest.json output/prices/snapshots; fi
+          if [ "${{ steps.finance.outputs.available }}" = "true" ]; then git add output/finance/manifest.json output/finance/snapshots; fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then git add output/biblioteca/manifest.json output/biblioteca/snapshots; fi
           if [ "${{ steps.library_metadata.outputs.available }}" = "true" ]; then git add output/library_metadata/manifest.json output/library_metadata/snapshots; fi
           if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then git add output/timeline/manifest.json output/timeline/snapshots; fi
@@ -174,6 +189,11 @@ jobs:
             python -c 'import prices_hub as h; h.read_snapshot("output/prices")'
             mkdir -p dist/v1/spain/prices-base2021
             cp -R output/prices/. dist/v1/spain/prices-base2021/
+          fi
+          if [ "${{ steps.finance.outputs.available }}" = "true" ]; then
+            python -c 'import finance_hub as h; h.read_snapshot("output/finance")'
+            mkdir -p dist/v1/spain/public-finance-2024
+            cp -R output/finance/. dist/v1/spain/public-finance-2024/
           fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then
             python -c 'import index_contract as h; h.read_snapshot("output/biblioteca")'

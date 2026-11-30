@@ -18,6 +18,8 @@ El productor de cada conjunto conserva su fuente canónica y su responsabilidad.
 
 - **España en Datos · IPC histórico base 2021:** 24 observaciones anuales de 2018–2025 de inflación general, alimentos e índice general, con campos y procedencia conservados desde el observatorio. La tabla del INE es histórica; esta copia no incluye la base posterior y no constituye una verificación independiente de cada cifra. Los cambios necesitan revisión.
 
+- **España en Datos · finanzas públicas 2024:** 99 hechos, siete fuentes y 24 figuras tributarias del productor público. Se conservan los campos, las ediciones estadísticas, el ajuste técnico y la advertencia de que las figuras no son exhaustivas ni sumables. La copia está fijada por huella y requiere revisión ante cualquier cambio. No se ha comprobado independientemente cada cifra y el observatorio todavía no la consume como fuente central.
+
 La licencia de redistribución de los conjuntos no se ha identificado y se registra como `null`; no se deduce de la visibilidad pública. La fecha de disponibilidad original también se deja desconocida cuando no existe evidencia.
 
 El catálogo estructurado `v1/catalog.json` reúne los manifiestos disponibles, recuentos, huellas, estado de la fuente y fechas conocidas; la actualización indica una consulta técnica y no certifica la validez histórica.
@@ -35,4 +37,4 @@ GitHub Actions valida los contratos y actualiza las instantáneas; GitHub Pages 
 
 El índice descargable `v1/catalog.sqlite` reúne los snapshots públicos disponibles en tablas de proyectos, conjuntos y registros; la vista `spain_observations` facilita consultas de población e IPC. Cada conjunto conserva su huella y procedencia. La biblioteca se representa mediante referencias a imágenes, no las imágenes. Los registros se serializan para consulta; los snapshots originales conservan su forma y son la referencia de integridad. Ejemplo: `SELECT year, value, unit FROM spain_observations WHERE indicator_id = 'inflacion_ipc_media_anual' ORDER BY year;`
 
-El inventario general, la revisión de derechos, la monitorización y la recuperación independiente siguen abiertos. El índice SQLite es descargable y de lectura local: no es una base de datos central en línea. Una API REST dinámica y controles de escritura autenticada no están implementados. Las copias locales del navegador solo funcionan cuando el propio sitio y su código están disponibles; la navegación completamente offline aún no se ha comprobado.
+El inventario general, la revisión de derechos, la monitorización y la recuperación independiente siguen abiertos. El índice SQLite es descargable y de lectura local: no es una base de datos central en línea. La API dinámica experimental no está desplegada y los controles de escritura autenticada siguen pendientes. Las copias locales del navegador solo funcionan cuando el propio sitio y su código están disponibles; la navegación completamente offline aún no se ha comprobado.
