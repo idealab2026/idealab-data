@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar conservación y validación
-        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_prices_hub test_index_contract test_timeline_hub test_build_catalog
+        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_prices_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog
       - name: Verificar snapshot inicial
         run: python -c 'import hub; m,d=hub.read_snapshot("output"); assert len(d["entries"]) == m["records"]'
       - name: Contrastar origen público real de Biblioteca
@@ -25,6 +25,10 @@ jobs:
         run: python prices_hub.py "$RUNNER_TEMP/prices-probe"
       - name: Construir catálogo con instantáneas existentes
         run: |
-          python -c 'import json,pathlib; [ (pathlib.Path("output")/p/"health.json").write_text(json.dumps({"checked_at":"2026-01-01T00:00:00Z","source_status":"test_fixture"})) for p in ("","telarana","population","biblioteca","timeline") ]'
+          python -c 'import json,pathlib; [ (pathlib.Path("output")/p/"health.json").write_text(json.dumps({"checked_at":"2026-01-01T00:00:00Z","source_status":"test_fixture"})) for p in ("","telarana","population","prices","biblioteca","timeline") ]'
           python build_catalog.py output "$RUNNER_TEMP/catalog.json"
-          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog.json").read_text()); assert len(c["datasets"]) == 6 and all(x["available"] for x in c["datasets"] if x["dataset_id"] != "spain.prices.base2021.public")'
+          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog.json").read_text()); assert len(c["datasets"]) == 6 and all(x["available"] for x in c["datasets"])'
+      - name: Comprobar índice SQL unificado con los seis snapshots
+        run: |
+          python unified_sqlite.py output "$RUNNER_TEMP/catalog.sqlite"
+          python -c 'import os,sqlite3; db=sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"catalog.sqlite")); assert db.execute("SELECT count(*) FROM datasets WHERE available=1").fetchone()[0] == 6; assert db.execute("SELECT count(*) FROM spain_observations").fetchone()[0] >= 41; assert db.execute("PRAGMA foreign_key_check").fetchall() == []'

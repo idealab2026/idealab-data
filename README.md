@@ -30,4 +30,6 @@ python3 check_public.py
 
 GitHub Actions valida los contratos y actualiza las instantáneas; GitHub Pages sirve archivos estáticos. La última consulta de origen se refleja en `health.json`, sin inventar la fecha de publicación. Los snapshots anteriores permanecen versionados, pero eso no constituye por sí solo un respaldo independiente.
 
+El índice descargable `v1/catalog.sqlite` reúne los snapshots públicos disponibles en tablas de proyectos, conjuntos y registros; la vista `spain_observations` facilita consultas de población e IPC. Cada conjunto conserva su huella y procedencia. La biblioteca se representa mediante referencias a imágenes, no las imágenes. Los registros se serializan para consulta; los snapshots originales conservan su forma y son la referencia de integridad. Ejemplo: `SELECT year, value, unit FROM spain_observations WHERE indicator_id = 'inflacion_ipc_media_anual' ORDER BY year;`
+
 El inventario general, la revisión de derechos, la monitorización y la recuperación independiente siguen abiertos. El índice SQLite es descargable y de lectura local: no es una base de datos central en línea. Una API REST dinámica y controles de escritura autenticada no están implementados. Las copias locales del navegador solo funcionan cuando el propio sitio y su código están disponibles; la navegación completamente offline aún no se ha comprobado.
