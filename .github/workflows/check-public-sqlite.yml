@@ -27,5 +27,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Construir y contrastar el candidato con las instantáneas públicas
+        if: github.event_name == 'pull_request'
+        run: |
+          python unified_sqlite.py output "$RUNNER_TEMP/candidate.sqlite"
+          python check_public_unified.py --candidate-db "$RUNNER_TEMP/candidate.sqlite"
       - name: Contrastar SQLite publicado con las instantáneas disponibles
+        if: github.event_name != 'pull_request'
         run: python check_public_unified.py

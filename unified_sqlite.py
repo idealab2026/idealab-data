@@ -10,6 +10,7 @@ import build_catalog
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
+PRAGMA user_version = 1;
 CREATE TABLE projects (name TEXT PRIMARY KEY);
 CREATE TABLE datasets (
   dataset_id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(name),
@@ -23,6 +24,36 @@ CREATE TABLE records (
   ordinal INTEGER NOT NULL CHECK(ordinal >= 0),
   payload TEXT NOT NULL CHECK(json_valid(payload)),
   PRIMARY KEY(dataset_id, ordinal)
+);
+-- Derivados del snapshot; los importes siguen siendo el texto original.
+CREATE TABLE finance_sources (
+  dataset_id TEXT NOT NULL REFERENCES datasets(dataset_id),
+  source_id TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload)),
+  PRIMARY KEY(dataset_id, source_id)
+);
+CREATE TABLE finance_facts (
+  dataset_id TEXT NOT NULL REFERENCES datasets(dataset_id), code TEXT NOT NULL,
+  indicator_id TEXT NOT NULL, parent_code TEXT, source_id TEXT NOT NULL,
+  year TEXT NOT NULL CHECK(year GLOB '[0-9][0-9][0-9][0-9]'),
+  value_text TEXT NOT NULL, unit TEXT NOT NULL, status TEXT NOT NULL, vintage TEXT NOT NULL,
+  is_vintage_adjustment TEXT NOT NULL CHECK(is_vintage_adjustment IN ('sí','no')),
+  is_analytic_cut TEXT NOT NULL CHECK(is_analytic_cut IN ('sí','no')),
+  payload TEXT NOT NULL CHECK(json_valid(payload)),
+  PRIMARY KEY(dataset_id, code), UNIQUE(dataset_id, indicator_id),
+  FOREIGN KEY(dataset_id, source_id) REFERENCES finance_sources(dataset_id, source_id),
+  FOREIGN KEY(dataset_id, parent_code) REFERENCES finance_facts(dataset_id, code) DEFERRABLE INITIALLY DEFERRED,
+  CHECK(parent_code IS NULL OR parent_code <> code)
+);
+CREATE INDEX finance_facts_parent ON finance_facts(dataset_id, parent_code);
+CREATE INDEX finance_facts_source ON finance_facts(dataset_id, source_id);
+CREATE TABLE finance_tax_figures (
+  dataset_id TEXT NOT NULL REFERENCES datasets(dataset_id),
+  year TEXT NOT NULL CHECK(year GLOB '[0-9][0-9][0-9][0-9]'),
+  sec_group TEXT NOT NULL, subsector TEXT NOT NULL, figure TEXT NOT NULL,
+  value_text TEXT NOT NULL, is_exhaustive TEXT NOT NULL CHECK(is_exhaustive = 'no'),
+  is_summable TEXT NOT NULL CHECK(is_summable = 'no'),
+  payload TEXT NOT NULL CHECK(json_valid(payload)),
+  PRIMARY KEY(dataset_id, year, sec_group, subsector, figure)
 );
 CREATE VIEW spain_observations AS
 SELECT dataset_id, json_extract(payload,'$.indicator_id') AS indicator_id,
@@ -60,6 +91,18 @@ def rows_for(reader, data):
         return rows
     raise ValueError('Conjunto desconocido')
 
+def build_finance_relations(db, dataset, data):
+    def payload(row): return json.dumps(row,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+    db.executemany('INSERT INTO finance_sources VALUES (?,?,?)',
+        ((dataset,row['source_id'],payload(row)) for row in data['fuentes']))
+    db.executemany('INSERT INTO finance_facts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+        ((dataset,row['codigo'],row['indicador_id'],row['parent_codigo'] or None,row['source_id'],
+          row['año'],row['valor'],row['unidad'],row['estado_dato'],row['vintage'],
+          row['es_ajuste_vintage'],row['es_corte_analitico'],payload(row)) for row in data['hechos']))
+    db.executemany('INSERT INTO finance_tax_figures VALUES (?,?,?,?,?,?,?,?,?)',
+        ((dataset,row['año'],row['grupo_sec'],row['subsector'],row['figura'],row['valor_mill_eur'],
+          row['es_exhaustivo'],row['es_sumable_en_sankey'],payload(row)) for row in data['figuras']))
+
 def build(root, destination, readers):
     root, destination = Path(root), Path(destination)
     destination.parent.mkdir(parents=True,exist_ok=True)
@@ -86,6 +129,7 @@ def build(root, destination, readers):
                         (dataset,owner,manifest['canonical_source'],manifest['sha256'],len(rows),manifest.get('quality')))
                     db.executemany('INSERT INTO records VALUES (?,?,?)',
                         ((dataset,i,json.dumps(row,ensure_ascii=False,allow_nan=False,separators=(',',':'))) for i,row in enumerate(rows)))
+                    if reader == 'finance': build_finance_relations(db,dataset,data)
                 for dataset, count in db.execute('SELECT dataset_id,records FROM datasets WHERE available=1'):
                     if db.execute('SELECT count(*) FROM records WHERE dataset_id=?',(dataset,)).fetchone()[0] != count:
                         raise ValueError('Recuento SQL incorrecto')

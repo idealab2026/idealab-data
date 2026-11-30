@@ -26,6 +26,24 @@ def fetch(path):
     if len(raw)>MAX_BYTES: raise ValueError('Respuesta demasiado grande')
     return raw
 
+def verify_finance(db, dataset, data):
+    actual_sources={row[0]:json.loads(row[1]) for row in db.execute(
+        'SELECT source_id,payload FROM finance_sources WHERE dataset_id=?',(dataset,))}
+    expected_sources={row['source_id']:row for row in data['fuentes']}
+    if actual_sources != expected_sources: raise ValueError('Fuentes financieras SQL distintas')
+    actual_facts={row[0]:(tuple(row[1:-1]),json.loads(row[-1])) for row in db.execute(
+        'SELECT code,indicator_id,parent_code,source_id,year,value_text,unit,status,vintage,is_vintage_adjustment,is_analytic_cut,payload FROM finance_facts WHERE dataset_id=?',(dataset,))}
+    expected_facts={row['codigo']:((row['indicador_id'],row['parent_codigo'] or None,row['source_id'],row['año'],
+        row['valor'],row['unidad'],row['estado_dato'],row['vintage'],row['es_ajuste_vintage'],row['es_corte_analitico']),row)
+        for row in data['hechos']}
+    if actual_facts != expected_facts: raise ValueError('Hechos financieros SQL distintos')
+    actual_figures={tuple(row[:4]):(tuple(row[4:-1]),json.loads(row[-1])) for row in db.execute(
+        'SELECT year,sec_group,subsector,figure,value_text,is_exhaustive,is_summable,payload FROM finance_tax_figures WHERE dataset_id=?',(dataset,))}
+    expected_figures={(row['año'],row['grupo_sec'],row['subsector'],row['figura']):
+        ((row['valor_mill_eur'],row['es_exhaustivo'],row['es_sumable_en_sankey']),row) for row in data['figuras']}
+    if actual_figures != expected_figures: raise ValueError('Figuras financieras SQL distintas')
+    return len(actual_sources),len(actual_facts),len(actual_figures)
+
 def verify(read=fetch):
     catalog=json.loads(read('v1/catalog.json'))
     if catalog.get('schema')!='idealab.catalog.v1' or not isinstance(catalog.get('datasets'),list):
@@ -39,6 +57,8 @@ def verify(read=fetch):
         with os.fdopen(fd,'wb') as f: f.write(raw_db)
         db=sqlite3.connect('file:'+name+'?mode=ro',uri=True)
         try:
+            if db.execute('PRAGMA user_version').fetchone()[0] != 1:
+                raise ValueError('Versión del esquema SQL desconocida')
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok' or db.execute('PRAGMA foreign_key_check').fetchall():
                 raise ValueError('Integridad SQLite inválida')
             db_ids={row[0] for row in db.execute('SELECT dataset_id FROM datasets')}
@@ -46,6 +66,7 @@ def verify(read=fetch):
                 raise ValueError('Catálogo incompleto')
             total=0
             available=0
+            finance_counts=(0,0,0)
             for dataset,owner,_,route,reader in build_catalog.DATASETS:
                 if dataset not in published: continue
                 entry=published[dataset]
@@ -73,10 +94,14 @@ def verify(read=fetch):
                 actual=db.execute('SELECT ordinal,payload FROM records WHERE dataset_id=? ORDER BY ordinal',(dataset,)).fetchall()
                 if len(actual)!=len(expected) or any(i!=ordinal or json.loads(payload)!=expected[i] for i,(ordinal,payload) in enumerate(actual)):
                     raise ValueError('Registros SQL distintos de la instantánea')
+                if reader=='finance': finance_counts=verify_finance(db,dataset,data)
                 total+=len(actual)
                 available+=1
             if db.execute('SELECT count(*) FROM records').fetchone()[0]!=total:
                 raise ValueError('Hay registros adicionales')
+            for table, count in zip(('finance_sources','finance_facts','finance_tax_figures'),finance_counts):
+                if db.execute('SELECT count(*) FROM '+table).fetchone()[0]!=count:
+                    raise ValueError('Hay relaciones financieras adicionales')
             return available,total
         finally:
             db.close()
@@ -84,5 +109,12 @@ def verify(read=fetch):
         if os.path.exists(name): os.unlink(name)
 
 if __name__=='__main__':
-    datasets, records=verify()
-    print(f'SQL público verificado: {datasets} conjuntos, {records} registros')
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--candidate-db',type=Path,help='Índice local para validar antes de publicarlo')
+    args=parser.parse_args()
+    def read(path):
+        return args.candidate_db.read_bytes() if args.candidate_db and path=='v1/catalog.sqlite' else fetch(path)
+    datasets, records=verify(read)
+    label='candidato' if args.candidate_db else 'público'
+    print(f'SQL {label} verificado: {datasets} conjuntos, {records} registros')
