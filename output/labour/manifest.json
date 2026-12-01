@@ -1,0 +1,14 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "spain.labour.epa.annual",
+  "owner_project": "España en Datos",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/dashboard-gobierno/data/public-labour-epa.json",
+  "source_available_at": null,
+  "retrieved_at": "2026-12-01T13:06:33Z",
+  "sha256": "abbb4f1504005b8f6daef523ab39e3cc78e648355265aa679e0100c617c0501f",
+  "snapshot": "snapshots/abbb4f1504005b8f6daef523ab39e3cc78e648355265aa679e0100c617c0501f.json",
+  "records": 32,
+  "source_schema": "idealab.spain.labour.epa.annual.v1",
+  "quality": "values_compared_with_ine_tables_2026"
+}

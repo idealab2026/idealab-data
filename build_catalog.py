@@ -15,6 +15,7 @@ DATASETS = (
     ('biblioteca.catalog.metadata','Biblioteca de Montecristo','library_metadata','v1/biblioteca/catalog-metadata','library_metadata'),
     ('history.timeline.dates','Línea de la Historia','timeline','v1/history/timeline-dates','timeline'),
     ('spain.wages.epa2024.capture','España en Datos','wages','v1/spain/wages-epa2024','wages'),
+    ('spain.labour.epa.annual','España en Datos','labour','v1/spain/labour-epa','labour'),
 )
 
 def timestamp(value):
@@ -40,7 +41,7 @@ def build(root, readers):
         health=json.loads((folder/'health.json').read_text(encoding='utf8'))
         status=health.get('source_status')
         if not isinstance(status,str) or not re.fullmatch(r'[a-z_]{1,40}',status): raise ValueError('Estado desconocido')
-        quality={'biblioteca.catalog.metadata':'metadata_only_without_descriptions','midas.research.candidates':'proposals_without_verified_results','history.timeline.dates':'imported_not_generally_verified','spain.prices.base2021.public':'source_import_not_independently_verified','spain.public-finance.2024':'source_import_not_independently_verified','spain.wages.epa2024.capture':'values_compared_with_ine_note_2025'}.get(dataset)
+        quality={'biblioteca.catalog.metadata':'metadata_only_without_descriptions','midas.research.candidates':'proposals_without_verified_results','history.timeline.dates':'imported_not_generally_verified','spain.prices.base2021.public':'source_import_not_independently_verified','spain.public-finance.2024':'source_import_not_independently_verified','spain.wages.epa2024.capture':'values_compared_with_ine_note_2025','spain.labour.epa.annual':'values_compared_with_ine_tables_2026'}.get(dataset)
         if quality and m.get('quality') != quality: raise ValueError('Calidad omitida')
         entries.append({'dataset_id':dataset,'owner_project':owner,'available':True,'records':m['records'],
                         'manifest':'../'+route+'/manifest.json','sha256':m['sha256'],'license':None,'canonical_source':m['canonical_source'],
@@ -49,11 +50,11 @@ def build(root, readers):
     return {'schema':'idealab.catalog.v1','datasets':entries}
 
 def main():
-    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub, labour_hub
     import argparse
     p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('destination',type=Path);a=p.parse_args()
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,'population':population_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'prices':prices_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'prices':prices_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot,'labour':labour_hub.read_snapshot}
     result=build(a.output,readers)
     a.destination.parent.mkdir(parents=True,exist_ok=True)
     a.destination.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

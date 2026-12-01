@@ -59,7 +59,7 @@ CREATE VIEW spain_observations AS
 SELECT dataset_id, json_extract(payload,'$.indicator_id') AS indicator_id,
        json_extract(payload,'$.year') AS year, json_extract(payload,'$.value') AS value,
        json_extract(payload,'$.unit') AS unit, payload
-FROM records WHERE dataset_id IN ('spain.population.public','spain.prices.base2021.public','spain.wages.epa2024.capture');
+FROM records WHERE dataset_id IN ('spain.population.public','spain.prices.base2021.public','spain.wages.epa2024.capture','spain.labour.epa.annual');
 """
 
 def library_records(raw):
@@ -78,7 +78,7 @@ def rows_for(reader, data):
     if reader == 'midas': return data['entries']
     if reader == 'candidates': return data['candidates']
     if reader == 'telarana': return data
-    if reader in ('population','prices','wages'): return data['records']
+    if reader in ('population','prices','wages','labour'): return data['records']
     if reader == 'finance':
         return [{'record_type':kind,'data':row} for kind in ('hechos','fuentes','figuras') for row in data[kind]]
     if reader == 'timeline': return data['items']
@@ -145,10 +145,10 @@ def build(root, destination, readers):
     return available,count
 
 def main():
-    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub, labour_hub
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,
              'population':population_hub.read_snapshot,'prices':prices_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot,'labour':labour_hub.read_snapshot}
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
     parser.add_argument('destination',type=Path)

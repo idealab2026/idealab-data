@@ -1,0 +1,75 @@
+"""Conserva la captura pública de tasas laborales EPA contrastada con el INE."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+import catalogo_empleo_epa as contract
+from population_hub import atomic_write
+
+SOURCE = 'https://idealab2026.github.io/dashboard-gobierno/data/public-labour-epa.json'
+INITIAL_SHA256 = 'abbb4f1504005b8f6daef523ab39e3cc78e648355265aa679e0100c617c0501f'
+DATASET = 'spain.labour.epa.annual'
+MAX_BYTES = 1_000_000
+
+def validate(raw):
+    if len(raw) > MAX_BYTES: raise ValueError('Datos demasiado grandes')
+    return contract.verify(raw)
+
+def read_snapshot(root):
+    root = Path(root)
+    manifest = json.loads((root/'manifest.json').read_bytes(), object_pairs_hook=contract.unique)
+    digest = manifest.get('sha256', '')
+    if (manifest.get('schema') != 'idealab.dataset.snapshot.v1' or manifest.get('dataset_id') != DATASET
+        or manifest.get('owner_project') != 'España en Datos' or manifest.get('canonical_source') != SOURCE
+        or manifest.get('license', 'missing') is not None or manifest.get('source_schema') != contract.SCHEMA
+        or manifest.get('quality') != 'values_compared_with_ine_tables_2026'
+        or not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)
+        or manifest.get('snapshot') != 'snapshots/' + digest + '.json'):
+        raise ValueError('Manifiesto inválido')
+    raw = (root/manifest['snapshot']).read_bytes()
+    obj = validate(raw)
+    if hashlib.sha256(raw).hexdigest() != digest or type(manifest.get('records')) is not int or manifest['records'] != len(obj['records']):
+        raise ValueError('Snapshot alterado')
+    return manifest, obj
+
+def ingest(raw, root, retrieved_at):
+    obj = validate(raw)
+    root = Path(root)
+    digest = hashlib.sha256(raw).hexdigest()
+    if (root/'manifest.json').exists():
+        old, _ = read_snapshot(root)
+        if digest == old['sha256']: return old, False
+        raise ValueError('Cambio de serie histórica: requiere revisión')
+    if digest != INITIAL_SHA256: raise ValueError('Instantánea inicial no revisada')
+    target = root/'snapshots'/(digest+'.json')
+    if target.exists() and target.read_bytes() != raw: raise ValueError('Snapshot histórico alterado')
+    if not target.exists(): atomic_write(target, raw)
+    manifest = {'schema':'idealab.dataset.snapshot.v1','dataset_id':DATASET,'owner_project':'España en Datos',
+                'license':None,'canonical_source':SOURCE,'source_available_at':None,'retrieved_at':retrieved_at,
+                'sha256':digest,'snapshot':'snapshots/'+digest+'.json','records':len(obj['records']),
+                'source_schema':contract.SCHEMA,'quality':'values_compared_with_ine_tables_2026'}
+    atomic_write(root/'manifest.json',(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode())
+    return manifest, True
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+
+def fetch():
+    req = Request(SOURCE, headers={'User-Agent':'IdeaLabDataHub/1.0','Accept':'application/json'})
+    with build_opener(NoRedirect()).open(req,timeout=20) as response:
+        if response.status != 200 or response.geturl() != SOURCE: raise ValueError('Origen inesperado')
+        return response.read(MAX_BYTES+1)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('output',type=Path)
+    args=parser.parse_args()
+    now=datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
+    manifest, changed=ingest(fetch(),args.output,now)
+    atomic_write(args.output/'health.json',(json.dumps({'checked_at':now,'source_status':'available'},indent=2)+'\n').encode())
+    print('Tasas laborales EPA:', manifest['records'], 'observaciones, cambio:', changed)
+
+if __name__=='__main__': main()
