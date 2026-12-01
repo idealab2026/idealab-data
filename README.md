@@ -26,6 +26,8 @@ El catálogo estructurado `v1/catalog.json` reúne los manifiestos disponibles, 
 
 - **España en Datos · salarios mensuales EPA, captura de 2024:** 30 observaciones de 2019–2024 de cinco series, contrastadas con la nota del INE publicada el 14/11/2025. El campo original `reference_period` se conserva y no se toma como año observado; la primera disponibilidad histórica de cada valor es desconocida. Los cambios requieren revisión antes de sustituir la captura. Fuente: Instituto Nacional de Estadística, https://www.ine.es/dyngs/Prensa/dsEPA2024.htm; proyección realizada por IDEA LAB. La reutilización de información originada por el INE está sujeta a su [aviso legal](https://www.ine.es/ss/Satellite?L=0&c=Page&cid=1254735849170&p=1254735849170&pagename=Ayuda%2FINELayout), incluida la cita de fuente y la fecha de actualización cuando conste.
 
+- **España en Datos · tasas laborales EPA anuales:** 32 observaciones de actividad, empleo, paro y paro juvenil de 2018–2025. El productor mantiene las filas originales; los valores se contrastaron con las tablas INE 72978, 66031 y 66055 el 1/12/2026. La primera disponibilidad histórica sigue desconocida; cambios requieren revisión. Fuente: Instituto Nacional de Estadística, https://ine.es/jaxiT3/Tabla.htm?t=72978, https://ine.es/jaxiT3/Tabla.htm?t=66031 y https://ine.es/jaxiT3/Tabla.htm?t=66055; proyección realizada por IDEA LAB. La reutilización de datos originales del INE está sujeta a su [aviso legal](https://www.ine.es/ss/Satellite?L=0&c=Page&cid=1254735849170&p=1254735849170&pagename=Ayuda%2FINELayout), incluida la cita de fuente y la fecha de actualización cuando conste.
+
 ## Comprobación
 
 ```sh
