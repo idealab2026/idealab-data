@@ -18,6 +18,7 @@ class UnifiedSQLiteTests(unittest.TestCase):
                 'telarana':[{'order':1,'title':'Fuente','progress':{'n':2}}],
                 'population':{'records':[{'indicator_id':'poblacion_residente','year':'2025','value':'123','unit':'personas'}]},
                 'prices':{'records':[{'indicator_id':'inflacion_ipc_media_anual','year':'2025','value':'2.7','unit':'%'}]},
+                'wages':{'records':[{'indicator_id':'salario','year':'2024','value':'2001.4','unit':'€ bruto mensual'}]},
                 'finance':{'hechos':[
                   {'codigo':'X','indicador_id':'x','parent_codigo':'P','source_id':'S','año':'2024','valor':'7.00','unidad':'M€','estado_dato':'ajuste_tecnico','vintage':'v1','es_ajuste_vintage':'sí','es_corte_analitico':'no'},
                   {'codigo':'P','indicador_id':'p','parent_codigo':'','source_id':'S','año':'2024','valor':'10','unidad':'M€','estado_dato':'oficial','vintage':'v1','es_ajuste_vintage':'no','es_corte_analitico':'no'}],
@@ -35,12 +36,13 @@ class UnifiedSQLiteTests(unittest.TestCase):
                 manifest={'dataset_id':dataset,'owner_project':owner,'canonical_source':'https://example.org',
                           'sha256':'a'*64,'records':count,'quality':None}
                 readers[reader]=lambda _, m=manifest, v=samples[reader]:(m,v)
-            self.assertEqual((9,15),u.build(root,path,readers))
+            self.assertEqual((10,16),u.build(root,path,readers))
             with sqlite3.connect(path) as db:
                 self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
                 self.assertEqual(('ok',),db.execute('PRAGMA integrity_check').fetchone())
                 self.assertEqual((1,),db.execute('PRAGMA user_version').fetchone())
                 self.assertEqual([('2025','2.7')],db.execute("SELECT year,value FROM spain_observations WHERE indicator_id='inflacion_ipc_media_anual'").fetchall())
+                self.assertEqual([('2024','2001.4')],db.execute("SELECT year,value FROM spain_observations WHERE indicator_id='salario'").fetchall())
                 self.assertEqual(3,db.execute("SELECT count(*) FROM records WHERE dataset_id='biblioteca.infographics.index'").fetchone()[0])
                 item=db.execute("SELECT payload FROM records WHERE dataset_id='spain.public-finance.2024' ORDER BY ordinal").fetchone()[0]
                 self.assertEqual({'record_type':'hechos','data':samples['finance']['hechos'][0]},json.loads(item))

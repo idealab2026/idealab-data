@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar controles de integridad
-        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub test_wages_hub
       - name: Consultar fuente y conservar instantánea válida
         run: python hub.py output
       - name: Consultar propuestas públicas de MIDAS
@@ -85,6 +85,20 @@ jobs:
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Todavía no hay snapshot verificable de IPC histórico."
+          fi
+      - name: Consultar captura salarial EPA contrastada
+        id: wages
+        run: |
+          if python wages_hub.py output/wages; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ -f output/wages/manifest.json ]; then
+            python -c 'import wages_hub as h; h.read_snapshot("output/wages")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/wages/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Captura salarial no disponible o modificada; se conserva la última versión verificada."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Todavía no hay captura salarial verificable."
           fi
       - name: Consultar finanzas públicas
         id: finance
@@ -150,6 +164,7 @@ jobs:
           if [ "${{ steps.population.outputs.available }}" = "true" ]; then git add output/population/manifest.json output/population/snapshots; fi
           if [ "${{ steps.prices.outputs.available }}" = "true" ]; then git add output/prices/manifest.json output/prices/snapshots; fi
           if [ "${{ steps.finance.outputs.available }}" = "true" ]; then git add output/finance/manifest.json output/finance/snapshots; fi
+          if [ "${{ steps.wages.outputs.available }}" = "true" ]; then git add output/wages/manifest.json output/wages/snapshots; fi
           if [ "${{ steps.biblioteca.outputs.available }}" = "true" ]; then git add output/biblioteca/manifest.json output/biblioteca/snapshots; fi
           if [ "${{ steps.library_metadata.outputs.available }}" = "true" ]; then git add output/library_metadata/manifest.json output/library_metadata/snapshots; fi
           if [ "${{ steps.timeline.outputs.available }}" = "true" ]; then git add output/timeline/manifest.json output/timeline/snapshots; fi
@@ -189,6 +204,11 @@ jobs:
             python -c 'import prices_hub as h; h.read_snapshot("output/prices")'
             mkdir -p dist/v1/spain/prices-base2021
             cp -R output/prices/. dist/v1/spain/prices-base2021/
+          fi
+          if [ "${{ steps.wages.outputs.available }}" = "true" ]; then
+            python -c 'import wages_hub as h; h.read_snapshot("output/wages")'
+            mkdir -p dist/v1/spain/wages-epa2024
+            cp -R output/wages/. dist/v1/spain/wages-epa2024/
           fi
           if [ "${{ steps.finance.outputs.available }}" = "true" ]; then
             python -c 'import finance_hub as h; h.read_snapshot("output/finance")'

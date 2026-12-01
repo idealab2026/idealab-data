@@ -1,0 +1,37 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+import wages_hub as h
+
+class WagesHubTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root=Path(__file__).parent/'output/wages'
+        manifest,doc=h.read_snapshot(root)
+        cls.raw=(root/manifest['snapshot']).read_bytes()
+        assert len(doc['records'])==30
+    def test_ingest_idempotent_and_preserves_original_periods(self):
+        with TemporaryDirectory() as d:
+            first,changed=h.ingest(self.raw,d,'2026-12-01T00:00:00Z')
+            self.assertTrue(changed)
+            again,changed=h.ingest(self.raw,d,'2026-12-02T00:00:00Z')
+            self.assertFalse(changed);self.assertEqual(first,again)
+            m,doc=h.read_snapshot(d)
+            self.assertEqual(m['records'],30)
+            self.assertIsNone(doc['historical_availability'])
+            self.assertTrue(all(x['reference_period']=='2025' for x in doc['records']))
+    def test_bad_update_cannot_replace_verified_snapshot(self):
+        with TemporaryDirectory() as d:
+            m,_=h.ingest(self.raw,d,'2026-12-01T00:00:00Z')
+            original=(Path(d)/'manifest.json').read_bytes()
+            with self.assertRaises(ValueError):h.ingest(self.raw.replace(b'1684.3',b'1684.4',1),d,'2026-12-02T00:00:00Z')
+            self.assertEqual(original,(Path(d)/'manifest.json').read_bytes())
+            self.assertEqual(m,h.read_snapshot(d)[0])
+    def test_corrupt_snapshot_rejected(self):
+        with TemporaryDirectory() as d:
+            m,_=h.ingest(self.raw,d,'2026-12-01T00:00:00Z')
+            (Path(d)/m['snapshot']).write_bytes(self.raw+b' ')
+            with self.assertRaises(ValueError):h.read_snapshot(d)
+
+if __name__=='__main__': unittest.main()

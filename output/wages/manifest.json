@@ -1,0 +1,14 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "spain.wages.epa2024.capture",
+  "owner_project": "España en Datos",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/dashboard-gobierno/data/public-wages-epa2024.json",
+  "source_available_at": null,
+  "retrieved_at": "2026-12-01T07:35:46Z",
+  "sha256": "e3bc0637df358c31966e74fd3b71673d66d05eedca01719d7d1fa6f6ab584cc2",
+  "snapshot": "snapshots/e3bc0637df358c31966e74fd3b71673d66d05eedca01719d7d1fa6f6ab584cc2.json",
+  "records": 30,
+  "source_schema": "idealab.spain.wages.epa2024.capture.v1",
+  "quality": "values_compared_with_ine_note_2025"
+}
