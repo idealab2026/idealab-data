@@ -24,6 +24,8 @@ La licencia de redistribución de los conjuntos no se ha identificado y se regis
 
 El catálogo estructurado `v1/catalog.json` reúne los manifiestos disponibles, recuentos, huellas, estado de la fuente y fechas conocidas; la actualización indica una consulta técnica y no certifica la validez histórica.
 
+- **España en Datos · salarios mensuales EPA, captura de 2024:** 30 observaciones de 2019–2024 de cinco series, contrastadas con la nota del INE publicada el 14/11/2025. El campo original `reference_period` se conserva y no se toma como año observado; la primera disponibilidad histórica de cada valor es desconocida. Los cambios requieren revisión antes de sustituir la captura. Fuente: Instituto Nacional de Estadística, https://www.ine.es/dyngs/Prensa/dsEPA2024.htm; proyección realizada por IDEA LAB. La reutilización de información originada por el INE está sujeta a su [aviso legal](https://www.ine.es/ss/Satellite?L=0&c=Page&cid=1254735849170&p=1254735849170&pagename=Ayuda%2FINELayout), incluida la cita de fuente y la fecha de actualización cuando conste.
+
 ## Comprobación
 
 ```sh

@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verificar conservación y validación
-        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub
+        run: python -m unittest -v test_hub test_catalog_sqlite test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub test_wages_hub
       - name: Verificar snapshot inicial
         run: python -c 'import hub; m,d=hub.read_snapshot("output"); assert len(d["entries"]) == m["records"]'
       - name: Contrastar origen público real de Biblioteca
@@ -27,14 +27,16 @@ jobs:
         run: python candidates_hub.py "$RUNNER_TEMP/candidates-probe"
       - name: Contrastar metadatos con el catálogo público de Biblioteca
         run: python metadata_hub.py "$RUNNER_TEMP/library-metadata-probe"
+      - name: Contrastar salarios EPA con el productor público
+        run: python wages_hub.py output/wages
       - name: Contrastar las finanzas con el productor público
         run: python finance_hub.py output/finance
       - name: Construir catálogo con instantáneas existentes
         run: |
-          python -c 'import json,pathlib; [ (pathlib.Path("output")/p/"health.json").write_text(json.dumps({"checked_at":"2026-01-01T00:00:00Z","source_status":"test_fixture"})) for p in ("","telarana","population","prices","biblioteca","timeline","candidates","library_metadata","finance") if (pathlib.Path("output")/p/"manifest.json").exists() ]'
+          python -c 'import json,pathlib; [ (pathlib.Path("output")/p/"health.json").write_text(json.dumps({"checked_at":"2026-01-01T00:00:00Z","source_status":"test_fixture"})) for p in ("","telarana","population","prices","biblioteca","timeline","candidates","library_metadata","finance","wages") if (pathlib.Path("output")/p/"manifest.json").exists() ]'
           python build_catalog.py output "$RUNNER_TEMP/catalog.json"
-          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog.json").read_text()); assert len(c["datasets"]) == 9 and all(x["available"] for x in c["datasets"] if x["dataset_id"] != "biblioteca.catalog.metadata")'
+          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog.json").read_text()); assert len(c["datasets"]) == 10 and all(x["available"] for x in c["datasets"] if x["dataset_id"] != "biblioteca.catalog.metadata")'
       - name: Comprobar índice SQL unificado con snapshots existentes
         run: |
           python unified_sqlite.py output "$RUNNER_TEMP/catalog.sqlite"
-          python -c 'import os,sqlite3; db=sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"catalog.sqlite")); assert db.execute("SELECT count(*) FROM datasets WHERE available=1").fetchone()[0] in (8,9); assert db.execute("SELECT count(*) FROM records WHERE dataset_id=\"spain.public-finance.2024\"").fetchone()[0] == 130; assert db.execute("SELECT count(*) FROM spain_observations").fetchone()[0] >= 41; assert db.execute("PRAGMA foreign_key_check").fetchall() == []'
+          python -c 'import os,sqlite3; db=sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"catalog.sqlite")); assert db.execute("SELECT count(*) FROM datasets WHERE available=1").fetchone()[0] in (9,10); assert db.execute("SELECT count(*) FROM records WHERE dataset_id=\"spain.public-finance.2024\"").fetchone()[0] == 130; assert db.execute("SELECT count(*) FROM spain_observations").fetchone()[0] >= 71; assert db.execute("SELECT count(*) FROM records WHERE dataset_id=\"spain.wages.epa2024.capture\"").fetchone()[0] == 30; assert db.execute("PRAGMA foreign_key_check").fetchall() == []'
