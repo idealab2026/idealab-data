@@ -47,7 +47,7 @@ def validate(raw):
         if not isinstance(row, dict) or set(row) != FIELDS:
             raise ValueError('Cambio de contrato de fuente')
         progress = row['progressV2']
-        if not isinstance(progress, dict) or set(progress) != PROGRESS or progress['version'] != 2:
+        if not isinstance(progress, dict) or set(progress) not in (PROGRESS, PROGRESS | {'strictAudit'}) or progress['version'] != 2:
             raise ValueError('Cambio de contrato de progreso')
         order = row['order']
         if type(order) is not int or order < 1 or order in ids:
@@ -80,9 +80,28 @@ def validate(raw):
             raise ValueError('Procedencia textual no admitida')
         if progress['textCoverage'] is not None and (type(progress['textCoverage']) not in (int, float) or not 0 <= progress['textCoverage'] <= 100):
             raise ValueError('Cobertura inválida')
+        audit = progress.get('strictAudit')
+        if 'strictAudit' in progress:
+            keys = {'active', 'reviewedSegments', 'totalSegments', 'complete'}
+            if not isinstance(audit, dict) or set(audit) != keys or audit['active'] is not True or type(audit['complete']) is not bool:
+                raise ValueError('Auditoría estricta inválida')
+            reviewed, total = audit['reviewedSegments'], audit['totalSegments']
+            if type(reviewed) is not int or type(total) is not int or total <= 0 or not 0 <= reviewed <= total:
+                raise ValueError('Tramos inválidos')
+            # Misma regla que JavaScript Math.round, evitando redondeo bancario de Python.
+            expected = (20000 * reviewed + total) // (2 * total) / 100
+            if progress['textBasis'] != 'caption_segments' or progress['textCoverage'] != expected:
+                raise ValueError('Cobertura estricta incoherente')
+            if audit['complete'] and not (reviewed == total and progress['closed'] and progress['audioVerified']):
+                raise ValueError('Cierre estricto sin audio o cobertura')
         anchor = progress['anchorRecovery']
-        if anchor is not None and (not isinstance(anchor, dict) or set(anchor) != {'total', 'unique', 'ambiguous', 'missing'} or any(type(v) is not int or v < 0 for v in anchor.values())):
-            raise ValueError('Anclas inválidas')
+        if anchor is not None:
+            base = {'total', 'unique', 'ambiguous', 'missing'}
+            if not isinstance(anchor, dict) or set(anchor) not in (base, base | {'sharedAnchorRecords', 'anchoredRecords'}) or any(type(v) is not int or v < 0 for v in anchor.values()):
+                raise ValueError('Anclas inválidas')
+            shared = anchor.get('sharedAnchorRecords', 0)
+            if anchor['unique'] + shared + anchor['ambiguous'] + anchor['missing'] != anchor['total'] or ('anchoredRecords' in anchor and anchor['anchoredRecords'] != anchor['unique'] + shared):
+                raise ValueError('Recuento de anclas incoherente')
     if any(row['duplicateOf'] is not None and (row['duplicateOf'] not in ids or row['duplicateOf'] == row['order']) for row in rows):
         raise ValueError('Referencia duplicada inválida')
     identity = [{key: row[key] for key in IDENTITY_FIELDS} for row in rows]
