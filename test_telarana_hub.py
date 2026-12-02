@@ -33,6 +33,25 @@ class TelaranaHubTests(unittest.TestCase):
             self.assertIsNone(manifest['license'])
             self.assertFalse(hub.snapshot(self.raw, directory)[1])
 
+    def test_strict_progress_and_recovered_anchors(self):
+        p = self.rows[0]['progressV2']
+        p.update(textCoverage=25.56, textBasis='caption_segments', strictAudit={
+            'active': True, 'reviewedSegments': 600, 'totalSegments': 2347, 'complete': False})
+        p['anchorRecovery'] = {'total': 4, 'unique': 1, 'ambiguous': 1, 'missing': 0,
+                               'sharedAnchorRecords': 2, 'anchoredRecords': 3}
+        hub.validate(json.dumps(self.rows).encode())
+        p['textCoverage'] = 25.57
+        with self.assertRaises(ValueError):
+            hub.validate(json.dumps(self.rows).encode())
+        p['textCoverage'] = 25.56
+        p['strictAudit']['complete'] = True
+        with self.assertRaises(ValueError):
+            hub.validate(json.dumps(self.rows).encode())
+        p['strictAudit']['complete'] = False
+        p['anchorRecovery']['anchoredRecords'] = 4
+        with self.assertRaises(ValueError):
+            hub.validate(json.dumps(self.rows).encode())
+
     def test_bad_update_preserves_previous(self):
         with tempfile.TemporaryDirectory() as directory:
             manifest, _ = hub.snapshot(self.raw, directory)
