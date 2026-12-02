@@ -1,0 +1,2009 @@
+/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */
+window.IDEA_TELARANA_PUBLIC_SOURCES = [
+  {
+    "order": 1,
+    "title": "El Sistema al desnudo: Las revelaciones que sacuden España",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=cmQVMU80ggk",
+    "percent": 85,
+    "percentInherited": false,
+    "creator": "El Canal del Coronel",
+    "participants": [
+      "Pedro Baños",
+      "José Manuel Villarejo"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 25,
+      "targetReferences": 9,
+      "textCoverage": 100,
+      "textBasis": "caption_segments",
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 396,
+      "recordedChecks": 220,
+      "originalUnavailable": false,
+      "strictAudit": {
+        "active": true,
+        "reviewedSegments": 4146,
+        "totalSegments": 4146,
+        "complete": false
+      }
+    }
+  },
+  {
+    "order": 2,
+    "title": "Elecciones 2026: EL ESCÁNDALO QUE PODRÍA SACUDIR ESPAÑA",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=qARZpON9_j0",
+    "percent": 62,
+    "percentInherited": false,
+    "creator": "El Canal del Coronel",
+    "participants": [
+      "Pedro Baños"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 15,
+      "targetReferences": 5,
+      "textCoverage": 100,
+      "textBasis": "caption_segments",
+      "anchorRecovery": {
+        "total": 18,
+        "unique": 13,
+        "ambiguous": 0,
+        "missing": 4,
+        "sharedAnchorRecords": 1,
+        "anchoredRecords": 14
+      },
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 78,
+      "recordedChecks": 42,
+      "originalUnavailable": false,
+      "strictAudit": {
+        "active": true,
+        "reviewedSegments": 2487,
+        "totalSegments": 2487,
+        "complete": false
+      }
+    }
+  },
+  {
+    "order": 3,
+    "title": "LA VIDA SECRETA DE FELIPE VI y el LOBBY GAY del PSOE: Lo que nadie se ha atrevido a publicar | #145",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=vUxPc3dTw5Y",
+    "percent": 22,
+    "percentInherited": false,
+    "creator": "Vaquero Podcast",
+    "participants": [
+      "Roberto Vaquero",
+      "Joaquín Abad"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 19,
+      "targetReferences": 7,
+      "textCoverage": 100,
+      "textBasis": "caption_segments",
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 63,
+      "originalUnavailable": false,
+      "strictAudit": {
+        "active": true,
+        "reviewedSegments": 3224,
+        "totalSegments": 3224,
+        "complete": false
+      }
+    }
+  },
+  {
+    "order": 4,
+    "title": "La cara oculta de la Historia - El duque de Lerma y la corrupción política en España",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=DLgQ78xC-54",
+    "percent": 31,
+    "percentInherited": false,
+    "creator": "El Canal del Coronel",
+    "participants": [
+      "Pedro Baños",
+      "Margarita Torres Sevilla"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 14,
+      "targetReferences": 5,
+      "textCoverage": 25.56,
+      "textBasis": "caption_segments",
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": false,
+      "strictAudit": {
+        "active": true,
+        "reviewedSegments": 600,
+        "totalSegments": 2347,
+        "complete": false
+      }
+    }
+  },
+  {
+    "order": 5,
+    "title": "Mapa de la corrupción del PSOE",
+    "duplicateOf": null,
+    "type": "Artículo o web",
+    "sourceUrl": "https://latramapsoe.es/",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 3,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 6,
+    "title": "The Wild Project #253 ft Comisario Villarejo | La mentira del 11M, Intentan matarle, Espías rusas",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=fxvXXVrkRb4",
+    "percent": 36,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "José Manuel Villarejo"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 20,
+      "targetStatements": 42,
+      "targetReferences": 14,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 13,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 7,
+    "title": "The Wild Project #312 - Javi Chicote | Dentro de la cárcel más secreta del mundo, Espías y corruptos",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=oGIlCmHsc4g",
+    "percent": 71,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Javier Chicote"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 25,
+      "targetStatements": 48,
+      "targetReferences": 16,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 22,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 8,
+    "title": "VILLAREJO DESTAPA TODA la VERDAD sobre MADURO, ZAPATERO e IGLESIAS | Comisario Villarejo #67",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=i4aTDf0yBac",
+    "percent": 76,
+    "percentInherited": false,
+    "creator": "Vaquero Podcast",
+    "participants": [
+      "Roberto Vaquero",
+      "José Manuel Villarejo"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 18,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 15,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 9,
+    "title": "VILLAREJO EXPLOTA: SAUNAS, ESPÍAS MARROQUÍES y LOBBY GAY del PSOE",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=10vGOskN6hY",
+    "percent": 72,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "José Manuel Villarejo"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 24,
+      "targetReferences": 8,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 33,
+      "recordedChecks": 1,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 10,
+    "title": "La Historia oculta de España: Lecciones para el presente",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=_pK1VQpH5X4",
+    "percent": 57,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 14,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 1,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 11,
+    "title": "Los SECRETOS OCULTOS de LA GUERRA CIVIL ESPAÑOLA - Fernando Paz | Aladetres 112",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=ifklD4aJXv8",
+    "percent": 71,
+    "percentInherited": false,
+    "creator": "Aladetres",
+    "participants": [
+      "Fernando Paz"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 11,
+      "targetStatements": 23,
+      "targetReferences": 8,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 28,
+      "recordedChecks": 1,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 12,
+    "title": "QUIEREN LA DESTRUCCIÓN DE ESPAÑA Y DEL MUNDO - Juan Manuel de Prada | Aladetres #92",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=TuWoahXCal0",
+    "percent": 30,
+    "percentInherited": false,
+    "creator": "Aladetres",
+    "participants": [
+      "Juan Manuel de Prada"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 13,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 13,
+    "title": "The Wild Project #293 - Jesús Hernández | La vida secreta de Hitler, Nazis y las reliquias Ocultas",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=I5koBMBMXSc",
+    "percent": 53,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Jesús Hernández"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 21,
+      "targetStatements": 43,
+      "targetReferences": 15,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 20,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 14,
+    "title": "11-S: La Cronología Completa de los Ataques que Cambiaron el Mundo - #293",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=iPwbiY1F3Rg",
+    "percent": 34,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 13,
+      "targetStatements": 25,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 2,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 15,
+    "title": "2025-National-Security-Strategy.pdf",
+    "duplicateOf": null,
+    "type": "Documento PDF",
+    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2025/12/2025-National-Security-Strategy.pdf",
+    "percent": 28,
+    "percentInherited": false,
+    "creator": "Gobierno de Estados Unidos · Casa Blanca",
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 16,
+    "title": "Ceuta ya es un punto sin retorno",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=J4bqUufijTo",
+    "percent": 36,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 18,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 17,
+    "title": "EL ORDEN MUNDIAL HA CAMBIADO (Y EUROPA NO CUENTA) - Ministro Margallo | Aladetres 181",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=3DkVY51_CHs",
+    "percent": 40,
+    "percentInherited": false,
+    "creator": "Aladetres",
+    "participants": [
+      "José Manuel García-Margallo"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 2,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 18,
+    "title": "EPSTEIN, el PROBLEMA de EEUU con ISRAEL y la GUERRA de las ÉLITES OCCIDENTALES con Lorenzo Ramirez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=MljyjDGTxkk",
+    "percent": 88,
+    "percentInherited": false,
+    "creator": "Rubén Gisbert",
+    "participants": [
+      "Rubén Gisbert",
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 11,
+      "targetStatements": 22,
+      "targetReferences": 8,
+      "textCoverage": 2,
+      "textBasis": "caption_segments",
+      "anchorRecovery": {
+        "total": 36,
+        "unique": 36,
+        "ambiguous": 0,
+        "missing": 0
+      },
+      "closed": true,
+      "audioVerified": false,
+      "recordedStatements": 36,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 19,
+    "title": "El EPISODIO Más CENSURABLE del CANAL | @diazvillanueva, @jfcalero, Lorenzo Ramírez y @MemoriasDePez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=TS5c9NXubIs",
+    "percent": 78,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "@diazvillanueva",
+      "@jfcalero",
+      "Lorenzo Ramírez",
+      "@MemoriasDePez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 16,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 23,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 20,
+    "title": "El EXPERIMENTO SECRETO con el que las ÉLITES nos CONTROLAN | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=meEH-MaGn24",
+    "percent": 47,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 24,
+      "targetReferences": 8,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 16,
+      "recordedChecks": 6,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 21,
+    "title": "El Nuevo ORDEN MUNDIAL que nos OCULTAN | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=DRgeXx3rJl0",
+    "percent": 91,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 11,
+      "targetStatements": 23,
+      "targetReferences": 8,
+      "textCoverage": 4.3,
+      "textBasis": "caption_segments",
+      "anchorRecovery": {
+        "total": 35,
+        "unique": 31,
+        "ambiguous": 4,
+        "missing": 0
+      },
+      "closed": true,
+      "audioVerified": false,
+      "recordedStatements": 35,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 22,
+    "title": "El PLAN ya está en marcha: Todo está pactado",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=1zHkc1lFKww",
+    "percent": 34,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 2,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 23,
+    "title": "El PODER REAL que CONTROLA la UNIÓN EUROPEA desde las SOMBRAS | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=EMZzh2ZpLj8",
+    "percent": 49,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 25,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 7,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 24,
+    "title": "El nuevo desorden global: El polvorín de Oriente Medio y el Petróleo | Análisis con Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=o8YeIJyazM8",
+    "percent": 46,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 14,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 2,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 25,
+    "title": "LOS VERDADEROS AMOS del Mundo: Así Controlan las Finanzas Globales | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=MTGBx3z8pCI",
+    "percent": 53,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 9,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 26,
+    "title": "La IA, los medios y el nuevo sistema de control | Lorenzo Ramírez #72 Minimal Design Talks",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=FVSBeP6L8lw",
+    "percent": 42,
+    "percentInherited": false,
+    "creator": "Minimal Design Talks",
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 14,
+      "targetStatements": 28,
+      "targetReferences": 10,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 18,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 27,
+    "title": "La VERDAD Detrás de las organizaciones de PODER | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=OLoP_-zSKwQ",
+    "percent": 45,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 24,
+      "targetReferences": 8,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 2,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 28,
+    "title": "La Élite Oculta que Rodea a Donald Trump y lo que Tienen Planeado para el Mundo | Lorenzo Ramírez",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=fzHC3z8S3oM",
+    "percent": 58,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Lorenzo Ramírez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 13,
+      "targetStatements": 27,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 2,
+      "recordedChecks": 7,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 29,
+    "title": "Operación: Destruir a Pedro Baños (Parte 1)",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=QHGrY87hkUw",
+    "percent": 67,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 4,
+      "recordedChecks": 8,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 30,
+    "title": "The Wild Project #116 ft Pedro Baños | USA vs Rusia vs China, Tercera Guerra Mundial, George Soros",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=F1r5Yeyfcp8",
+    "percent": 61,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Pedro Baños"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 13,
+      "targetStatements": 27,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 4,
+      "recordedChecks": 11,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 31,
+    "title": "The Wild Project #354 - Pedro Baños | Las Élites que controlan el mundo, Vinculación con Rusia",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=aeQTrm-Kork",
+    "percent": 23,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Pedro Baños"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 18,
+      "targetStatements": 36,
+      "targetReferences": 12,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 6,
+      "recordedChecks": 0,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 32,
+    "title": "The Wild Project 173 ft Pedro Baños | El mundo está al borde del conflicto, Cartas Bomba, Xi Jinping",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=LAa4e9H1Nlo",
+    "percent": 21,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Pedro Baños"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 29,
+      "targetStatements": 49,
+      "targetReferences": 17,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 5,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 33,
+    "title": "¿DOMINAN EL MUNDO LOS ROTHSCHILD? La historia de la familia más rica",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=PAnnvSUtFys",
+    "percent": 22,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 10,
+      "recordedChecks": 2,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 34,
+    "title": "Luces y Sombras del Papa Francisco - Eric Frattini",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=j_5Tj0kIj2c&t=1535s",
+    "percent": 34,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 23,
+      "targetStatements": 39,
+      "targetReferences": 13,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 13,
+      "recordedChecks": 17,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 35,
+    "title": "✅ El CONFLICTO entre EE.UU. e IRÁN resumido en 15 minutos | ¿Qué está pasando?",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=aLZZsl74_VQ",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 8,
+      "recordedChecks": 8,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 36,
+    "title": "La cara oculta de la Historia - El duque de Lerma y la corrupción política en España",
+    "duplicateOf": 4,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=DLgQ78xC-54",
+    "percent": 31,
+    "percentInherited": true,
+    "creator": "El Canal del Coronel",
+    "participants": [
+      "Pedro Baños",
+      "Margarita Torres Sevilla"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 14,
+      "targetReferences": 5,
+      "textCoverage": 25.56,
+      "textBasis": "caption_segments",
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": false,
+      "strictAudit": {
+        "active": true,
+        "reviewedSegments": 600,
+        "totalSegments": 2347,
+        "complete": false
+      }
+    }
+  },
+  {
+    "order": 37,
+    "title": "#108// ¿Crees en el  buen salvaje? El origen del cuento humano  con William Miller.",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=-5HzKQ9amDw",
+    "percent": 23,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "William Miller"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 17,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 10,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 38,
+    "title": "Conspiranoicos RETAN a Arqueólogos: ¿Quién Construyó Realmente las Pirámides y la Atlántida?",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=aiN_M5fykfg",
+    "percent": 22,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 34,
+      "targetStatements": 58,
+      "targetReferences": 20,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 16,
+      "recordedChecks": 24,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 39,
+    "title": "Egiptólogo destroza los mitos de Egipto: Pirámides, Aliens, Maldiciones, la Atlántida y la Esfinge",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=tPZ8wXGmSgA",
+    "percent": 29,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 42,
+      "targetStatements": 72,
+      "targetReferences": 24,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 28,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 40,
+    "title": "El Antiguo Egipto en 13 minutos",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=6a_gIpv_XD4",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 10,
+      "recordedChecks": 7,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 41,
+    "title": "El IMPERIO OTOMANO - Toda su HISTORIA ",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=etoEJ27_j6s",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 9,
+      "recordedChecks": 5,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 42,
+    "title": "El Misterio de Jesús: ¿era un hombre común… o un elegido? Arqueólogo responde | Con Tito Vivas",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=ANZlHZ3SjKk",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Tito Vivas"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 27,
+      "targetStatements": 46,
+      "targetReferences": 16,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 24,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 43,
+    "title": "La Caída de Constantinopla",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=oyeaQtn_svI",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 7,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 44,
+    "title": "La Historia Completa del Imperio Romano: Gladiadores, Emperadores: 17 Secretos que No Sabías",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=Hxt6RX-6uVk",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 20,
+      "targetStatements": 34,
+      "targetReferences": 12,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 17,
+      "recordedChecks": 14,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 45,
+    "title": "La Verdad sobre los Secretos de las Pirámides de Egipto",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=zYmH-59KakM",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 29,
+      "targetStatements": 50,
+      "targetReferences": 17,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 15,
+      "recordedChecks": 21,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 46,
+    "title": "La Verdad sobre los Secretos de las Pirámides de Egipto | Tito Vivas - #251",
+    "duplicateOf": 45,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=zYmH-59KakM",
+    "percent": 20,
+    "percentInherited": true,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 29,
+      "targetStatements": 50,
+      "targetReferences": 17,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 15,
+      "recordedChecks": 21,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 47,
+    "title": "MCL #36 - Tito Vivas | Las pirámides | Abu Simbel | Líneas de Nazca | Cleopatra | Realidad vs Mitos",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=gw6bQKgWGcg",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": "MCL",
+    "participants": [
+      "Tito Vivas"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 15,
+      "targetStatements": 25,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 17,
+      "recordedChecks": 12,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 48,
+    "title": "Platon_Dialogos_6_Filebo_Timeo_Critias.pdf",
+    "duplicateOf": null,
+    "type": "Documento PDF",
+    "sourceUrl": null,
+    "percent": 0,
+    "percentInherited": false,
+    "creator": "Platón · autor de la obra original",
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": true
+    }
+  },
+  {
+    "order": 49,
+    "title": "Platón y el Mito de la Atlántida",
+    "duplicateOf": null,
+    "type": "Tipo no determinado",
+    "sourceUrl": null,
+    "percent": 0,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 0,
+      "originalUnavailable": true
+    }
+  },
+  {
+    "order": 50,
+    "title": "The Wild Project #284 - Miguel de Lys | La verdad sobre las Pirámides, La Atlántida, Quema de brujas",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=H841XyN9B_4",
+    "percent": 27,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Miguel de Lys"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 42,
+      "targetStatements": 72,
+      "targetReferences": 24,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 108,
+      "recordedChecks": 29,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 51,
+    "title": "The Wild Project #316 - Michael Donnellan | Afirma haber descubierto LA ATLÁNTIDA",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=RZg6BX-TZss",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Michael Donnellan"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 23,
+      "targetStatements": 39,
+      "targetReferences": 13,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 17,
+      "recordedChecks": 12,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 52,
+    "title": "The Wild Project #342 - Iban Martín (Historiador) | Los Secretos más morbosos del Imperio Romano",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=vh7fQnbLAmA",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [
+      "Jordi Wild",
+      "Iban Martín"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 40,
+      "targetStatements": 68,
+      "targetReferences": 23,
+      "textCoverage": 32.4,
+      "textBasis": "characters",
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 90,
+      "recordedChecks": 61,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 53,
+    "title": "¿Qué sabemos de verdad sobre las pirámides y el antiguo Egipto? | Tito Vivas, arqueólogo",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=yhHoetTIARc",
+    "percent": 23,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Tito Vivas"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 16,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 11,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 54,
+    "title": "-¿Por qué los Judíos son Tan Ricos? RABINO JUDÍO Responde - #260",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=ndMcUWvRsj8",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 17,
+      "targetStatements": 29,
+      "targetReferences": 10,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 9,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 55,
+    "title": "El Éxodo y Moisés: qué dice la arqueología realmente",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=00iUpGp4Iko",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 16,
+      "targetReferences": 6,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 17,
+      "recordedChecks": 13,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 56,
+    "title": "Judíos y Palestinos: raíces de un conflicto eterno",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=mZkKtNLVEqA",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 15,
+      "targetStatements": 26,
+      "targetReferences": 9,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 9,
+      "recordedChecks": 5,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 57,
+    "title": "La Historia del Pueblo Judío: Desde Abraham hasta la Actualidad - #290",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=WzQL3CzV5IE",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 22,
+      "targetStatements": 37,
+      "targetReferences": 13,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 10,
+      "recordedChecks": 5,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 58,
+    "title": "La huida a Egipto: relato bíblico y contexto histórico",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=c8MzBddVca0",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 14,
+      "recordedChecks": 10,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 59,
+    "title": "\"MOISÉS NO EXISTIÓ - Arqueólogo sorprende a Jordi Wild explicando la realidad del \"\"Éxodo\"\" judío\"",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=VnLmil1VTDw",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": "The Wild Project",
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 19,
+      "recordedChecks": 12,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 60,
+    "title": "TODA LA VERDAD DETRÁS de la GUERRA PALESTINA-ISRAEL | Alberto Garín #58",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=DvcxNoF2MCU",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Alberto Garín"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 20,
+      "targetStatements": 34,
+      "targetReferences": 12,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 9,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 61,
+    "title": "¿Por qué los JUDÍOS tienen tanto poder en USA y en el Mundo? - David Jiménez lo analiza",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=ej2RrEljROE",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "David Jiménez"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 10,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 62,
+    "title": "✅ El conflicto de ISRAEL y PALESTINA en 13 minutos | Resumen FÁCIL y RÁPIDO",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=tfrJxIKsh04",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 8,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 63,
+    "title": "✅ La HISTORIA DE LOS JUDÍOS en 12 minutos | Todo lo que tienes que saber sobre el judaísmo",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=jfN3dUHdt2c",
+    "percent": 25,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 9,
+      "recordedChecks": 4,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 64,
+    "title": "🕎 HISTORIA de los JUDÍOS ",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=TNTf1wtPaCs",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 11,
+      "recordedChecks": 3,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 65,
+    "title": "El Misterio de Jesús: ¿era un hombre común… o un elegido? Arqueólogo responde | Con Tito Vivas",
+    "duplicateOf": 42,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=ANZlHZ3SjKk",
+    "percent": 20,
+    "percentInherited": true,
+    "creator": null,
+    "participants": [
+      "Tito Vivas"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 27,
+      "targetStatements": 46,
+      "targetReferences": 16,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 24,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 66,
+    "title": "JESÚS DE NAZARET: Todas las pruebas escritas y arqueológicas de su existencia",
+    "duplicateOf": null,
+    "type": "Vídeo",
+    "sourceUrl": "https://www.youtube.com/watch?v=VeZ7tAlczk0",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 10,
+      "targetStatements": 12,
+      "targetReferences": 5,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 10,
+      "recordedChecks": 5,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 67,
+    "title": "LA HISTORIA DESCONOCIDA de JESÚS DE NAZARET | Jorge Manuel Rodríguez Almenar #133",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=RTXTbYvbn9Q",
+    "percent": 20,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Jorge Manuel Rodríguez Almenar"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 19,
+      "targetStatements": 33,
+      "targetReferences": 11,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 12,
+      "recordedChecks": 9,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 68,
+    "title": "La HISTORIA DESCONOCIDA de JESÚS DE NAZARET - Luis Antequera | Aladetres 130",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=vPaUnI8nhfU",
+    "percent": 23,
+    "percentInherited": false,
+    "creator": "Aladetres",
+    "participants": [
+      "Luis Antequera"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 21,
+      "targetStatements": 36,
+      "targetReferences": 12,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 18,
+      "recordedChecks": 11,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 69,
+    "title": "El lado más oscuro del Mossad que nadie se atreve a contar · Eric Frattini · Vaquero #150",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=REHYGPW0c8k",
+    "percent": 61,
+    "percentInherited": false,
+    "creator": "Vaquero Podcast",
+    "participants": [
+      "Roberto Vaquero",
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 12,
+      "targetStatements": 20,
+      "targetReferences": 7,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 0,
+      "recordedChecks": 14,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 70,
+    "title": "Experto en el Vaticano: archivos, Curia y Vatileaks | Eric Frattini",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=rLGs5AXE5iQ",
+    "percent": 29,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 19,
+      "targetStatements": 33,
+      "targetReferences": 11,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 23,
+      "recordedChecks": 141,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 71,
+    "title": "Las perversiones y adicciones de Hitler | Eric Frattini",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=WPW8yHSduFA",
+    "percent": 28,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 27,
+      "targetStatements": 46,
+      "targetReferences": 16,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 16,
+      "recordedChecks": 24,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 72,
+    "title": "Experto en espionaje: el Mossad y sus operaciones | Eric Frattini",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=z-0I92HGceY",
+    "percent": 27,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 37,
+      "targetStatements": 63,
+      "targetReferences": 21,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 16,
+      "recordedChecks": 23,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 73,
+    "title": "Mossad, Irán, Marruecos y Gaza | Eric Frattini",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=KxrKZU9T_6I",
+    "percent": 26,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 21,
+      "targetStatements": 35,
+      "targetReferences": 12,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 30,
+      "recordedChecks": 160,
+      "originalUnavailable": false
+    }
+  },
+  {
+    "order": 74,
+    "title": "La vida secreta de Hitler: adicciones, hombres y menores | Eric Frattini #98",
+    "duplicateOf": null,
+    "type": "Podcast / entrevista",
+    "sourceUrl": "https://www.youtube.com/watch?v=82W2taMMsTo",
+    "percent": 27,
+    "percentInherited": false,
+    "creator": null,
+    "participants": [
+      "Eric Frattini"
+    ],
+    "progressV2": {
+      "version": 2,
+      "targetEntities": 26,
+      "targetStatements": 44,
+      "targetReferences": 15,
+      "textCoverage": null,
+      "textBasis": null,
+      "anchorRecovery": null,
+      "closed": false,
+      "audioVerified": false,
+      "recordedStatements": 15,
+      "recordedChecks": 24,
+      "originalUnavailable": false
+    }
+  }
+];
