@@ -23,7 +23,7 @@ jobs:
       - name: Ensayar snapshot desde HTTP sin publicar
         run: |
           python3 telarana_hub.py "$RUNNER_TEMP/telarana"
-          python3 -c 'import os, pathlib, telarana_hub as h; m, rows = h.read_snapshot(pathlib.Path(os.environ["RUNNER_TEMP"])/"telarana"); assert len(rows)==74 and m["source_sha256"]'
+          python3 -c 'import os, pathlib, telarana_hub as h; m, rows = h.read_snapshot(pathlib.Path(os.environ["RUNNER_TEMP"])/"telarana"); assert len(rows)==h.SOURCE_COUNT and m["source_sha256"]'
       - name: Contrastar distribución central ya desplegada
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: python3 probe_public_telarana.py
