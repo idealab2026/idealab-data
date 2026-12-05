@@ -50,10 +50,10 @@ def main():
     args = parser.parse_args()
     raw = fetch(SOURCE)
     rows, identity = extract(raw)
-    if len(rows) != 74 or identity != telarana_hub.BASELINE_IDENTITY:
+    if len(rows) != telarana_hub.SOURCE_COUNT or identity != telarana_hub.BASELINE_IDENTITY:
         raise ValueError('Identidades públicas modificadas: requieren revisión antes de centralizar')
     if args.source_only:
-        print('Fuente productora de La Telaraña: 74 identidades comprobadas; distribución central pendiente.')
+        print(f'Fuente productora de La Telaraña: {len(rows)} identidades comprobadas; distribución central pendiente.')
         return
     manifest = json.loads(fetch(CENTRAL + 'manifest.json'))
     digest, source_sha = manifest.get('sha256', ''), manifest.get('source_sha256', '')
@@ -69,7 +69,7 @@ def main():
     status = json.loads(fetch(CENTRAL + 'health.json'))
     if status.get('source_status') != 'verified' or status.get('sha256') != digest or not status.get('checked_at'):
         raise ValueError('Estado central no verificado')
-    print('Distribución central de La Telaraña: 74 fichas y ambas huellas comprobadas.')
+    print(f'Distribución central de La Telaraña: {len(rows)} fichas y ambas huellas comprobadas.')
 
 
 if __name__ == '__main__':
