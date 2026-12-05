@@ -9,7 +9,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from population_hub import atomic_write
 
 SOURCE='https://idealab2026.github.io/laboratorio-cuantitativo/data/strategy-candidates.json'
-INITIAL_SHA256='74f9b0f3eaf5c869c1b40c459e299e7d271a50780a805d28fd79dd08121e6bcd'
+APPROVED_SHA256='dfdbd207d93bb22e93b14e68115c6b18a934e83f92f96aa85f592e7feb0bca49'
+APPROVED_AS_OF='2026-12-05'
 DATASET='midas.research.candidates'
 QUALITY='proposals_without_verified_results'
 MAX_BYTES=100_000
@@ -22,12 +23,12 @@ def unique(pairs):
     return obj
 
 def validate(raw):
-    if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=INITIAL_SHA256:
+    if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=APPROVED_SHA256:
         raise ValueError('El registro requiere revisión')
     obj=json.loads(raw,object_pairs_hook=unique)
     if (not isinstance(obj,dict) or obj.get('schema')!='idea_lab_research_candidate_register_v1'
         or obj.get('data_class')!='research_proposals_without_market_results'
-        or obj.get('as_of')!='2026-11-08' or not isinstance(obj.get('candidates'),list)
+        or obj.get('as_of')!=APPROVED_AS_OF or not isinstance(obj.get('candidates'),list)
         or len(obj['candidates'])!=2):
         raise ValueError('Registro inesperado')
     for i,candidate in enumerate(obj['candidates']):
@@ -44,7 +45,7 @@ def read_snapshot(root):
         or manifest.get('owner_project')!='MIDAS' or manifest.get('canonical_source')!=SOURCE
         or manifest.get('license','missing') is not None or manifest.get('quality')!=QUALITY
         or manifest.get('source_schema')!='idea_lab_research_candidate_register_v1'
-        or digest!=INITIAL_SHA256 or manifest.get('snapshot')!='snapshots/'+digest+'.json'):
+        or digest!=APPROVED_SHA256 or manifest.get('snapshot')!='snapshots/'+digest+'.json'):
         raise ValueError('Manifiesto inválido')
     raw=(root/manifest['snapshot']).read_bytes()
     obj=validate(raw)
