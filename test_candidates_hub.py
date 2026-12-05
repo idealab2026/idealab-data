@@ -37,4 +37,28 @@ class CandidatesTests(unittest.TestCase):
             with self.assertRaises(ValueError): h.validate(raw)
         finally: h.INITIAL_SHA256=pin
 
+    def test_reviewed_update_preserves_history_and_forbids_rollback(self):
+        old=fixture()
+        data=json.loads(old);data['as_of']='2026-12-05'
+        data['candidates'][0]['status']='Investigación sin resultados'
+        new=(json.dumps(data)+'\n').encode()
+        initial,reviewed=h.INITIAL_SHA256,h.REVIEWED_SHA256
+        h.INITIAL_SHA256=hashlib.sha256(old).hexdigest()
+        h.REVIEWED_SHA256=hashlib.sha256(new).hexdigest()
+        try:
+            with TemporaryDirectory() as d:
+                previous,_=h.ingest(old,d,'2026-11-30T00:00:00Z')
+                updated,changed=h.ingest(new,d,'2026-12-05T00:00:00Z')
+                self.assertTrue(changed)
+                self.assertEqual((Path(d)/previous['snapshot']).read_bytes(),old)
+                self.assertEqual((Path(d)/updated['snapshot']).read_bytes(),new)
+                self.assertEqual(h.read_snapshot(d)[0]['sha256'],h.REVIEWED_SHA256)
+                self.assertEqual(h.ingest(new,d,'2026-12-05T01:00:00Z'),(updated,False))
+                with self.assertRaisesRegex(ValueError,'Retroceso'):
+                    h.ingest(old,d,'2026-12-05T02:00:00Z')
+                with self.assertRaises(ValueError):
+                    h.ingest(new+b' ',d,'2026-12-05T03:00:00Z')
+        finally:
+            h.INITIAL_SHA256,h.REVIEWED_SHA256=initial,reviewed
+
 if __name__=='__main__': unittest.main()
