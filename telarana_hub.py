@@ -15,7 +15,10 @@ SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
 HEADER = '/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */'
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-BASELINE_IDENTITY = '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'
+# F49 se identifica como una conversación de NotebookLM. La huella anterior
+# sigue siendo válida para verificar instantáneas archivadas.
+BASELINE_IDENTITY = '17437174f39b82b87336b03a47830102be69b6080468ccb129ff470c5edb2421'
+HISTORICAL_IDENTITIES = frozenset({'8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'})
 FIELDS = {'order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'percent', 'percentInherited', 'creator', 'participants', 'progressV2'}
 PROGRESS = {'version', 'targetEntities', 'targetStatements', 'targetReferences', 'textCoverage', 'textBasis', 'anchorRecovery', 'closed', 'audioVerified', 'recordedStatements', 'recordedChecks', 'originalUnavailable'}
 HOSTS = {'www.youtube.com', 'latramapsoe.es', 'www.whitehouse.gov'}
@@ -36,7 +39,7 @@ def nonfinite(_):
     raise ValueError('Número no finito')
 
 
-def validate(raw):
+def validate(raw, *, historical=False):
     if len(raw) > MAX_BYTES:
         raise ValueError('Catálogo demasiado grande')
     rows = json.loads(raw, object_pairs_hook=unique, parse_constant=nonfinite)
@@ -106,7 +109,8 @@ def validate(raw):
         raise ValueError('Referencia duplicada inválida')
     identity = [{key: row[key] for key in IDENTITY_FIELDS} for row in rows]
     encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
-    if hashlib.sha256(encoded).hexdigest() != BASELINE_IDENTITY:
+    digest = hashlib.sha256(encoded).hexdigest()
+    if digest != BASELINE_IDENTITY and not (historical and digest in HISTORICAL_IDENTITIES):
         raise ValueError('Las identidades públicas requieren revisión')
     return rows
 
@@ -167,13 +171,13 @@ def read_snapshot(root):
     raw = (root / manifest['snapshot']).read_bytes()
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError('Snapshot alterado')
-    rows = validate(raw)
+    rows = validate(raw, historical=True)
     source_sha = manifest.get('source_sha256')
     if source_sha is not None:
         if not isinstance(source_sha, str) or not re.fullmatch(r'[a-f0-9]{64}', source_sha):
             raise ValueError('Huella de origen no válida')
         source_raw = (root / 'source-snapshots' / (source_sha + '.js')).read_bytes()
-        if hashlib.sha256(source_raw).hexdigest() != source_sha or extract_source(source_raw) != raw:
+        if hashlib.sha256(source_raw).hexdigest() != source_sha or extract_source(source_raw, historical=True) != raw:
             raise ValueError('Origen histórico alterado')
     if type(manifest.get('records')) is not int or manifest['records'] != len(rows):
         raise ValueError('Conteo no válido')
@@ -185,7 +189,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def extract_source(raw):
+def extract_source(raw, *, historical=False):
     if len(raw) > MAX_BYTES:
         raise ValueError('Origen demasiado grande')
     text = raw.decode('utf8')
@@ -198,7 +202,7 @@ def extract_source(raw):
     if not data.endswith(';'):
         raise ValueError('Asignación incompleta')
     extracted = (data[:-1].rstrip() + '\n').encode()
-    validate(extracted)
+    validate(extracted, historical=historical)
     return extracted
 
 
