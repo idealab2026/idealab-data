@@ -103,6 +103,28 @@ class TelaranaHubTests(unittest.TestCase):
             self.assertEqual(updated['source_sha256'], manifest['source_sha256'])
             self.assertFalse(hub.snapshot(self.raw, directory, source_raw=self.source)[1])
 
+    def test_publishes_new_identity_without_rewriting_archived_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            previous, _ = hub.snapshot(self.raw, directory, source_raw=self.source)
+            previous_identity = hub.BASELINE_IDENTITY
+            update = [dict(row) for row in self.rows]
+            update[48]['type'] = 'Documento · conversación'
+            identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in update]
+            encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+            current_identity = hashlib.sha256(encoded).hexdigest()
+            raw = (json.dumps(update, ensure_ascii=False, indent=2) + '\n').encode()
+            source = (hub.HEADER + '\n' + hub.MARKER).encode() + raw.rstrip() + b';\n'
+            with patch.object(hub, 'BASELINE_IDENTITY', current_identity), \
+                    patch.object(hub, 'HISTORICAL_IDENTITIES', frozenset({previous_identity})):
+                self.assertEqual(hub.read_snapshot(directory)[0], previous)
+                with self.assertRaisesRegex(ValueError, 'identidades públicas'):
+                    hub.snapshot(self.raw, directory, source_raw=self.source)
+                current, changed = hub.snapshot(raw, directory, source_raw=source)
+                self.assertTrue(changed)
+                self.assertEqual(hub.read_snapshot(directory), (current, update))
+                self.assertEqual((Path(directory) / previous['snapshot']).read_bytes(), self.raw)
+                self.assertEqual((Path(directory) / 'source-snapshots' / (previous['source_sha256'] + '.js')).read_bytes(), self.source)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -9,8 +9,6 @@ import telarana_hub
 
 SOURCE = telarana_hub.SOURCE
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
-IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-BASELINE_IDENTITY = '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'
 CENTRAL = 'https://idealab2026.github.io/idealab-data/v1/telarana/sources/'
 
 
@@ -30,7 +28,7 @@ def extract(raw):
     if not data.endswith(';'):
         raise ValueError('Asignación incompleta')
     rows = json.loads(data[:-1])
-    identity = [{key: row[key] for key in IDENTITY_FIELDS} for row in rows]
+    identity = [{key: row[key] for key in telarana_hub.IDENTITY_FIELDS} for row in rows]
     encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     return rows, hashlib.sha256(encoded).hexdigest()
 
@@ -52,7 +50,7 @@ def main():
     args = parser.parse_args()
     raw = fetch(SOURCE)
     rows, identity = extract(raw)
-    if len(rows) != 74 or identity != BASELINE_IDENTITY:
+    if len(rows) != 74 or identity != telarana_hub.BASELINE_IDENTITY:
         raise ValueError('Identidades públicas modificadas: requieren revisión antes de centralizar')
     if args.source_only:
         print('Fuente productora de La Telaraña: 74 identidades comprobadas; distribución central pendiente.')
