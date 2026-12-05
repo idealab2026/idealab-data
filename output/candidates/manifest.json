@@ -5,9 +5,9 @@
   "license": null,
   "canonical_source": "https://idealab2026.github.io/laboratorio-cuantitativo/data/strategy-candidates.json",
   "source_available_at": null,
-  "retrieved_at": "2026-11-30T09:22:13Z",
-  "sha256": "74f9b0f3eaf5c869c1b40c459e299e7d271a50780a805d28fd79dd08121e6bcd",
-  "snapshot": "snapshots/74f9b0f3eaf5c869c1b40c459e299e7d271a50780a805d28fd79dd08121e6bcd.json",
+  "retrieved_at": "2026-12-05T14:18:52Z",
+  "sha256": "dfdbd207d93bb22e93b14e68115c6b18a934e83f92f96aa85f592e7feb0bca49",
+  "snapshot": "snapshots/dfdbd207d93bb22e93b14e68115c6b18a934e83f92f96aa85f592e7feb0bca49.json",
   "records": 2,
   "source_schema": "idea_lab_research_candidate_register_v1",
   "quality": "proposals_without_verified_results"

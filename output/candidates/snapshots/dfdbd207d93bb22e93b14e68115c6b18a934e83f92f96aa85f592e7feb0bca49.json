@@ -1,0 +1,58 @@
+{
+  "schema": "idea_lab_research_candidate_register_v1",
+  "data_class": "research_proposals_without_market_results",
+  "as_of": "2026-12-05",
+  "candidates": [
+    {
+      "id": "IL-R001",
+      "ordinal": 65,
+      "name": "Satellite Alternative Data",
+      "group": "Datos alternativos · satélites",
+      "subject": "Aparcamientos minoristas y estimación adelantada de actividad comercial",
+      "status": "Piloto de cobertura y agregación exploratoria preparados · falta una fuente recurrente para competir",
+      "universe": [
+        "WMT",
+        "TGT",
+        "COST"
+      ],
+      "first_signal_at": null,
+      "last_session": null,
+      "return_pct": null,
+      "day_return_pct": null,
+      "positions": null,
+      "method": "Segmentar vehículos y estimar ocupación normalizada por tienda y hora, comparar con estacionalidad y controles, agregar a compañía; medir sorpresa de ventas y filtrar señales con valor predictivo fuera de muestra.",
+      "rule": "Piloto: comparar cambios de ocupación trimestral frente a comparables; solo emitir señal tras validar calendario de captura, disponibilidad real para el investigador y sorpresa de ventas. Probar long/short o cash según resultado fuera de muestra; no ejecutar órdenes hasta completar validación.",
+      "research_requirements": "Imágenes submétricas con cobertura temporal frecuente y licencia de uso; metadatos de adquisición/entrega, máscaras de nubes/sombras, geolocalización y conteo con intervalos de confianza.",
+      "validation": "Backtest walk-forward por empresa, dato disponible en t, purging/embargo alrededor de earnings, impacto de días festivos y clima, costes/capacidad, baseline consenso y momentum; después forward paper desde nuevas capturas.",
+      "limitations": "Sentinel-2 (10 m/píxel) no distingue automóviles. En la muestra NAIP de tres ubicaciones consultada el 05/12/2026, las últimas capturas submétricas son de 2025 para WMT y TGT y de 2023 para COST; la cadencia no permite una señal trimestral fiable. Son metadatos de cobertura, sin conteos de coches ni señales.",
+      "source": "https://doi.org/10.1017/S0022109023001448",
+      "source_name": "Katona et al. · Journal of Financial and Quantitative Analysis 60(2), 2025",
+      "data_reference": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+    },
+    {
+      "id": "IL-R002",
+      "ordinal": 66,
+      "name": "MIDAS Debate Alpha · Multiagente determinista",
+      "group": "Comité de especialistas · cero inferencia externa",
+      "subject": "Señal causal por especialistas técnico, fuerza relativa y riesgo; debate alcista/bajista; fundamentos y sentimiento se abstienen",
+      "status": "Motor paper en marcha: cierre del 04/12 registrado en caja; primera ejecución observada y evaluación independiente pendientes.",
+      "universe": [
+        "S&P-derived 503",
+        "SPY (benchmark)"
+      ],
+      "first_signal_at": null,
+      "last_session": null,
+      "return_pct": null,
+      "day_return_pct": null,
+      "positions": null,
+      "method": "Reglas congeladas con evidencias RAW fechadas; 6 cierres para 5 intervalos; filtro impulso + relativa versus SPY + veto de volatilidad y mercado; hasta 5 posiciones sin apalancamiento.",
+      "rule": "Debate posterior al cierre del viernes. Carteras y ventas/compras a la siguiente apertura verificada con comisión 0,10% y slippage 0,05% por lado; no órdenes reales.",
+      "research_requirements": "Fuente OHLC diaria íntegra y derechos de uso institucional confirmados. No se permite dependencia de API de inferencia de pago. Fundamental y sentimiento permanecen ABSTAIN sin información point-in-time verificable.",
+      "validation": "Libro paper publicado y cierres verificados; faltan una operación prospectiva observada, benchmark de las mismas sesiones, pruebas fuera de muestra y ablation del comité.",
+      "limitations": "No es TradingAgents LLM: usa reglas deterministas. El libro registra caja y ninguna compra hasta el 04/12; aún no existe una rentabilidad operativa demostrada ni una comparación certificada.",
+      "source": "https://github.com/TauricResearch/TradingAgents",
+      "source_name": "Xiao et al. · TradingAgents, arquitectura de agentes LLM (solo inspiración conceptual)",
+      "data_reference": "https://github.com/idealab2026/laboratorio-cuantitativo/tree/main/multi_agent"
+    }
+  ]
+}
