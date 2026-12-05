@@ -15,7 +15,7 @@ class TelaranaHubTests(unittest.TestCase):
                     'audioVerified': False, 'recordedStatements': 0, 'recordedChecks': 0, 'originalUnavailable': False}
         self.rows = [{'order': i, 'title': 'Fuente de prueba ' + str(i), 'duplicateOf': None,
                       'type': 'Vídeo', 'sourceUrl': None, 'percent': 0, 'percentInherited': False,
-                      'creator': None, 'participants': [], 'progressV2': progress.copy()} for i in range(1, 75)]
+                      'creator': None, 'participants': [], 'progressV2': progress.copy()} for i in range(1, hub.SOURCE_COUNT + 1)]
         identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in self.rows]
         encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
         self.patch = patch.object(hub, 'BASELINE_IDENTITY', hashlib.sha256(encoded).hexdigest())
@@ -29,7 +29,7 @@ class TelaranaHubTests(unittest.TestCase):
             manifest, changed = hub.snapshot(self.raw, directory)
             self.assertTrue(changed)
             self.assertEqual(hub.read_snapshot(directory)[1], self.rows)
-            self.assertEqual(manifest['records'], 74)
+            self.assertEqual(manifest['records'], hub.SOURCE_COUNT)
             self.assertIsNone(manifest['license'])
             self.assertFalse(hub.snapshot(self.raw, directory)[1])
 
@@ -103,27 +103,30 @@ class TelaranaHubTests(unittest.TestCase):
             self.assertEqual(updated['source_sha256'], manifest['source_sha256'])
             self.assertFalse(hub.snapshot(self.raw, directory, source_raw=self.source)[1])
 
-    def test_publishes_new_identity_without_rewriting_archived_snapshot(self):
+    def test_expands_catalog_without_rewriting_archived_snapshot(self):
+        old_rows = self.rows[:hub.HISTORICAL_SOURCE_COUNT]
+        old_raw = (json.dumps(old_rows, ensure_ascii=False, indent=2) + '\n').encode()
+        old_source = (hub.HISTORICAL_HEADER + '\n' + hub.MARKER).encode() + old_raw.rstrip() + b';\n'
+        identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in old_rows]
+        encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+        old_identity = hashlib.sha256(encoded).hexdigest()
         with tempfile.TemporaryDirectory() as directory:
-            previous, _ = hub.snapshot(self.raw, directory, source_raw=self.source)
-            previous_identity = hub.BASELINE_IDENTITY
-            update = [dict(row) for row in self.rows]
-            update[48]['type'] = 'Documento · conversación'
-            identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in update]
-            encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
-            current_identity = hashlib.sha256(encoded).hexdigest()
-            raw = (json.dumps(update, ensure_ascii=False, indent=2) + '\n').encode()
-            source = (hub.HEADER + '\n' + hub.MARKER).encode() + raw.rstrip() + b';\n'
-            with patch.object(hub, 'BASELINE_IDENTITY', current_identity), \
-                    patch.object(hub, 'HISTORICAL_IDENTITIES', frozenset({previous_identity})):
-                self.assertEqual(hub.read_snapshot(directory)[0], previous)
-                with self.assertRaisesRegex(ValueError, 'identidades públicas'):
-                    hub.snapshot(self.raw, directory, source_raw=self.source)
-                current, changed = hub.snapshot(raw, directory, source_raw=source)
+            with patch.object(hub, 'BASELINE_IDENTITY', old_identity), \
+                    patch.object(hub, 'HEADER', hub.HISTORICAL_HEADER), \
+                    patch.object(hub, 'SOURCE_COUNT', hub.HISTORICAL_SOURCE_COUNT):
+                previous, _ = hub.snapshot(old_raw, directory, source_raw=old_source)
+            with patch.object(hub, 'HISTORICAL_IDENTITIES', frozenset({old_identity})):
+                self.assertEqual(hub.read_snapshot(directory), (previous, old_rows))
+                with self.assertRaisesRegex(ValueError, 'Número de fuentes'):
+                    hub.snapshot(old_raw, directory, source_raw=old_source)
+                with self.assertRaisesRegex(ValueError, 'Cabecera y número'):
+                    hub.extract_source(old_source.replace(hub.HISTORICAL_HEADER.encode(), hub.HEADER.encode()), historical=True)
+                current, changed = hub.snapshot(self.raw, directory, source_raw=self.source)
                 self.assertTrue(changed)
-                self.assertEqual(hub.read_snapshot(directory), (current, update))
-                self.assertEqual((Path(directory) / previous['snapshot']).read_bytes(), self.raw)
-                self.assertEqual((Path(directory) / 'source-snapshots' / (previous['source_sha256'] + '.js')).read_bytes(), self.source)
+                self.assertEqual(hub.read_snapshot(directory), (current, self.rows))
+                self.assertEqual((Path(directory) / previous['snapshot']).read_bytes(), old_raw)
+                old_source_path = Path(directory) / 'source-snapshots' / (previous['source_sha256'] + '.js')
+                self.assertEqual(old_source_path.read_bytes(), old_source)
 
 
 if __name__ == '__main__':

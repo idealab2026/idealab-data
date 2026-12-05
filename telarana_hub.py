@@ -13,12 +13,18 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 LEGACY_SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
 SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
-HEADER = '/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */'
+SOURCE_COUNT = 75
+HISTORICAL_SOURCE_COUNT = 74
+HEADER = '/* Catálogo público F01–F75: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */'
+HISTORICAL_HEADER = HEADER.replace('F01–F75', 'F01–F74')
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-# F49 se identifica como una conversación de NotebookLM. La huella anterior
-# sigue siendo válida para verificar instantáneas archivadas.
-BASELINE_IDENTITY = '17437174f39b82b87336b03a47830102be69b6080468ccb129ff470c5edb2421'
-HISTORICAL_IDENTITIES = frozenset({'8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e'})
+# F75 amplía el catálogo. Las dos identidades de 74 registros se conservan
+# para verificar instantáneas anteriores con sus bytes originales.
+BASELINE_IDENTITY = '0a1dde7e7fdc92b7516f3444884fcc1716500bedc597624846481de626df5e2a'
+HISTORICAL_IDENTITIES = frozenset({
+    '17437174f39b82b87336b03a47830102be69b6080468ccb129ff470c5edb2421',
+    '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e',
+})
 FIELDS = {'order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'percent', 'percentInherited', 'creator', 'participants', 'progressV2'}
 PROGRESS = {'version', 'targetEntities', 'targetStatements', 'targetReferences', 'textCoverage', 'textBasis', 'anchorRecovery', 'closed', 'audioVerified', 'recordedStatements', 'recordedChecks', 'originalUnavailable'}
 HOSTS = {'www.youtube.com', 'latramapsoe.es', 'www.whitehouse.gov'}
@@ -43,7 +49,8 @@ def validate(raw, *, historical=False):
     if len(raw) > MAX_BYTES:
         raise ValueError('Catálogo demasiado grande')
     rows = json.loads(raw, object_pairs_hook=unique, parse_constant=nonfinite)
-    if not isinstance(rows, list) or len(rows) != 74:
+    allowed_counts = (SOURCE_COUNT, HISTORICAL_SOURCE_COUNT) if historical else (SOURCE_COUNT,)
+    if not isinstance(rows, list) or len(rows) not in allowed_counts:
         raise ValueError('Número de fuentes requiere revisión')
     ids = set()
     for row in rows:
@@ -196,13 +203,17 @@ def extract_source(raw, *, historical=False):
     if text.count(MARKER) != 1:
         raise ValueError('Asignación ambigua')
     before, data = text.split(MARKER, 1)
-    if before.strip() != HEADER:
+    header = before.strip()
+    if header != HEADER and not (historical and header == HISTORICAL_HEADER):
         raise ValueError('Cabecera de origen no admitida')
     data = data.strip()
     if not data.endswith(';'):
         raise ValueError('Asignación incompleta')
     extracted = (data[:-1].rstrip() + '\n').encode()
-    validate(extracted, historical=historical)
+    rows = validate(extracted, historical=historical)
+    expected_count = SOURCE_COUNT if header == HEADER else HISTORICAL_SOURCE_COUNT
+    if len(rows) != expected_count:
+        raise ValueError('Cabecera y número de fuentes no coinciden')
     return extracted
 
 
