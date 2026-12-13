@@ -29,7 +29,17 @@ jobs:
       - name: Verificar controles de integridad
         run: python -m unittest -v test_hub test_catalog_sqlite test_telarana_hub test_population_hub test_prices_hub test_candidates_hub test_metadata_hub test_unified_sqlite test_index_contract test_timeline_hub test_build_catalog test_finance_hub test_wages_hub test_labour_hub
       - name: Consultar fuente y conservar instantánea válida
-        run: python hub.py output
+        run: |
+          if python hub.py output; then
+            :
+          elif [ -f output/manifest.json ]; then
+            python -c 'import hub; hub.read_snapshot("output")'
+            python -c 'import datetime,json,pathlib; p=pathlib.Path("output/health.json"); p.write_text(json.dumps({"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),"source_status":"unavailable_or_rejected"},indent=2)+"\n")'
+            echo "::warning::Fuente MIDAS no disponible o no admitida; se conserva la última versión verificada."
+          else
+            echo "::error::No hay instantánea MIDAS verificable."
+            exit 1
+          fi
       - name: Consultar propuestas públicas de MIDAS
         id: candidates
         run: |
