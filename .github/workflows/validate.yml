@@ -18,7 +18,9 @@ jobs:
       - name: Verificar snapshot inicial
         run: python -c 'import hub; m,d=hub.read_snapshot("output"); assert len(d["entries"]) == m["records"]'
       - name: Contrastar origen público real de Biblioteca
-        run: python index_contract.py "$RUNNER_TEMP/biblioteca-probe"
+        run: |
+          cp -R output/biblioteca "$RUNNER_TEMP/biblioteca-probe"
+          python index_contract.py "$RUNNER_TEMP/biblioteca-probe"
       - name: Contrastar origen público real de Línea de la Historia
         run: python timeline_hub.py "$RUNNER_TEMP/timeline-probe"
       - name: Contrastar IPC histórico con el productor público
