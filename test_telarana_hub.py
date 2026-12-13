@@ -104,29 +104,31 @@ class TelaranaHubTests(unittest.TestCase):
             self.assertFalse(hub.snapshot(self.raw, directory, source_raw=self.source)[1])
 
     def test_expands_catalog_without_rewriting_archived_snapshot(self):
-        old_rows = self.rows[:hub.HISTORICAL_SOURCE_COUNT]
-        old_raw = (json.dumps(old_rows, ensure_ascii=False, indent=2) + '\n').encode()
-        old_source = (hub.HISTORICAL_HEADER + '\n' + hub.MARKER).encode() + old_raw.rstrip() + b';\n'
-        identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in old_rows]
-        encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
-        old_identity = hashlib.sha256(encoded).hexdigest()
-        with tempfile.TemporaryDirectory() as directory:
-            with patch.object(hub, 'BASELINE_IDENTITY', old_identity), \
-                    patch.object(hub, 'HEADER', hub.HISTORICAL_HEADER), \
-                    patch.object(hub, 'SOURCE_COUNT', hub.HISTORICAL_SOURCE_COUNT):
-                previous, _ = hub.snapshot(old_raw, directory, source_raw=old_source)
-            with patch.object(hub, 'HISTORICAL_IDENTITIES', frozenset({old_identity})):
-                self.assertEqual(hub.read_snapshot(directory), (previous, old_rows))
-                with self.assertRaisesRegex(ValueError, 'Número de fuentes'):
-                    hub.snapshot(old_raw, directory, source_raw=old_source)
-                with self.assertRaisesRegex(ValueError, 'Cabecera y número'):
-                    hub.extract_source(old_source.replace(hub.HISTORICAL_HEADER.encode(), hub.HEADER.encode()), historical=True)
-                current, changed = hub.snapshot(self.raw, directory, source_raw=self.source)
-                self.assertTrue(changed)
-                self.assertEqual(hub.read_snapshot(directory), (current, self.rows))
-                self.assertEqual((Path(directory) / previous['snapshot']).read_bytes(), old_raw)
-                old_source_path = Path(directory) / 'source-snapshots' / (previous['source_sha256'] + '.js')
-                self.assertEqual(old_source_path.read_bytes(), old_source)
+        for header, count in hub.HISTORICAL_HEADERS.items():
+            with self.subTest(count=count):
+                old_rows = self.rows[:count]
+                old_raw = (json.dumps(old_rows, ensure_ascii=False, indent=2) + '\n').encode()
+                old_source = (header + '\n' + hub.MARKER).encode() + old_raw.rstrip() + b';\n'
+                identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in old_rows]
+                encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+                old_identity = hashlib.sha256(encoded).hexdigest()
+                with tempfile.TemporaryDirectory() as directory:
+                    with patch.object(hub, 'BASELINE_IDENTITY', old_identity), \
+                            patch.object(hub, 'HEADER', header), \
+                            patch.object(hub, 'SOURCE_COUNT', count):
+                        previous, _ = hub.snapshot(old_raw, directory, source_raw=old_source)
+                    with patch.object(hub, 'HISTORICAL_IDENTITIES', frozenset({old_identity})):
+                        self.assertEqual(hub.read_snapshot(directory), (previous, old_rows))
+                        with self.assertRaisesRegex(ValueError, 'Número de fuentes'):
+                            hub.snapshot(old_raw, directory, source_raw=old_source)
+                        with self.assertRaisesRegex(ValueError, 'Cabecera y número'):
+                            hub.extract_source(old_source.replace(header.encode(), hub.HEADER.encode()), historical=True)
+                        current, changed = hub.snapshot(self.raw, directory, source_raw=self.source)
+                        self.assertTrue(changed)
+                        self.assertEqual(hub.read_snapshot(directory), (current, self.rows))
+                        self.assertEqual((Path(directory) / previous['snapshot']).read_bytes(), old_raw)
+                        old_source_path = Path(directory) / 'source-snapshots' / (previous['source_sha256'] + '.js')
+                        self.assertEqual(old_source_path.read_bytes(), old_source)
 
 
 if __name__ == '__main__':

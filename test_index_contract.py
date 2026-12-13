@@ -41,6 +41,28 @@ class IndexContractTests(unittest.TestCase):
         self.index["books"]["conde-montecristo"]["description"] = "arbitrary text"
         with self.assertRaises(ValueError): self.check()
 
+    def test_published_revisions_and_evidence_preserve_primary_count(self):
+        slug = "esto-no-existe"
+        self.catalog["books"].append({"slug": slug, "chapters": []})
+        prefix = f"./infografias/{slug}/"
+        panel = {"id": "contexto", "label": "Datos", "title": "Contexto del libro",
+                 "image": prefix + "datos-contexto-012345abcdef.png"}
+        block = {"book": prefix + "libro.png", "revisions": {"libro": prefix + "libro-012345abcdef.png"},
+                 "evidence": [panel]}
+        self.index["books"][slug] = block
+        self.assertEqual(self.check()["count"], 2)
+        previous = encode(self.index)
+        panel["label"] = "https://example.org"
+        with self.assertRaisesRegex(ValueError, "Rótulo"):
+            self.check()
+        panel["label"] = "Datos"
+        block["revisions"]["libro"] = prefix + "libro-abcdef012345.png"
+        self.assertEqual(self.check()["count"], 2)
+        self.assertFalse(extends(previous, encode(self.index)))
+        block["revisions"]["unknown"] = prefix + "unknown-012345abcdef.png"
+        with self.assertRaisesRegex(ValueError, "Revisión sin"):
+            self.check()
+
     def test_ingest_preserves_previous_snapshot_after_rejected_change(self):
         raw = encode(self.index)
         with TemporaryDirectory() as directory:

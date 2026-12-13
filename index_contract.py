@@ -15,8 +15,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 VIDEO = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 VOLUME = re.compile(r"tomo-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+CAPTION = re.compile(r"[^\x00-\x1f\x7f/@\\]{1,160}\Z")
 # Se amplía únicamente tras revisar la identidad y la procedencia del nuevo libro.
-REVIEWED_BOOKS = {"conde-montecristo"}
+REVIEWED_BOOKS = {"conde-montecristo", "sapiens", "esto-no-existe", "libertad-igualdad", "utopia",
+                  "la-ola-que-viene", "psicologia-dinero", "1984", "espana-solucion"}
 
 
 def _unique(pairs):
@@ -54,11 +56,13 @@ def validate(index_raw, catalog_raw):
             all_ids.add(chapter["id"])
         books[book["slug"]] = ids
     paths = set()
+    primary_count = 0
     for slug, block in index["books"].items():
-        if not isinstance(slug, str) or not SLUG.fullmatch(slug) or slug not in REVIEWED_BOOKS or slug not in books or not isinstance(block, dict) or not set(block) <= {"book", "chapters", "volumes"}:
+        if not isinstance(slug, str) or not SLUG.fullmatch(slug) or slug not in REVIEWED_BOOKS or slug not in books or not isinstance(block, dict) or not set(block) <= {"book", "chapters", "volumes", "revisions", "evidence"}:
             raise ValueError("Libro del índice inválido")
-        def add(name, path):
-            if path != f"./infografias/{slug}/{name}.png" or path in paths:
+        def add(name, path, versioned=False):
+            suffix = r"-[a-f0-9]{12}" if versioned else ""
+            if not isinstance(path, str) or not re.fullmatch(re.escape(f"./infografias/{slug}/{name}") + suffix + r"\.png", path) or path in paths:
                 raise ValueError("Ruta incorrecta o repetida")
             paths.add(path)
         if "book" in block:
@@ -77,7 +81,30 @@ def validate(index_raw, catalog_raw):
             if not isinstance(volume, dict) or set(volume) != {"id", "image"} or not isinstance(volume["id"], str) or not VOLUME.fullmatch(volume["id"]):
                 raise ValueError("Tomo inválido")
             add(volume["id"], volume["image"])
-    return {"count": len(paths), "sha256": hashlib.sha256(index_raw).hexdigest(),
+        # El manifiesto y SQLite cuentan fichas. Las revisiones y paneles
+        # complementan una ficha existente sin crear nuevos registros SQL.
+        primary_count += int("book" in block) + len(chapters) + len(volumes)
+        revisions = block.get("revisions", {})
+        revision_keys = set(chapters) | ({"libro"} if "book" in block else set())
+        if not isinstance(revisions, dict) or not set(revisions) <= revision_keys:
+            raise ValueError("Revisión sin infografía original")
+        for name, path in revisions.items():
+            add(name, path, versioned=True)
+        evidence = block.get("evidence", [])
+        if not isinstance(evidence, list) or ("evidence" in block and (slug != "esto-no-existe" or "book" not in block or not evidence)):
+            raise ValueError("Paneles de datos no admitidos")
+        evidence_ids = set()
+        for item in evidence:
+            if not isinstance(item, dict) or set(item) != {"id", "label", "title", "image"}:
+                raise ValueError("Panel de datos inválido")
+            id = item["id"]
+            if not isinstance(id, str) or not SLUG.fullmatch(id) or id in evidence_ids:
+                raise ValueError("Identificador de panel inválido")
+            if any(not isinstance(item[k], str) or not item[k].strip() or not CAPTION.fullmatch(item[k]) for k in ("label", "title")):
+                raise ValueError("Rótulo de panel inválido")
+            evidence_ids.add(id)
+            add("datos-" + id, item["image"], versioned=True)
+    return {"count": primary_count, "sha256": hashlib.sha256(index_raw).hexdigest(),
             "catalog_sha256": hashlib.sha256(catalog_raw).hexdigest()}
 
 
@@ -91,6 +118,10 @@ def extends(previous_raw, proposed_raw):
         if any(new.get("chapters", {}).get(k) != v for k, v in old.get("chapters", {}).items()):
             return False
         if any(v not in new.get("volumes", []) for v in old.get("volumes", [])):
+            return False
+        if any(new.get("revisions", {}).get(k) != v for k, v in old.get("revisions", {}).items()):
+            return False
+        if any(item not in new.get("evidence", []) for item in old.get("evidence", [])):
             return False
     return True
 
