@@ -13,18 +13,20 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 LEGACY_SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
 SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
-SOURCE_COUNT = 83
-HEADER = '/* Catálogo público F01–F82 y F92: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
+SOURCE_COUNT = 84
+HEADER = '/* Catálogo público F01–F82 y F92–F93: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
 HISTORICAL_HEADERS = {
+    '/* Catálogo público F01–F82 y F92: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 83,
     '/* Catálogo público F01–F82: enlaces, participantes y cobertura textual auditada cuando existe; sin transcripciones ni documentos privados. */': 82,
     '/* Catálogo público F01–F74: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */': 74,
     '/* Catálogo público F01–F75: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */': 75,
 }
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-# F83–F91 corresponden a libros de la Biblioteca; F92 es la siguiente fuente
-# audiovisual. Los conjuntos anteriores se aceptan como instantáneas archivadas.
-BASELINE_IDENTITY = '097ea11cbf9858ac7944f3c75e1635cb32bba730a1d322063220eaba5362541e'
+# F83–F91 corresponden a libros de la Biblioteca; F92 y F93 son fuentes
+# audiovisuales. Los conjuntos anteriores se aceptan como instantáneas archivadas.
+BASELINE_IDENTITY = 'cb409ffa7ef362db5dc947fda710303fc018f89acf002a8b87ee949afd06e920'
 HISTORICAL_IDENTITIES = frozenset({
+    '097ea11cbf9858ac7944f3c75e1635cb32bba730a1d322063220eaba5362541e',
     'ab473281a4ea6d41d9306a978bed6391d897d1536ba2f90ff19d92b99dce0879',
     '17437174f39b82b87336b03a47830102be69b6080468ccb129ff470c5edb2421',
     '8850e2f6d68b121956eaf3a25a8aac65623371552e64c32d8b12ab5094c5566e',
