@@ -4,10 +4,10 @@
   "owner_project": "La Telaraña",
   "license": null,
   "canonical_source": "https://idealab2026.github.io/la-telarana/source-catalog-producer.js",
-  "source_sha256": "c40270dc51299884eb048448ce1aaf9211f28f06d9e68e54397b5051c80326dc",
+  "source_sha256": "c2ff66c5aeea90435ee04aba4b31f9fa62cbdcbd9ddb7efb1ba540e9aaad1036",
   "source_available_at": null,
-  "retrieved_at": "2026-12-15T14:32:43Z",
-  "sha256": "290c985a4159e08f7ad09ba7bfbba898e134513331f58b91c484f324406e552b",
-  "snapshot": "snapshots/290c985a4159e08f7ad09ba7bfbba898e134513331f58b91c484f324406e552b.json",
+  "retrieved_at": "2026-12-15T14:54:40Z",
+  "sha256": "ceea91902abf61e11273797c17ed761bec9082867cd854280d5efedf21e1e0bf",
+  "snapshot": "snapshots/ceea91902abf61e11273797c17ed761bec9082867cd854280d5efedf21e1e0bf.json",
   "records": 88
 }
