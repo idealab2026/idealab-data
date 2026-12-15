@@ -1,4 +1,4 @@
-/* Catálogo público F01–F82 y F92–F97: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */
+/* Catálogo público F01–F82 y F92–F94: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */
 window.IDEA_TELARANA_PUBLIC_SOURCES = [
   {
     "order": 1,
@@ -2514,90 +2514,6 @@ window.IDEA_TELARANA_PUBLIC_SOURCES = [
         "totalSegments": 368,
         "complete": false
       }
-    }
-  },
-  {
-    "order": 95,
-    "title": "Alex Karp On The Future Of AI And Building A Multi Billion-Dollar Company",
-    "duplicateOf": null,
-    "type": "Podcast / entrevista",
-    "sourceUrl": "https://www.youtube.com/watch?v=TEfTVozgiNs",
-    "percent": 0,
-    "percentInherited": false,
-    "creator": "Joe Lonsdale",
-    "participants": [
-      "Joe Lonsdale",
-      "Alex Karp"
-    ],
-    "progressV2": {
-      "version": 2,
-      "targetEntities": 12,
-      "targetStatements": 20,
-      "targetReferences": 7,
-      "textCoverage": null,
-      "textBasis": null,
-      "anchorRecovery": null,
-      "closed": false,
-      "audioVerified": false,
-      "recordedStatements": 0,
-      "recordedChecks": 0,
-      "originalUnavailable": false
-    }
-  },
-  {
-    "order": 96,
-    "title": "A.I., Mars and Immortality: Are We Dreaming Big Enough? | Interesting Times with Ross Douthat",
-    "duplicateOf": null,
-    "type": "Podcast / entrevista",
-    "sourceUrl": "https://www.youtube.com/watch?v=vV7YgnPUxcU",
-    "percent": 0,
-    "percentInherited": false,
-    "creator": "Interesting Times",
-    "participants": [
-      "Ross Douthat",
-      "Peter Thiel"
-    ],
-    "progressV2": {
-      "version": 2,
-      "targetEntities": 12,
-      "targetStatements": 20,
-      "targetReferences": 7,
-      "textCoverage": null,
-      "textBasis": null,
-      "anchorRecovery": null,
-      "closed": false,
-      "audioVerified": false,
-      "recordedStatements": 0,
-      "recordedChecks": 0,
-      "originalUnavailable": false
-    }
-  },
-  {
-    "order": 97,
-    "title": "Tucker Carlson Interviews Iran’s Foreign Minister Abbas Araghchi",
-    "duplicateOf": null,
-    "type": "Podcast / entrevista",
-    "sourceUrl": "https://www.youtube.com/watch?v=ZNk047sMs04",
-    "percent": 0,
-    "percentInherited": false,
-    "creator": "Tucker Carlson",
-    "participants": [
-      "Tucker Carlson",
-      "Abbas Araghchi"
-    ],
-    "progressV2": {
-      "version": 2,
-      "targetEntities": 12,
-      "targetStatements": 20,
-      "targetReferences": 7,
-      "textCoverage": null,
-      "textBasis": null,
-      "anchorRecovery": null,
-      "closed": false,
-      "audioVerified": false,
-      "recordedStatements": 0,
-      "recordedChecks": 0,
-      "originalUnavailable": false
     }
   }
 ];

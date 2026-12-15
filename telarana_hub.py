@@ -13,8 +13,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 LEGACY_SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
 SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
-SOURCE_COUNT = 88
-HEADER = '/* Catálogo público F01–F82 y F92–F97: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
+SOURCE_COUNT = 85
+HEADER = '/* Catálogo público F01–F82 y F92–F94: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
 HISTORICAL_HEADERS = {
     '/* Catálogo público F01–F82 y F92–F93: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 84,
     '/* Catálogo público F01–F82 y F92: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 83,
@@ -23,9 +23,9 @@ HISTORICAL_HEADERS = {
     '/* Catálogo público F01–F75: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */': 75,
 }
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-# F83–F91 corresponden a libros de la Biblioteca; F92–F97 son fuentes
+# F83–F91 corresponden a libros de la Biblioteca; F92–F94 son fuentes
 # audiovisuales. Los conjuntos anteriores se aceptan como instantáneas archivadas.
-BASELINE_IDENTITY = 'f472ccfd1e9a5bfec17ba26c995d8ee968ba7e80152baebc8cb78a57af46d180'
+BASELINE_IDENTITY = '48120e4876a3c2b5ecfaa4ba18e2317e9d59e187d980bbdb24bd0ad370380e55'
 HISTORICAL_IDENTITIES = frozenset({
     'cb409ffa7ef362db5dc947fda710303fc018f89acf002a8b87ee949afd06e920',
     '097ea11cbf9858ac7944f3c75e1635cb32bba730a1d322063220eaba5362541e',
