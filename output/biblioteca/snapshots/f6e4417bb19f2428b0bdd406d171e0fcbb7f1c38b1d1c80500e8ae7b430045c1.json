@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "books": {
+    "conde-montecristo": {
+      "chapters": {
+        "_rwETuXzNaA": "./infografias/conde-montecristo/_rwETuXzNaA.png",
+        "_SRySvumQGU": "./infografias/conde-montecristo/_SRySvumQGU.png",
+        "0tBaF1xSn_k": "./infografias/conde-montecristo/0tBaF1xSn_k.png",
+        "M3m3Gsr4vKM": "./infografias/conde-montecristo/M3m3Gsr4vKM.png",
+        "ad_Fubdb8Wg": "./infografias/conde-montecristo/ad_Fubdb8Wg.png",
+        "1e4_ju3mts8": "./infografias/conde-montecristo/1e4_ju3mts8.png",
+        "yhuEsRLHNBQ": "./infografias/conde-montecristo/yhuEsRLHNBQ.png",
+        "bIqWWEoC5EI": "./infografias/conde-montecristo/bIqWWEoC5EI.png",
+        "gUoRDOSaxw0": "./infografias/conde-montecristo/gUoRDOSaxw0.png",
+        "aOA7ZBcJHcE": "./infografias/conde-montecristo/aOA7ZBcJHcE.png",
+        "oyU5tzmg5rk": "./infografias/conde-montecristo/oyU5tzmg5rk.png",
+        "wiDqdxhIaDo": "./infografias/conde-montecristo/wiDqdxhIaDo.png",
+        "wRIkqNmfwzs": "./infografias/conde-montecristo/wRIkqNmfwzs.png",
+        "OxzEzRNIiAQ": "./infografias/conde-montecristo/OxzEzRNIiAQ.png",
+        "zuldEQ8KKxE": "./infografias/conde-montecristo/zuldEQ8KKxE.png",
+        "KwKDcgK-NVc": "./infografias/conde-montecristo/KwKDcgK-NVc.png",
+        "JDBc-CWyqYY": "./infografias/conde-montecristo/JDBc-CWyqYY.png",
+        "KQ4cw1KRLF4": "./infografias/conde-montecristo/KQ4cw1KRLF4.png",
+        "Mg0-wCrteXk": "./infografias/conde-montecristo/Mg0-wCrteXk.png",
+        "XsRvzPMNdlU": "./infografias/conde-montecristo/XsRvzPMNdlU.png",
+        "56uw-uU6bo8": "./infografias/conde-montecristo/56uw-uU6bo8.png",
+        "iFjA_oBnb80": "./infografias/conde-montecristo/iFjA_oBnb80.png",
+        "GYt4BSQxYh4": "./infografias/conde-montecristo/GYt4BSQxYh4.png",
+        "cGDxQh68e_k": "./infografias/conde-montecristo/cGDxQh68e_k.png",
+        "0kIC9eByrOs": "./infografias/conde-montecristo/0kIC9eByrOs.png",
+        "ZIbj-2JLd9w": "./infografias/conde-montecristo/ZIbj-2JLd9w.png",
+        "LTrugwGIh0M": "./infografias/conde-montecristo/LTrugwGIh0M.png",
+        "1JSxcCbVXTM": "./infografias/conde-montecristo/1JSxcCbVXTM.png",
+        "RrTdEQ6JNtk": "./infografias/conde-montecristo/RrTdEQ6JNtk.png",
+        "XZId_LpNUeQ": "./infografias/conde-montecristo/XZId_LpNUeQ.png",
+        "KIdDQOOeKyE": "./infografias/conde-montecristo/KIdDQOOeKyE.png",
+        "RygLw4NCQi0": "./infografias/conde-montecristo/RygLw4NCQi0.png",
+        "EeJqT5KlvPA": "./infografias/conde-montecristo/EeJqT5KlvPA.png",
+        "3PtjlGyrnNI": "./infografias/conde-montecristo/3PtjlGyrnNI.png",
+        "oVMG6QzBK64": "./infografias/conde-montecristo/oVMG6QzBK64.png",
+        "hGf4PtrijvE": "./infografias/conde-montecristo/hGf4PtrijvE.png",
+        "BSoTWtrNVPc": "./infografias/conde-montecristo/BSoTWtrNVPc.png",
+        "FkAIE4ypFaI": "./infografias/conde-montecristo/FkAIE4ypFaI.png",
+        "M2N-pgtVofM": "./infografias/conde-montecristo/M2N-pgtVofM.png",
+        "5xfWXkQMgzI": "./infografias/conde-montecristo/5xfWXkQMgzI.png",
+        "4fACchpbj-w": "./infografias/conde-montecristo/4fACchpbj-w.png",
+        "etbvwxxTMQc": "./infografias/conde-montecristo/etbvwxxTMQc.png",
+        "Ef0cYAhSZbI": "./infografias/conde-montecristo/Ef0cYAhSZbI.png",
+        "upSoJolzqUk": "./infografias/conde-montecristo/upSoJolzqUk.png",
+        "WNTSHJFOPfA": "./infografias/conde-montecristo/WNTSHJFOPfA.png",
+        "NkQsH2Lb6pE": "./infografias/conde-montecristo/NkQsH2Lb6pE.png",
+        "3YFtBdqwa1A": "./infografias/conde-montecristo/3YFtBdqwa1A.png",
+        "NGOviNtX1WU": "./infografias/conde-montecristo/NGOviNtX1WU.png",
+        "tdqeCtQ16ds": "./infografias/conde-montecristo/tdqeCtQ16ds.png",
+        "KRle8cwdesE": "./infografias/conde-montecristo/KRle8cwdesE.png",
+        "kR4NFU3o0BI": "./infografias/conde-montecristo/kR4NFU3o0BI.png",
+        "MiTqjuWl_K4": "./infografias/conde-montecristo/MiTqjuWl_K4.png",
+        "IvHKCY7hbhU": "./infografias/conde-montecristo/IvHKCY7hbhU.png",
+        "q3UfI9HIEQo": "./infografias/conde-montecristo/q3UfI9HIEQo.png"
+      },
+      "book": "./infografias/conde-montecristo/libro.png",
+      "revisions": {
+        "libro": "./infografias/conde-montecristo/libro-673d80e58da8.png",
+        "KRle8cwdesE": "./infografias/conde-montecristo/KRle8cwdesE-3ff6c41d41f5.png",
+        "JDBc-CWyqYY": "./infografias/conde-montecristo/JDBc-CWyqYY-5e4c5b539212.png",
+        "5xfWXkQMgzI": "./infografias/conde-montecristo/5xfWXkQMgzI-5852b213777c.png",
+        "MiTqjuWl_K4": "./infografias/conde-montecristo/MiTqjuWl_K4-cc4693ea8f40.png",
+        "wiDqdxhIaDo": "./infografias/conde-montecristo/wiDqdxhIaDo-f3943d217da8.png",
+        "kR4NFU3o0BI": "./infografias/conde-montecristo/kR4NFU3o0BI-d48cf3039b27.png",
+        "1JSxcCbVXTM": "./infografias/conde-montecristo/1JSxcCbVXTM-9c115e9fb545.png",
+        "cGDxQh68e_k": "./infografias/conde-montecristo/cGDxQh68e_k-174a72b4ae96.png",
+        "oVMG6QzBK64": "./infografias/conde-montecristo/oVMG6QzBK64-896466696e37.png",
+        "NGOviNtX1WU": "./infografias/conde-montecristo/NGOviNtX1WU-4204348b1af5.png",
+        "0tBaF1xSn_k": "./infografias/conde-montecristo/0tBaF1xSn_k-8d8352dd9200.png",
+        "0kIC9eByrOs": "./infografias/conde-montecristo/0kIC9eByrOs-b415ec218710.png",
+        "zuldEQ8KKxE": "./infografias/conde-montecristo/zuldEQ8KKxE-86f5c946c5a5.png",
+        "M2N-pgtVofM": "./infografias/conde-montecristo/M2N-pgtVofM-a12314471b0a.png",
+        "GYt4BSQxYh4": "./infografias/conde-montecristo/GYt4BSQxYh4-da81cbde32ee.png",
+        "KQ4cw1KRLF4": "./infografias/conde-montecristo/KQ4cw1KRLF4-b02920e5e79d.png"
+      }
+    },
+    "1984": {
+      "chapters": {
+        "eYDJs5AEsyw": "./infografias/1984/eYDJs5AEsyw.png",
+        "F13bdJQU_wY": "./infografias/1984/F13bdJQU_wY.png",
+        "VeNxlxUbWw8": "./infografias/1984/VeNxlxUbWw8.png",
+        "TY4jX9Mm2gM": "./infografias/1984/TY4jX9Mm2gM.png",
+        "049puh0OU-s": "./infografias/1984/049puh0OU-s.png",
+        "IN20-dpMlHM": "./infografias/1984/IN20-dpMlHM.png",
+        "i47Rk-HSmJA": "./infografias/1984/i47Rk-HSmJA.png",
+        "H-UsLEHgzOU": "./infografias/1984/H-UsLEHgzOU.png",
+        "T2QcHXCWIcY": "./infografias/1984/T2QcHXCWIcY.png",
+        "twUGI6G4Pk8": "./infografias/1984/twUGI6G4Pk8.png",
+        "-924WXL0a0g": "./infografias/1984/-924WXL0a0g.png",
+        "w884RpCNgEY": "./infografias/1984/w884RpCNgEY.png",
+        "1m37kO6NQjE": "./infografias/1984/1m37kO6NQjE.png",
+        "InkGu4xPxRw": "./infografias/1984/InkGu4xPxRw.png",
+        "nJbZdyJN5Pw": "./infografias/1984/nJbZdyJN5Pw.png",
+        "aM-M0psJXHI": "./infografias/1984/aM-M0psJXHI.png",
+        "6TGKgjFSl-0": "./infografias/1984/6TGKgjFSl-0.png",
+        "RV3CUavdSac": "./infografias/1984/RV3CUavdSac.png",
+        "yQGw-zlT-zk": "./infografias/1984/yQGw-zlT-zk.png",
+        "WCO4X1q1WsM": "./infografias/1984/WCO4X1q1WsM.png",
+        "jxB9htjWne4": "./infografias/1984/jxB9htjWne4.png",
+        "7B8MJv7M-ng": "./infografias/1984/7B8MJv7M-ng.png",
+        "V5xX485pGYM": "./infografias/1984/V5xX485pGYM.png",
+        "6d-8GIX4dns": "./infografias/1984/6d-8GIX4dns.png",
+        "bX9nITnXfYY": "./infografias/1984/bX9nITnXfYY.png",
+        "C0v5yRLdFHo": "./infografias/1984/C0v5yRLdFHo.png"
+      },
+      "book": "./infografias/1984/libro.png",
+      "revisions": {
+        "libro": "./infografias/1984/libro-0c366c4e42c6.png"
+      }
+    },
+    "espana-solucion": {
+      "chapters": {
+        "HCQadmsJltc": "./infografias/espana-solucion/HCQadmsJltc.png",
+        "V2dHYG3YhDA": "./infografias/espana-solucion/V2dHYG3YhDA.png",
+        "q5bQrqF08Ro": "./infografias/espana-solucion/q5bQrqF08Ro.png"
+      },
+      "book": "./infografias/espana-solucion/libro.png"
+    },
+    "la-ola-que-viene": {
+      "chapters": {
+        "Mcx1aX_xZ8s": "./infografias/la-ola-que-viene/Mcx1aX_xZ8s.png",
+        "qqJgP3bsBzo": "./infografias/la-ola-que-viene/qqJgP3bsBzo.png",
+        "MTZNjShrrfk": "./infografias/la-ola-que-viene/MTZNjShrrfk.png",
+        "AA-oFBdweKA": "./infografias/la-ola-que-viene/AA-oFBdweKA.png",
+        "-TKfZ_6izeE": "./infografias/la-ola-que-viene/-TKfZ_6izeE.png",
+        "OlGWnalF1dk": "./infografias/la-ola-que-viene/OlGWnalF1dk.png",
+        "G6EuuX3NPD4": "./infografias/la-ola-que-viene/G6EuuX3NPD4.png",
+        "InZ1s9rGzvc": "./infografias/la-ola-que-viene/InZ1s9rGzvc.png",
+        "XhBNnugYrJs": "./infografias/la-ola-que-viene/XhBNnugYrJs.png",
+        "4XnmPgEvQf4": "./infografias/la-ola-que-viene/4XnmPgEvQf4.png",
+        "Rghd1Jcmaxo": "./infografias/la-ola-que-viene/Rghd1Jcmaxo.png",
+        "hMzBJCm6y6U": "./infografias/la-ola-que-viene/hMzBJCm6y6U.png",
+        "Or20NY846m4": "./infografias/la-ola-que-viene/Or20NY846m4.png",
+        "23T7OIwjAcE": "./infografias/la-ola-que-viene/23T7OIwjAcE.png",
+        "jxyLtYfYGpc": "./infografias/la-ola-que-viene/jxyLtYfYGpc.png"
+      },
+      "book": "./infografias/la-ola-que-viene/libro.png",
+      "revisions": {
+        "libro": "./infografias/la-ola-que-viene/libro-e2d48efc909f.png"
+      }
+    },
+    "psicologia-dinero": {
+      "chapters": {
+        "sKdoht5PT1M": "./infografias/psicologia-dinero/sKdoht5PT1M.png",
+        "8ubSGj-se0I": "./infografias/psicologia-dinero/8ubSGj-se0I.png",
+        "IP7VOfqQMjI": "./infografias/psicologia-dinero/IP7VOfqQMjI.png",
+        "U29Vm8qqw5w": "./infografias/psicologia-dinero/U29Vm8qqw5w.png",
+        "U0gIuQnmcDk": "./infografias/psicologia-dinero/U0gIuQnmcDk.png",
+        "wF_AKG-Y_l0": "./infografias/psicologia-dinero/wF_AKG-Y_l0.png",
+        "EfKQsTUvq-A": "./infografias/psicologia-dinero/EfKQsTUvq-A.png",
+        "LNyd5Z7qEY4": "./infografias/psicologia-dinero/LNyd5Z7qEY4.png",
+        "FXKYupoTZj8": "./infografias/psicologia-dinero/FXKYupoTZj8.png",
+        "kRteUiI4PPE": "./infografias/psicologia-dinero/kRteUiI4PPE.png",
+        "5ymJv5y77jE": "./infografias/psicologia-dinero/5ymJv5y77jE.png",
+        "u-oAjqzugZU": "./infografias/psicologia-dinero/u-oAjqzugZU.png",
+        "3I_S1krb95A": "./infografias/psicologia-dinero/3I_S1krb95A.png",
+        "NSfdJlabFRg": "./infografias/psicologia-dinero/NSfdJlabFRg.png",
+        "HuR4qqn-3xs": "./infografias/psicologia-dinero/HuR4qqn-3xs.png",
+        "SG6yNM53Nu8": "./infografias/psicologia-dinero/SG6yNM53Nu8.png",
+        "YXI1Rl4A-5Q": "./infografias/psicologia-dinero/YXI1Rl4A-5Q.png",
+        "9_Mg3E420Vw": "./infografias/psicologia-dinero/9_Mg3E420Vw.png",
+        "fmxZaCzcyL8": "./infografias/psicologia-dinero/fmxZaCzcyL8.png",
+        "rwnG_ITlvtc": "./infografias/psicologia-dinero/rwnG_ITlvtc.png",
+        "rix-sH2byxE": "./infografias/psicologia-dinero/rix-sH2byxE.png"
+      },
+      "book": "./infografias/psicologia-dinero/libro.png",
+      "revisions": {
+        "libro": "./infografias/psicologia-dinero/libro-298b1c13b833.png",
+        "sKdoht5PT1M": "./infografias/psicologia-dinero/sKdoht5PT1M-c6f585329c5b.png",
+        "8ubSGj-se0I": "./infografias/psicologia-dinero/8ubSGj-se0I-e3e3930c650a.png"
+      }
+    },
+    "sapiens": {
+      "chapters": {
+        "pqwVmf6Kx68": "./infografias/sapiens/pqwVmf6Kx68.png",
+        "iUV8XKk0tw4": "./infografias/sapiens/iUV8XKk0tw4.png",
+        "Scp8d5ShN-I": "./infografias/sapiens/Scp8d5ShN-I.png",
+        "QuFEpPV0Zi4": "./infografias/sapiens/QuFEpPV0Zi4.png",
+        "hK6hve_17QU": "./infografias/sapiens/hK6hve_17QU.png",
+        "rnyFO2kvNbc": "./infografias/sapiens/rnyFO2kvNbc.png",
+        "ESsq6T-ZG-U": "./infografias/sapiens/ESsq6T-ZG-U.png",
+        "jBCXbLTEdJg": "./infografias/sapiens/jBCXbLTEdJg.png",
+        "mz4NffU6YUA": "./infografias/sapiens/mz4NffU6YUA.png",
+        "5HjCg8p-GY8": "./infografias/sapiens/5HjCg8p-GY8.png",
+        "-I01e4_8RMY": "./infografias/sapiens/-I01e4_8RMY.png",
+        "JQUETH_KRIE": "./infografias/sapiens/JQUETH_KRIE.png",
+        "jiU_jmMqg_k": "./infografias/sapiens/jiU_jmMqg_k.png",
+        "hrYb5_MKAog": "./infografias/sapiens/hrYb5_MKAog.png",
+        "CCr7m32p3nU": "./infografias/sapiens/CCr7m32p3nU.png",
+        "zawirbJ8HNg": "./infografias/sapiens/zawirbJ8HNg.png",
+        "m4kh-dbLIH0": "./infografias/sapiens/m4kh-dbLIH0.png",
+        "kxCoBODo-0E": "./infografias/sapiens/kxCoBODo-0E.png",
+        "iBE-TXhbAeg": "./infografias/sapiens/iBE-TXhbAeg.png",
+        "EagnwR5EbgU": "./infografias/sapiens/EagnwR5EbgU.png",
+        "tnYPdgXAeUY": "./infografias/sapiens/tnYPdgXAeUY.png"
+      },
+      "book": "./infografias/sapiens/libro.png",
+      "revisions": {
+        "libro": "./infografias/sapiens/libro-d2eb4b46a58d.png"
+      }
+    },
+    "utopia": {
+      "chapters": {
+        "RefniDIVtZw": "./infografias/utopia/RefniDIVtZw.png",
+        "eR5drhReYZs": "./infografias/utopia/eR5drhReYZs.png",
+        "3726DLFO6z8": "./infografias/utopia/3726DLFO6z8.png",
+        "nU_ixUGSXiI": "./infografias/utopia/nU_ixUGSXiI.png",
+        "fSkFp5BAbys": "./infografias/utopia/fSkFp5BAbys.png",
+        "1rtRtCvkmvQ": "./infografias/utopia/1rtRtCvkmvQ.png",
+        "8uJ1eGzivms": "./infografias/utopia/8uJ1eGzivms.png",
+        "yOTYo-UyVVg": "./infografias/utopia/yOTYo-UyVVg.png",
+        "xtYHRWef2ew": "./infografias/utopia/xtYHRWef2ew.png",
+        "B438XI8gPc0": "./infografias/utopia/B438XI8gPc0.png",
+        "PDeiGR1YPHs": "./infografias/utopia/PDeiGR1YPHs.png"
+      },
+      "book": "./infografias/utopia/libro.png",
+      "revisions": {
+        "libro": "./infografias/utopia/libro-81358debd412.png",
+        "RefniDIVtZw": "./infografias/utopia/RefniDIVtZw-672d44f4f666.png",
+        "eR5drhReYZs": "./infografias/utopia/eR5drhReYZs-f82b1cf7dc8f.png",
+        "3726DLFO6z8": "./infografias/utopia/3726DLFO6z8-45e7bf97b360.png",
+        "nU_ixUGSXiI": "./infografias/utopia/nU_ixUGSXiI-c93751149586.png",
+        "fSkFp5BAbys": "./infografias/utopia/fSkFp5BAbys-9850fe163486.png",
+        "1rtRtCvkmvQ": "./infografias/utopia/1rtRtCvkmvQ-e163465546e3.png",
+        "8uJ1eGzivms": "./infografias/utopia/8uJ1eGzivms-f10892979c69.png",
+        "yOTYo-UyVVg": "./infografias/utopia/yOTYo-UyVVg-0fccf794112e.png",
+        "xtYHRWef2ew": "./infografias/utopia/xtYHRWef2ew-04905f333b64.png",
+        "B438XI8gPc0": "./infografias/utopia/B438XI8gPc0-8eef414abf2c.png",
+        "PDeiGR1YPHs": "./infografias/utopia/PDeiGR1YPHs-945c45e1290d.png"
+      }
+    },
+    "esto-no-existe": {
+      "chapters": {
+        "nFPjCk-8FLc": "./infografias/esto-no-existe/nFPjCk-8FLc.png",
+        "HUmkbmHaPp8": "./infografias/esto-no-existe/HUmkbmHaPp8.png",
+        "CX08-Tnla0E": "./infografias/esto-no-existe/CX08-Tnla0E.png",
+        "QiP44TaS2r8": "./infografias/esto-no-existe/QiP44TaS2r8.png",
+        "sKnSvy5UwqQ": "./infografias/esto-no-existe/sKnSvy5UwqQ.png",
+        "ktCMNMZBZmI": "./infografias/esto-no-existe/ktCMNMZBZmI.png",
+        "6xBfC2iPXmw": "./infografias/esto-no-existe/6xBfC2iPXmw.png",
+        "jdLgGCYRwT8": "./infografias/esto-no-existe/jdLgGCYRwT8.png",
+        "d_c3SSgwMNo": "./infografias/esto-no-existe/d_c3SSgwMNo.png",
+        "FTyjg3qwXeM": "./infografias/esto-no-existe/FTyjg3qwXeM.png",
+        "jn7EXIk6l8w": "./infografias/esto-no-existe/jn7EXIk6l8w.png"
+      },
+      "book": "./infografias/esto-no-existe/libro.png",
+      "revisions": {
+        "libro": "./infografias/esto-no-existe/libro-34a56d5858d6.png"
+      },
+      "evidence": [
+        {
+          "id": "tesis",
+          "label": "Tesis y cifras",
+          "title": "Los datos detrás de la tesis",
+          "image": "./infografias/esto-no-existe/datos-tesis-1f9e8d206ed6.png"
+        },
+        {
+          "id": "contexto",
+          "label": "Datos del libro",
+          "title": "Las cifras que usa el libro",
+          "image": "./infografias/esto-no-existe/datos-contexto-d4148c1faa81.png"
+        },
+        {
+          "id": "investigacion",
+          "label": "Investigar y archivar",
+          "title": "Del indicio a la investigación",
+          "image": "./infografias/esto-no-existe/datos-investigacion-c0f6bc817d2c.png"
+        },
+        {
+          "id": "familia",
+          "label": "Custodia y familia",
+          "title": "Los efectos en la familia",
+          "image": "./infografias/esto-no-existe/datos-familia-4cce7d8dfa48.png"
+        }
+      ]
+    },
+    "libertad-igualdad": {
+      "chapters": {
+        "2q6jw6dmhMM": "./infografias/libertad-igualdad/2q6jw6dmhMM.png",
+        "u7xxgc6ZdRE": "./infografias/libertad-igualdad/u7xxgc6ZdRE.png",
+        "mDPLdefj4mE": "./infografias/libertad-igualdad/mDPLdefj4mE.png",
+        "xYkBGj7UqbE": "./infografias/libertad-igualdad/xYkBGj7UqbE.png",
+        "GlTinKILoac": "./infografias/libertad-igualdad/GlTinKILoac.png",
+        "X0rNjGFpcoY": "./infografias/libertad-igualdad/X0rNjGFpcoY.png",
+        "11vEBrk24Do": "./infografias/libertad-igualdad/11vEBrk24Do.png",
+        "1I7k-ceaW1E": "./infografias/libertad-igualdad/1I7k-ceaW1E.png",
+        "Ke0IJC42o_Q": "./infografias/libertad-igualdad/Ke0IJC42o_Q.png",
+        "LgoIEEDzJ44": "./infografias/libertad-igualdad/LgoIEEDzJ44.png",
+        "dM5lCZoqDhU": "./infografias/libertad-igualdad/dM5lCZoqDhU.png",
+        "8RbQvoPkoAs": "./infografias/libertad-igualdad/8RbQvoPkoAs.png",
+        "m7e8w1wkh9w": "./infografias/libertad-igualdad/m7e8w1wkh9w.png"
+      },
+      "book": "./infografias/libertad-igualdad/libro.png",
+      "revisions": {
+        "libro": "./infografias/libertad-igualdad/libro-5c09949d5530.png"
+      }
+    }
+  }
+}
