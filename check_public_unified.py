@@ -44,6 +44,11 @@ def verify_finance(db, dataset, data):
     if actual_figures != expected_figures: raise ValueError('Figuras financieras SQL distintas')
     return len(actual_sources),len(actual_facts),len(actual_figures)
 
+def verify_context(db, dataset, data):
+    row=db.execute('SELECT context FROM dataset_context WHERE dataset_id=?',(dataset,)).fetchone()
+    if row is None or json.loads(row[0]) != data.get('provenance'):
+        raise ValueError('Contexto de captura SQL distinto del snapshot')
+
 def verify(read=fetch, candidate_extra=None):
     catalog=json.loads(read('v1/catalog.json'))
     if catalog.get('schema')!='idealab.catalog.v1' or not isinstance(catalog.get('datasets'),list):
@@ -57,13 +62,13 @@ def verify(read=fetch, candidate_extra=None):
         with os.fdopen(fd,'wb') as f: f.write(raw_db)
         db=sqlite3.connect('file:'+name+'?mode=ro',uri=True)
         try:
-            if db.execute('PRAGMA user_version').fetchone()[0] != 1:
+            if db.execute('PRAGMA user_version').fetchone()[0] != 2:
                 raise ValueError('Versión del esquema SQL desconocida')
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok' or db.execute('PRAGMA foreign_key_check').fetchall():
                 raise ValueError('Integridad SQLite inválida')
             db_ids={row[0] for row in db.execute('SELECT dataset_id FROM datasets')}
-            labour_id='spain.labour.epa.annual'
-            extra_id=labour_id if candidate_extra is not None and labour_id not in published else None
+            smi_id='spain.minimum-wage.smi.annual'
+            extra_id=smi_id if candidate_extra is not None and smi_id not in published else None
             if db_ids != set(published) | ({extra_id} if extra_id else set()):
                 raise ValueError('Catálogo incompleto')
             if extra_id is None:
@@ -71,6 +76,7 @@ def verify(read=fetch, candidate_extra=None):
             total=0
             available=0
             finance_counts=(0,0,0)
+            context_count=0
             for dataset,owner,_,route,reader in build_catalog.DATASETS:
                 if dataset not in published: continue
                 entry=published[dataset]
@@ -99,23 +105,30 @@ def verify(read=fetch, candidate_extra=None):
                 if len(actual)!=len(expected) or any(i!=ordinal or json.loads(payload)!=expected[i] for i,(ordinal,payload) in enumerate(actual)):
                     raise ValueError('Registros SQL distintos de la instantánea')
                 if reader=='finance': finance_counts=verify_finance(db,dataset,data)
+                if reader=='smi':
+                    verify_context(db,dataset,data)
+                    context_count+=1
                 total+=len(actual)
                 available+=1
             if candidate_extra is not None:
                 manifest, data = candidate_extra
-                expected=unified_sqlite.rows_for('labour',data)
-                if manifest.get('dataset_id') != extra_id or manifest.get('owner_project') != 'España en Datos' or len(expected) != 32 or manifest.get('records') != 32:
+                expected=unified_sqlite.rows_for('smi',data)
+                if manifest.get('dataset_id') != extra_id or manifest.get('owner_project') != 'España en Datos' or len(expected) != 18 or manifest.get('records') != 18:
                     raise ValueError('Captura candidata incompatible')
                 row=db.execute('SELECT project,available,source,sha256,records,quality FROM datasets WHERE dataset_id=?',(extra_id,)).fetchone()
-                if row != ('España en Datos',1,manifest['canonical_source'],manifest['sha256'],32,manifest.get('quality')):
+                if row != ('España en Datos',1,manifest['canonical_source'],manifest['sha256'],18,manifest.get('quality')):
                     raise ValueError('Procedencia de captura candidata incorrecta')
                 actual=db.execute('SELECT ordinal,payload FROM records WHERE dataset_id=? ORDER BY ordinal',(extra_id,)).fetchall()
-                if len(actual)!=32 or any(i!=ordinal or json.loads(payload)!=expected[i] for i,(ordinal,payload) in enumerate(actual)):
+                if len(actual)!=18 or any(i!=ordinal or json.loads(payload)!=expected[i] for i,(ordinal,payload) in enumerate(actual)):
                     raise ValueError('Registros de captura candidata incorrectos')
-                total+=32
+                verify_context(db,extra_id,data)
+                context_count+=1
+                total+=18
                 available+=1
             if db.execute('SELECT count(*) FROM records').fetchone()[0]!=total:
                 raise ValueError('Hay registros adicionales')
+            if db.execute('SELECT count(*) FROM dataset_context').fetchone()[0]!=context_count:
+                raise ValueError('Hay contextos adicionales')
             for table, count in zip(('finance_sources','finance_facts','finance_tax_figures'),finance_counts):
                 if db.execute('SELECT count(*) FROM '+table).fetchone()[0]!=count:
                     raise ValueError('Hay relaciones financieras adicionales')
@@ -134,8 +147,8 @@ if __name__=='__main__':
         return args.candidate_db.read_bytes() if args.candidate_db and path=='v1/catalog.sqlite' else fetch(path)
     candidate_extra=None
     if args.candidate_db:
-        import labour_hub
-        candidate_extra=labour_hub.read_snapshot('output/labour')
+        import smi_hub
+        candidate_extra=smi_hub.read_snapshot('output/smi')
     datasets, records=verify(read,candidate_extra)
     label='candidato' if args.candidate_db else 'público'
     print(f'SQL {label} verificado: {datasets} conjuntos, {records} registros')

@@ -1,0 +1,121 @@
+{
+  "schema": "idealab.spain.minimum-wage.provenance.v1",
+  "values_checked_on": "2026-12-01",
+  "legal_dates_checked_on": "2026-12-06",
+  "source_index": {
+    "url": "https://www.mites.gob.es/estadisticas/bel/SMI/indice.htm",
+    "stated_updated_on": "2026-02-19",
+    "checked_on": "2026-12-06"
+  },
+  "source_table": {
+    "url": "https://www.mites.gob.es/estadisticas/bel/SMI/smi1.pdf",
+    "checked_on": "2026-12-01"
+  },
+  "historical_availability": null,
+  "temporal_note": "Captura 2018–2026 de cuantías de cierre. La referencia anual es la cuantía mensual por 14 pagas, no un ingreso efectivamente devengado durante todo el año. En 2021 la cuantía cambió en septiembre. El reference_period original 1900 se conserva sin interpretación acreditada. Publicación de la norma y fecha de efectos son conceptos distintos. La fecha de revisión declarada por el productor no acredita revisión individual del Ministerio. La primera disponibilidad histórica de cada observación es desconocida.",
+  "legal_review": "Revisión documental parcial: no se han reconstruido todas las prórrogas, derogaciones o sus efectos; esta captura no describe una vigencia continua.",
+  "projection_note": "Proyección realizada por IDEA LAB a partir de datos públicos. No es un documento oficial ni implica respaldo de las instituciones citadas.",
+  "reuse_notices": [
+    {
+      "organization": "Ministerio de Trabajo y Economía Social",
+      "attribution": "Origen de los datos: Ministerio de Trabajo y Economía Social",
+      "attribution_url": "https://www.mites.gob.es/",
+      "notice_url": "https://www.mites.gob.es/es/extras/avisolegal.htm"
+    },
+    {
+      "organization": "Agencia Estatal Boletín Oficial del Estado",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "attribution_url": "https://www.boe.es/",
+      "notice_url": "https://www.boe.es/informacion/aviso_legal/"
+    }
+  ],
+  "legal_publications": [
+    {
+      "observed_year": 2018,
+      "norm_id": "BOE-A-2017-15848",
+      "publication_date": "2017-12-30",
+      "effects_start": "2018-01-01",
+      "effects_end": "2018-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2017-15848"
+    },
+    {
+      "observed_year": 2019,
+      "norm_id": "BOE-A-2018-17773",
+      "publication_date": "2018-12-27",
+      "effects_start": "2019-01-01",
+      "effects_end": "2019-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-17773"
+    },
+    {
+      "observed_year": 2020,
+      "norm_id": "BOE-A-2020-1652",
+      "publication_date": "2020-02-05",
+      "effects_start": "2020-01-01",
+      "effects_end": "2020-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-1652"
+    },
+    {
+      "observed_year": 2021,
+      "norm_id": "BOE-A-2021-15770",
+      "publication_date": "2021-09-29",
+      "effects_start": "2021-09-01",
+      "effects_end": "2021-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-15770"
+    },
+    {
+      "observed_year": 2022,
+      "norm_id": "BOE-A-2022-2851",
+      "publication_date": "2022-02-23",
+      "effects_start": "2022-01-01",
+      "effects_end": "2022-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2022-2851"
+    },
+    {
+      "observed_year": 2023,
+      "norm_id": "BOE-A-2023-3982",
+      "publication_date": "2023-02-15",
+      "effects_start": "2023-01-01",
+      "effects_end": "2023-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-3982"
+    },
+    {
+      "observed_year": 2024,
+      "norm_id": "BOE-A-2024-2251",
+      "publication_date": "2024-02-07",
+      "effects_start": "2024-01-01",
+      "effects_end": "2024-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-2251"
+    },
+    {
+      "observed_year": 2025,
+      "norm_id": "BOE-A-2025-2576",
+      "publication_date": "2025-02-12",
+      "effects_start": "2025-01-01",
+      "effects_end": "2025-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-2576"
+    },
+    {
+      "observed_year": 2026,
+      "norm_id": "BOE-A-2026-3815",
+      "publication_date": "2026-02-19",
+      "effects_start": "2026-01-01",
+      "effects_end": "2026-12-31",
+      "official_url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-3815"
+    }
+  ],
+  "legal_extensions": [
+    {
+      "norm_id": "BOE-A-2020-17266",
+      "publication_date": "2020-12-30",
+      "official_url": "https://www.boe.es/eli/es/rdl/2020/12/29/38",
+      "note": "La disposición adicional sexta prorrogó la vigencia del RD 231/2020 hasta la aprobación del SMI de 2021."
+    }
+  ],
+  "legal_corrections": [
+    {
+      "norm_id": "BOE-A-2018-1276",
+      "publication_date": "2018-01-31",
+      "official_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-1276"
+    }
+  ]
+}

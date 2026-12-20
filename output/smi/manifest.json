@@ -1,0 +1,14 @@
+{
+  "schema": "idealab.dataset.snapshot.v1",
+  "dataset_id": "spain.minimum-wage.smi.annual",
+  "owner_project": "España en Datos",
+  "license": null,
+  "canonical_source": "https://idealab2026.github.io/dashboard-gobierno/data/public-minimum-wage-smi.json",
+  "source_available_at": null,
+  "retrieved_at": "2026-12-06T21:24:04Z",
+  "sha256": "79ad109f93e0bdbb70252dce0f0101132bb9859434bf56d329c1400ec8dbb8a8",
+  "snapshot": "snapshots/79ad109f93e0bdbb70252dce0f0101132bb9859434bf56d329c1400ec8dbb8a8.json",
+  "records": 18,
+  "source_schema": "idealab.spain.minimum-wage.smi.annual.v1",
+  "quality": "values_compared_with_mites_and_boe_dates"
+}
