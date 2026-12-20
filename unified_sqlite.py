@@ -10,7 +10,7 @@ import build_catalog
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 CREATE TABLE projects (name TEXT PRIMARY KEY);
 CREATE TABLE datasets (
   dataset_id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(name),
@@ -24,6 +24,11 @@ CREATE TABLE records (
   ordinal INTEGER NOT NULL CHECK(ordinal >= 0),
   payload TEXT NOT NULL CHECK(json_valid(payload)),
   PRIMARY KEY(dataset_id, ordinal)
+);
+-- Contexto estructurado de las capturas que lo requieren, reconstruido del snapshot.
+CREATE TABLE dataset_context (
+  dataset_id TEXT PRIMARY KEY REFERENCES datasets(dataset_id),
+  context TEXT NOT NULL CHECK(json_valid(context))
 );
 -- Derivados del snapshot; los importes siguen siendo el texto original.
 CREATE TABLE finance_sources (
@@ -59,7 +64,7 @@ CREATE VIEW spain_observations AS
 SELECT dataset_id, json_extract(payload,'$.indicator_id') AS indicator_id,
        json_extract(payload,'$.year') AS year, json_extract(payload,'$.value') AS value,
        json_extract(payload,'$.unit') AS unit, payload
-FROM records WHERE dataset_id IN ('spain.population.public','spain.prices.base2021.public','spain.wages.epa2024.capture','spain.labour.epa.annual');
+FROM records WHERE dataset_id IN ('spain.population.public','spain.prices.base2021.public','spain.wages.epa2024.capture','spain.labour.epa.annual','spain.minimum-wage.smi.annual');
 """
 
 def library_records(raw):
@@ -78,7 +83,7 @@ def rows_for(reader, data):
     if reader == 'midas': return data['entries']
     if reader == 'candidates': return data['candidates']
     if reader == 'telarana': return data
-    if reader in ('population','prices','wages','labour'): return data['records']
+    if reader in ('population','prices','wages','labour','smi'): return data['records']
     if reader == 'finance':
         return [{'record_type':kind,'data':row} for kind in ('hechos','fuentes','figuras') for row in data[kind]]
     if reader == 'timeline': return data['items']
@@ -129,6 +134,8 @@ def build(root, destination, readers):
                         (dataset,owner,manifest['canonical_source'],manifest['sha256'],len(rows),manifest.get('quality')))
                     db.executemany('INSERT INTO records VALUES (?,?,?)',
                         ((dataset,i,json.dumps(row,ensure_ascii=False,allow_nan=False,separators=(',',':'))) for i,row in enumerate(rows)))
+                    if reader == 'smi':
+                        db.execute('INSERT INTO dataset_context VALUES (?,?)',(dataset,json.dumps(data['provenance'],ensure_ascii=False,allow_nan=False,separators=(',',':'))))
                     if reader == 'finance': build_finance_relations(db,dataset,data)
                 for dataset, count in db.execute('SELECT dataset_id,records FROM datasets WHERE available=1'):
                     if db.execute('SELECT count(*) FROM records WHERE dataset_id=?',(dataset,)).fetchone()[0] != count:
@@ -145,10 +152,10 @@ def build(root, destination, readers):
     return available,count
 
 def main():
-    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub, labour_hub
+    import hub, candidates_hub, telarana_hub, population_hub, prices_hub, index_contract, timeline_hub, metadata_hub, finance_hub, wages_hub, labour_hub, smi_hub
     readers={'midas':hub.read_snapshot,'telarana':telarana_hub.read_snapshot,
              'population':population_hub.read_snapshot,'prices':prices_hub.read_snapshot,
-             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot,'labour':labour_hub.read_snapshot}
+             'biblioteca':index_contract.read_snapshot,'timeline':timeline_hub.read_snapshot,'candidates':candidates_hub.read_snapshot,'library_metadata':metadata_hub.read_snapshot,'finance':finance_hub.read_snapshot,'wages':wages_hub.read_snapshot,'labour':labour_hub.read_snapshot,'smi':smi_hub.read_snapshot}
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
     parser.add_argument('destination',type=Path)
