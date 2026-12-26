@@ -103,10 +103,12 @@ class TelaranaHubTests(unittest.TestCase):
             self.assertEqual(updated['source_sha256'], manifest['source_sha256'])
             self.assertFalse(hub.snapshot(self.raw, directory, source_raw=self.source)[1])
 
-    def test_expands_catalog_without_rewriting_archived_snapshot(self):
+    def test_resizes_catalog_without_rewriting_archived_snapshot(self):
         for header, count in hub.HISTORICAL_HEADERS.items():
             with self.subTest(count=count):
                 old_rows = self.rows[:count]
+                for order in range(len(old_rows)+1, count+1):
+                    old_rows.append(dict(self.rows[-1], order=order))
                 old_raw = (json.dumps(old_rows, ensure_ascii=False, indent=2) + '\n').encode()
                 old_source = (header + '\n' + hub.MARKER).encode() + old_raw.rstrip() + b';\n'
                 identity = [{key: row[key] for key in hub.IDENTITY_FIELDS} for row in old_rows]
