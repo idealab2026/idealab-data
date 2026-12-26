@@ -13,9 +13,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 LEGACY_SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-public.js'
 SOURCE = 'https://idealab2026.github.io/la-telarana/source-catalog-producer.js'
 MARKER = 'window.IDEA_TELARANA_PUBLIC_SOURCES = '
-SOURCE_COUNT = 94
-HEADER = '/* Catálogo público F01–F82 y F92–F103: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
+SOURCE_COUNT = 100
+HEADER = '/* Catálogo público F01–F82 y F92–F109: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */'
 HISTORICAL_HEADERS = {
+    '/* Catálogo público F01–F82 y F92–F103: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 94,
     '/* Catálogo público F01–F82 y F92–F97: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 88,
     '/* Catálogo público F01–F82 y F92–F94: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 85,
     '/* Catálogo público F01–F82 y F92–F93: enlaces, participantes y cobertura textual auditada cuando existe; F83–F91 son libros. Sin transcripciones ni documentos privados. */': 84,
@@ -25,10 +26,11 @@ HISTORICAL_HEADERS = {
     '/* Catálogo público F01–F75: no incluye transcripciones, documentos privados ni URL internas; porcentaje editorial aproximado. */': 75,
 }
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
-# F83–F91 corresponden a libros de la Biblioteca; F92–F103 son fuentes
+# F83–F91 corresponden a libros de la Biblioteca; F92–F109 son fuentes
 # audiovisuales. Los conjuntos anteriores se aceptan como instantáneas archivadas.
-BASELINE_IDENTITY = '01f9fb244456b9bc82f9e8fcdc281ddaab90f7f1e73ce7d192aee11e74f53098'
+BASELINE_IDENTITY = '63ac150f964a395ddd30b16b0edcc63e4fb2674098a20d227e5bac91854770a2'
 HISTORICAL_IDENTITIES = frozenset({
+    '01f9fb244456b9bc82f9e8fcdc281ddaab90f7f1e73ce7d192aee11e74f53098',
     'f472ccfd1e9a5bfec17ba26c995d8ee968ba7e80152baebc8cb78a57af46d180',
     '48120e4876a3c2b5ecfaa4ba18e2317e9d59e187d980bbdb24bd0ad370380e55',
     'cb409ffa7ef362db5dc947fda710303fc018f89acf002a8b87ee949afd06e920',
