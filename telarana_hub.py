@@ -29,8 +29,10 @@ HISTORICAL_HEADERS = {
 IDENTITY_FIELDS = ('order', 'title', 'duplicateOf', 'type', 'sourceUrl', 'creator', 'participants')
 # F83–F91 corresponden a libros de la Biblioteca; F92–F108 son fuentes
 # audiovisuales. Los conjuntos anteriores se aceptan como instantáneas archivadas.
-BASELINE_IDENTITY = '5596a016891eac72c829937bc75d959b359631b8b920cbd346d42905198e82a4'
+# F104 incluye al presentador Pedro Buerbaum y a ambos invitados.
+BASELINE_IDENTITY = '5c94cdd6e2f090f7fc207df4644c5e39693bfd86351d94badf25024bd1681710'
 HISTORICAL_IDENTITIES = frozenset({
+    '5596a016891eac72c829937bc75d959b359631b8b920cbd346d42905198e82a4',
     '63ac150f964a395ddd30b16b0edcc63e4fb2674098a20d227e5bac91854770a2',
     '01f9fb244456b9bc82f9e8fcdc281ddaab90f7f1e73ce7d192aee11e74f53098',
     'f472ccfd1e9a5bfec17ba26c995d8ee968ba7e80152baebc8cb78a57af46d180',
