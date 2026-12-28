@@ -4,11 +4,11 @@
   "owner_project": "Biblioteca de Montecristo",
   "canonical_source": "https://idealab2026.github.io/biblioteca-montecristo/infografias/index.json",
   "catalog_source": "https://idealab2026.github.io/biblioteca-montecristo/catalogo.json",
-  "catalog_sha256": "10eb77797f42eed2490c27286d4c409f97b3e3d09feb9d26ed1e523a1a1c85c8",
+  "catalog_sha256": "75445ce787608b5721a0441733f001a65614a5e4dbad4884de5e0b109b1e87ea",
   "license": null,
   "source_available_at": null,
-  "retrieved_at": "2026-12-26T18:41:43Z",
-  "sha256": "747639366a5ce4204ea5748b26c1dd8926226e0081efbf91e1e1e8c9749ce8fc",
-  "snapshot": "snapshots/747639366a5ce4204ea5748b26c1dd8926226e0081efbf91e1e1e8c9749ce8fc.json",
-  "records": 186
+  "retrieved_at": "2026-12-28T14:12:44Z",
+  "sha256": "5a9533ff36482f93ce40639d5da2cf2915da16ea3931943ce9949b266be49a4e",
+  "snapshot": "snapshots/5a9533ff36482f93ce40639d5da2cf2915da16ea3931943ce9949b266be49a4e.json",
+  "records": 188
 }
